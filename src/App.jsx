@@ -9,6 +9,8 @@ import Login from './pages/auth/Login';
 import Signup from './pages/auth/Signup';
 import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
+import Profile from './pages/Profile';
+import ChangePassword from './pages/ChangePassword';
 import { AuthProvider } from './context/AuthContext';
 
 // Simple placeholder page component for other routes
@@ -39,11 +41,12 @@ function App() {
           <Route path="/" element={<DashboardLayout />}>
             <Route index element={<Dashboard />} />
             <Route path="customers" element={<PlaceholderPage title="Customers" />} />
-            <Route path="experts" element={<Experts />} />
+            <Route path="consultants" element={<Experts />} />
             <Route path="bookings" element={<PlaceholderPage title="Bookings" />} />
             <Route path="payments" element={<Payments />} />
             <Route path="settings" element={<PlaceholderPage title="Settings" />} />
-            <Route path="profile" element={<PlaceholderPage title="User Profile" />} />
+            <Route path="profile" element={<Profile />} />
+            <Route path="change-password" element={<ChangePassword />} />
             {/* Redirect unknown routes to dashboard */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

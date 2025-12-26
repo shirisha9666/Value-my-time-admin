@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Menu, Search, Bell, User, Loader, LogOut, Settings } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, Search, Bell, User, Loader, LogOut, Settings, ChevronDown, Key } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
@@ -7,6 +7,7 @@ const Header = ({ toggleSidebar }) => {
     const { user, logout } = useAuth();
     const [profileOpen, setProfileOpen] = useState(false);
     const navigate = useNavigate();
+    const dropdownRef = useRef(null);
 
     const handleLogout = () => {
         logout();
@@ -14,17 +15,34 @@ const Header = ({ toggleSidebar }) => {
         navigate('/login');
     };
 
+    // Click outside to close dropdown
+    useEffect(() => {
+        const handleClickOutside = (event) => {
+            if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+                setProfileOpen(false);
+            }
+        };
+
+        if (profileOpen) {
+            document.addEventListener('mousedown', handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+        };
+    }, [profileOpen]);
+
     return (
         <header className="sticky top-0 z-30 flex h-20 flex-shrink-0 bg-white/80 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
             <div className="flex flex-1 justify-between px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-1 items-center gap-4">
-                    {/* <button
+                    <button
                         type="button"
                         className="lg:hidden -ml-2 p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors"
                         onClick={toggleSidebar}
                     >
                         <Menu size={24} />
-                    </button> */}
+                    </button>
 
                     <div className="hidden md:flex items-center max-w-md w-full">
                         <div className="relative w-full">
@@ -50,12 +68,12 @@ const Header = ({ toggleSidebar }) => {
                     <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-slate-200" aria-hidden="true" />
 
                     {/* Profile Dropdown */}
-                    <div className="relative">
+                    <div className="relative" ref={dropdownRef}>
                         {user ? (
                             <button
-                                className="-m-1.5 flex items-center p-1.5 focus:outline-none transition-all duration-200"
+                                className="-m-1.5 flex items-center gap-2 p-1.5 focus:outline-none transition-all duration-200 hover:bg-slate-50 rounded-lg"
                                 id="user-menu-button"
-                                aria-expanded="false"
+                                aria-expanded={profileOpen}
                                 aria-haspopup="true"
                                 onClick={() => setProfileOpen(!profileOpen)}
                             >
@@ -66,15 +84,21 @@ const Header = ({ toggleSidebar }) => {
                                         {user.name ? user.name.charAt(0).toUpperCase() : <User className="h-5 w-5" />}
                                     </div>
                                 </div>
-                                <span className="hidden md:flex flex-col items-end ml-3">
-                                    <span className="text-sm font-semibold text-slate-900 leading-none">{user.name}</span>
-                                    <span className="text-xs text-slate-500 mt-1">{user.role}</span>
-                                </span>
+                                {/* Chevron Icon */}
+                                <ChevronDown
+                                    size={16}
+                                    className={`text-slate-400 transition-transform duration-200 ${profileOpen ? 'rotate-180' : ''
+                                        }`}
+                                />
                             </button>
                         ) : (
-                            <div className="flex gap-4">
-                                {/* <Link to="/login" className="text-sm font-semibold leading-6 text-indigo-600 hover:text-indigo-500">Log in</Link> */}
-                            </div>
+                            <Link
+                                to="/login"
+                                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm hover:shadow-md"
+                            >
+                                <User size={18} />
+                                Log in
+                            </Link>
                         )}
 
                         {/* Dropdown Menu */}
@@ -86,10 +110,10 @@ const Header = ({ toggleSidebar }) => {
                                 aria-labelledby="user-menu-button"
                                 tabIndex="-1"
                             >
-                                <div className="px-4 py-3 border-b border-gray-50">
+                                {/* <div className="px-4 py-3 border-b border-gray-50">
                                     <p className="text-sm font-medium text-gray-900">Signed in as</p>
                                     <p className="text-xs text-gray-500 truncate mt-1">{user.email}</p>
-                                </div>
+                                </div> */}
 
                                 <Link
                                     to="/profile"
@@ -98,7 +122,17 @@ const Header = ({ toggleSidebar }) => {
                                     tabIndex="-1"
                                     onClick={() => setProfileOpen(false)}
                                 >
-                                    <User className="h-4 w-4" /> Your Profile
+                                    <User className="h-4 w-4" />Profile
+                                </Link>
+
+                                <Link
+                                    to="/change-password"
+                                    className="block px-4 py-2.5 text-sm font-medium text-slate-600 hover:text-indigo-600 hover:bg-indigo-50 flex items-center gap-3 transition-colors"
+                                    role="menuitem"
+                                    tabIndex="-1"
+                                    onClick={() => setProfileOpen(false)}
+                                >
+                                    <Key className="h-4 w-4" /> Change Password
                                 </Link>
 
                                 <Link

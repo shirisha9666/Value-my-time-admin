@@ -10,17 +10,28 @@ const Login = () => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const success = await login(email, password);
-        if (success) {
-            navigate('/');
-        }
+
+        // Frontend-only mock authentication (no backend API call)
+        const mockUser = {
+            name: email.split('@')[0], // Use email username as name
+            email: email,
+            role: 'Admin'
+        };
+
+        // Store in localStorage directly
+        localStorage.setItem('token', 'mock-token-' + Date.now());
+        localStorage.setItem('user', JSON.stringify(mockUser));
+
+        // Navigate to dashboard
+        navigate('/');
+        window.location.reload(); // Reload to trigger AuthContext to read from localStorage
     };
 
     return (
         <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 sm:px-6 lg:px-8">
             <div className="sm:mx-auto sm:w-full sm:max-w-md">
                 <h2 className="mt-6 text-center text-3xl font-extrabold text-slate-900">
-                    BuyMyTime app
+                    BuyMyTime Dashboard
                 </h2>
             </div>
 
@@ -81,7 +92,7 @@ const Login = () => {
                         </div>
                     </form>
 
-                    <div className="mt-6">
+                    {/* <div className="mt-6">
                         <div className="relative">
                             <div className="absolute inset-0 flex items-center">
                                 <div className="w-full border-t border-slate-300" />
@@ -95,7 +106,7 @@ const Login = () => {
                         <div className="mt-6 text-center">
                             <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">Create a new account</Link>
                         </div>
-                    </div>
+                    </div> */}
                 </div>
             </div>
         </div>
