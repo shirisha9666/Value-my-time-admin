@@ -1,0 +1,56 @@
+import React from 'react';
+import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import { Toaster } from 'react-hot-toast';
+import DashboardLayout from './layouts/DashboardLayout';
+import Dashboard from './pages/Dashboard';
+import Experts from './pages/Experts';
+import Payments from './pages/Payments';
+import Login from './pages/auth/Login';
+import Signup from './pages/auth/Signup';
+import ForgotPassword from './pages/auth/ForgotPassword';
+import ResetPassword from './pages/auth/ResetPassword';
+import { AuthProvider } from './context/AuthContext';
+
+// Simple placeholder page component for other routes
+const PlaceholderPage = ({ title }) => (
+  <div className="space-y-6">
+    <div>
+      <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
+      <p className="mt-1 text-sm text-slate-500">Manage your {title.toLowerCase()} here.</p>
+    </div>
+    <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 h-96 flex items-center justify-center text-slate-400">
+      {title} Content Placeholder
+    </div>
+  </div>
+);
+
+function App() {
+  return (
+    <AuthProvider>
+      <Router>
+        <Toaster position="top-right" />
+        <Routes>
+          {/* Public Auth Routes */}
+          <Route path="/login" element={<Login />} />
+          <Route path="/register" element={<Signup />} />
+          <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/resetpassword/:token" element={<ResetPassword />} />
+
+          <Route path="/" element={<DashboardLayout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="customers" element={<PlaceholderPage title="Customers" />} />
+            <Route path="experts" element={<Experts />} />
+            <Route path="bookings" element={<PlaceholderPage title="Bookings" />} />
+            <Route path="payments" element={<Payments />} />
+            <Route path="settings" element={<PlaceholderPage title="Settings" />} />
+            <Route path="profile" element={<PlaceholderPage title="User Profile" />} />
+            {/* Redirect unknown routes to dashboard */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Route>
+        </Routes>
+      </Router>
+    </AuthProvider>
+  );
+}
+
+export default App;
