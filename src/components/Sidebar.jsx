@@ -43,7 +43,6 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
 
                 <nav className="flex flex-col p-6 space-y-2 overflow-y-auto h-[calc(100vh-5rem)]">
                     <div className="pb-4">
-                        <p className="px-3 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">Menu</p>
                         {menuItems.map((item) => (
                             <NavLink
                                 key={item.name}

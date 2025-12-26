@@ -35,21 +35,14 @@ const StatCard = ({ title, value, change, icon: Icon, trend, color, gradient }) 
 
 const Dashboard = () => {
     return (
-        <div className="space-y-8">
-            <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div className="space-y-2">
+            {/* <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div>
                     <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Dashboard Overview</h1>
                     <p className="mt-1 text-slate-500">Welcome back, Admin! Here's what's happening today.</p>
                 </div>
-                <div className="flex gap-3">
-                    <button className="px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm">
-                        Export Report
-                    </button>
-                    <button className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-sm font-medium hover:bg-indigo-700 transition-colors shadow-sm shadow-indigo-200">
-                        Create New
-                    </button>
-                </div>
-            </div>
+
+            </div> */}
 
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                 <StatCard

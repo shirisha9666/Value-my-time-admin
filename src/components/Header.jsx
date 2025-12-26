@@ -18,13 +18,13 @@ const Header = ({ toggleSidebar }) => {
         <header className="sticky top-0 z-30 flex h-20 flex-shrink-0 bg-white/80 backdrop-blur-md border-b border-slate-100 transition-all duration-300">
             <div className="flex flex-1 justify-between px-4 sm:px-6 lg:px-8">
                 <div className="flex flex-1 items-center gap-4">
-                    <button
+                    {/* <button
                         type="button"
                         className="lg:hidden -ml-2 p-2 text-slate-500 hover:bg-slate-50 rounded-lg transition-colors"
                         onClick={toggleSidebar}
                     >
                         <Menu size={24} />
-                    </button>
+                    </button> */}
 
                     <div className="hidden md:flex items-center max-w-md w-full">
                         <div className="relative w-full">
@@ -41,11 +41,11 @@ const Header = ({ toggleSidebar }) => {
                 </div>
 
                 <div className="ml-4 flex items-center gap-2 sm:gap-4">
-                    <button className="p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all relative">
+                    {/* <button className="p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all relative">
                         <span className="sr-only">View notifications</span>
                         <Bell size={20} />
                         <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse"></span>
-                    </button>
+                    </button> */}
 
                     <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-slate-200" aria-hidden="true" />
 
@@ -73,7 +73,7 @@ const Header = ({ toggleSidebar }) => {
                             </button>
                         ) : (
                             <div className="flex gap-4">
-                                <Link to="/login" className="text-sm font-semibold leading-6 text-indigo-600 hover:text-indigo-500">Log in</Link>
+                                {/* <Link to="/login" className="text-sm font-semibold leading-6 text-indigo-600 hover:text-indigo-500">Log in</Link> */}
                             </div>
                         )}
 
