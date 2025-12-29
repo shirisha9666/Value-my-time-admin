@@ -11,6 +11,12 @@ import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 import Profile from './pages/Profile';
 import ChangePassword from './pages/ChangePassword';
+import ConsultantList from './pages/consultants/ConsultantList';
+import ConsultantDetail from './pages/consultants/ConsultantDetail';
+import CustomerList from './pages/customers/CustomerList';
+import CustomerDetail from './pages/customers/CustomerDetail';
+import BookingList from './pages/bookings/BookingList';
+import BookingDetail from './pages/bookings/BookingDetail';
 import { AuthProvider } from './context/AuthContext';
 
 // Simple placeholder page component for other routes
@@ -40,9 +46,13 @@ function App() {
 
           <Route path="/" element={<DashboardLayout />}>
             <Route index element={<Dashboard />} />
-            <Route path="customers" element={<PlaceholderPage title="Customers" />} />
-            <Route path="consultants" element={<Experts />} />
-            <Route path="bookings" element={<PlaceholderPage title="Bookings" />} />
+            <Route path="customers" element={<CustomerList />} />
+            <Route path="customers/:id" element={<CustomerDetail />} />
+            <Route path="experts" element={<Experts />} />
+            <Route path="consultants" element={<ConsultantList />} />
+            <Route path="consultants/:id" element={<ConsultantDetail />} />
+            <Route path="bookings" element={<BookingList />} />
+            <Route path="bookings/:id" element={<BookingDetail />} />
             <Route path="payments" element={<Payments />} />
             <Route path="settings" element={<PlaceholderPage title="Settings" />} />
             <Route path="profile" element={<Profile />} />
