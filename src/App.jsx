@@ -17,6 +17,9 @@ import CustomerList from './pages/customers/CustomerList';
 import CustomerDetail from './pages/customers/CustomerDetail';
 import BookingList from './pages/bookings/BookingList';
 import BookingDetail from './pages/bookings/BookingDetail';
+import TransactionList from './pages/transactions/TransactionList';
+import SupportTicketList from './pages/support/SupportTicketList';
+import SupportTicketDetail from './pages/support/SupportTicketDetail';
 import { AuthProvider } from './context/AuthContext';
 
 // Simple placeholder page component for other routes
@@ -53,6 +56,9 @@ function App() {
             <Route path="consultants/:id" element={<ConsultantDetail />} />
             <Route path="bookings" element={<BookingList />} />
             <Route path="bookings/:id" element={<BookingDetail />} />
+            <Route path="transactions" element={<TransactionList />} />
+            <Route path="support" element={<SupportTicketList />} />
+            <Route path="support/:id" element={<SupportTicketDetail />} />
             <Route path="payments" element={<Payments />} />
             <Route path="settings" element={<PlaceholderPage title="Settings" />} />
             <Route path="profile" element={<Profile />} />

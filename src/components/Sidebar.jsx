@@ -1,6 +1,6 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, Briefcase, Calendar, CreditCard, Settings, X, ChevronRight, User } from 'lucide-react';
+import { LayoutDashboard, Users, Briefcase, Calendar, CreditCard, Settings, X, ChevronRight, User, DollarSign, MessageCircle } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
@@ -10,6 +10,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         { name: 'Customers', icon: Users, path: '/customers' },
         { name: 'Consultants', icon: Briefcase, path: '/consultants' },
         { name: 'Bookings', icon: Calendar, path: '/bookings' },
+        { name: 'Transactions', icon: DollarSign, path: '/transactions' },
+        { name: 'Support Tickets', icon: MessageCircle, path: '/support' },
         { name: 'Payments', icon: CreditCard, path: '/payments' },
         { name: 'Settings', icon: Settings, path: '/settings' },
     ];
