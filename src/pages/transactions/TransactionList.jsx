@@ -459,7 +459,7 @@ const TransactionList = () => {
     };
 
     return (
-        <div className="p-2 bg-gray-50 min-h-screen">
+        <div className=" bg-gray-50 min-h-screen">
             {/* Header */}
             <div className="mb-4 flex items-center justify-between">
                 <div>

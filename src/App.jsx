@@ -20,6 +20,11 @@ import BookingDetail from './pages/bookings/BookingDetail';
 import TransactionList from './pages/transactions/TransactionList';
 import SupportTicketList from './pages/support/SupportTicketList';
 import SupportTicketDetail from './pages/support/SupportTicketDetail';
+import Settings from './pages/settings/Settings';
+import KYCList from './pages/kyc/KYCList';
+import KYCDetail from './pages/kyc/KYCDetail';
+import AdminUserList from './pages/admin/AdminUserList';
+import AdminUserDetail from './pages/admin/AdminUserDetail';
 import { AuthProvider } from './context/AuthContext';
 
 // Simple placeholder page component for other routes
@@ -60,7 +65,11 @@ function App() {
             <Route path="support" element={<SupportTicketList />} />
             <Route path="support/:id" element={<SupportTicketDetail />} />
             <Route path="payments" element={<Payments />} />
-            <Route path="settings" element={<PlaceholderPage title="Settings" />} />
+            <Route path="settings" element={<Settings />} />
+            <Route path="kyc" element={<KYCList />} />
+            <Route path="kyc/:id" element={<KYCDetail />} />
+            <Route path="admins" element={<AdminUserList />} />
+            <Route path="admins/:id" element={<AdminUserDetail />} />
             <Route path="profile" element={<Profile />} />
             <Route path="change-password" element={<ChangePassword />} />
             {/* Redirect unknown routes to dashboard */}
