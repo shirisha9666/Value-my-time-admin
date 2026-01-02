@@ -25,20 +25,9 @@ import KYCList from './pages/kyc/KYCList';
 import KYCDetail from './pages/kyc/KYCDetail';
 import AdminUserList from './pages/admin/AdminUserList';
 import AdminUserDetail from './pages/admin/AdminUserDetail';
+import ProtectedRoute from './components/ProtectedRoute';
+import PublicRoute from './components/PublicRoute';
 import { AuthProvider } from './context/AuthContext';
-
-// Simple placeholder page component for other routes
-const PlaceholderPage = ({ title }) => (
-  <div className="space-y-6">
-    <div>
-      <h1 className="text-2xl font-bold text-slate-900">{title}</h1>
-      <p className="mt-1 text-sm text-slate-500">Manage your {title.toLowerCase()} here.</p>
-    </div>
-    <div className="rounded-xl bg-white p-6 shadow-sm ring-1 ring-slate-200 h-96 flex items-center justify-center text-slate-400">
-      {title} Content Placeholder
-    </div>
-  </div>
-);
 
 function App() {
   return (
@@ -46,13 +35,14 @@ function App() {
       <Router>
         <Toaster position="top-right" />
         <Routes>
-          {/* Public Auth Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Signup />} />
-          <Route path="/forgot-password" element={<ForgotPassword />} />
-          <Route path="/resetpassword/:token" element={<ResetPassword />} />
+          {/* Public Auth Routes (Redirect to Dashboard if logged in) */}
+          <Route path="/login" element={<PublicRoute><Login /></PublicRoute>} />
+          <Route path="/register" element={<PublicRoute><Signup /></PublicRoute>} />
+          <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
+          <Route path="/resetpassword/:token" element={<PublicRoute><ResetPassword /></PublicRoute>} />
 
-          <Route path="/" element={<DashboardLayout />}>
+          {/* Protected Dashboard Routes (Redirect to Login if not logged in) */}
+          <Route path="/" element={<ProtectedRoute><DashboardLayout /></ProtectedRoute>}>
             <Route index element={<Dashboard />} />
             <Route path="customers" element={<CustomerList />} />
             <Route path="customers/:id" element={<CustomerDetail />} />
