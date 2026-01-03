@@ -21,9 +21,23 @@ const ConsultantList = () => {
         total: 0
     });
 
+    const [useDummyData, setUseDummyData] = useState(true);
+
+    const matchFilter = (consultant, filterText) => {
+        if (!filterText) return true;
+        const search = filterText.toLowerCase();
+        return (
+            consultant.name?.toLowerCase().includes(search) ||
+            consultant.userId?.name?.toLowerCase().includes(search) ||
+            consultant.userId?.email?.toLowerCase().includes(search) ||
+            consultant.primaryProfession?.toLowerCase().includes(search)
+        );
+    };
+
     useEffect(() => {
         fetchConsultants();
-    }, [filters, pagination.currentPage]);
+    }, [filters, pagination.currentPage, useDummyData]);
+
     const DUMMY_CONSULTANTS = Array.from({ length: 20 }).map((_, i) => ({
         _id: `dummy-${i}`,
         name: `Consultant ${i + 1}`,
@@ -46,42 +60,49 @@ const ConsultantList = () => {
     }));
 
     const fetchConsultants = async () => {
+        setLoading(true);
         try {
-            // setLoading(true);
-            const params = {
-                page: pagination.currentPage,
-                limit: 20,
-                ...(filters.status && { status: filters.status }),
-                ...(filters.kycStatus && { kycStatus: filters.kycStatus }),
-                ...(filters.search && { search: filters.search })
-            };
+            if (useDummyData) {
+                // Simulate API Delay
+                await new Promise(resolve => setTimeout(resolve, 600));
 
-            // const response = await axiosInstance.get('/admin/consultants', { params });
+                let filtered = DUMMY_CONSULTANTS;
+                if (filters.status) filtered = filtered.filter(c => c.accountStatus === filters.status);
+                if (filters.kycStatus) filtered = filtered.filter(c => c.kyc?.kycStatus === filters.kycStatus);
+                if (filters.search) filtered = filtered.filter(c => matchFilter(c, filters.search));
 
-            // if (response.data?.data?.length > 1) {
-            //     setConsultants(response.data.data);
-            //     setPagination({
-            //         currentPage: response.data.currentPage,
-            //         totalPages: response.data.totalPages,
-            //         total: response.data.count
-            //     });
-            // } else {
-            // 🔹 Fallback to dummy data
-            setConsultants(DUMMY_CONSULTANTS);
-            setPagination({
-                currentPage: 1,
-                totalPages: 1,
-                total: DUMMY_CONSULTANTS.length
-            });
-            // }
-            //  setPagination({
-            //             currentPage: response.data.currentPage,
-            //             totalPages: response.data.totalPages,
-            //             total: response.data.count
-            //         });
+                setConsultants(filtered);
+                setPagination({
+                    currentPage: 1,
+                    totalPages: 1,
+                    total: filtered.length
+                });
+            } else {
+                const params = {
+                    page: pagination.currentPage,
+                    limit: 20,
+                    ...(filters.status && { status: filters.status }),
+                    ...(filters.kycStatus && { kycStatus: filters.kycStatus }),
+                    ...(filters.search && { search: filters.search })
+                };
+
+                const response = await axiosInstance.get('/admin/consultants', { params });
+
+                if (response.data?.success) {
+                    setConsultants(response.data.data);
+                    setPagination({
+                        currentPage: response.data.pagination?.page || 1,
+                        totalPages: response.data.pagination?.pages || 1,
+                        total: response.data.count || 0
+                    });
+                }
+            }
         } catch (error) {
-            // toast.error('Failed to fetch consultants');
             console.error(error);
+            if (!useDummyData) {
+                toast.error('API failed. Switching to Dummy Data.');
+                setUseDummyData(true); // Automatic fallback
+            }
         } finally {
             setLoading(false);
         }
@@ -140,10 +161,21 @@ const ConsultantList = () => {
                         Manage consultant profiles, KYC, and approvals
                     </p>
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors">
-                    <Download size={18} />
-                    Export CSV
-                </button>
+                <div className="flex gap-2">
+                    <button
+                        onClick={() => setUseDummyData(!useDummyData)}
+                        className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors border ${useDummyData
+                                ? 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                            }`}
+                    >
+                        {useDummyData ? '🧪 Dummy Data' : '🔌 Live API'}
+                    </button>
+                    <button className="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg transition-colors text-sm font-medium">
+                        <Download size={18} />
+                        Export CSV
+                    </button>
+                </div>
             </div>
 
             {/* Filters */}

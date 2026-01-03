@@ -168,8 +168,12 @@ const CustomerList = () => {
                 setLoading(false);
             }
         } catch (error) {
-            toast.error('Failed to fetch customers');
             console.error(error);
+            if (!useDummyData) {
+                toast.error('API failed. Switching to Dummy Data.');
+                setUseDummyData(true); // Automatic fallback
+            }
+        } finally {
             setLoading(false);
         }
     };
@@ -197,6 +201,15 @@ const CustomerList = () => {
                     <p className="text-sm text-slate-500 mt-1">Manage and monitor demand-side participants</p>
                 </div>
                 <div className="flex items-center gap-2">
+                    <button
+                        onClick={() => setUseDummyData(!useDummyData)}
+                        className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors border ${useDummyData
+                                ? 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
+                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+                            }`}
+                    >
+                        {useDummyData ? '🧪 Dummy Data' : '🔌 Live API'}
+                    </button>
                     <button
                         onClick={() => toast.success('Exporting customers...')}
                         className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"

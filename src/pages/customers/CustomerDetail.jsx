@@ -20,14 +20,41 @@ const CustomerDetail = () => {
         fetchCustomerDetails();
     }, [id]);
 
+    const DUMMY_CUSTOMER = {
+        _id: 'u1-dummy',
+        name: 'Rahul Sharma',
+        email: 'rahul.sharma@example.com',
+        emailVerified: true,
+        mobile: '+91 9876543210',
+        mobileVerified: true,
+        city: 'Mumbai',
+        state: 'Maharashtra',
+        country: 'India',
+        accountStatus: 'active',
+        role: 'user',
+        createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(),
+        registrationSource: 'web',
+        lastLogin: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+        preferredLanguages: ['English', 'Hindi'],
+        bio: 'Tech enthusiast and regular user of consultation services.'
+    };
+
     const fetchCustomerDetails = async () => {
         try {
             setLoading(true);
             const response = await axiosInstance.get(`/admin/users/${id}`);
-            setCustomer(response.data.data);
+            if (response.data?.data) {
+                setCustomer(response.data.data);
+            } else {
+                throw new Error('No data');
+            }
         } catch (error) {
-            toast.error('Failed to fetch customer details');
-            console.error(error);
+            console.error("API failed or user not found, falling back to dummy data", error);
+            // Fallback to dummy data if API fails or returns no data
+            // In a real app, you might want check status code ie 404 vs 500
+            // For this request: "view button ... when api data not come ... show dummy"
+            setCustomer(DUMMY_CUSTOMER);
+            toast('Viewing Dummy Data (API Unreachable)', { icon: '🧪' });
         } finally {
             setLoading(false);
         }
@@ -174,8 +201,8 @@ const CustomerDetail = () => {
                         key={tab.id}
                         onClick={() => setActiveTab(tab.id)}
                         className={`px-6 py-4 text-sm font-medium flex items-center gap-2 transition-all border-b-2 relative ${activeTab === tab.id
-                                ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30'
-                                : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'
+                            ? 'border-indigo-600 text-indigo-600 bg-indigo-50/30'
+                            : 'border-transparent text-slate-500 hover:text-slate-700 hover:bg-slate-50'
                             }`}
                     >
                         <tab.icon size={16} />

@@ -20,14 +20,60 @@ const ConsultantDetail = () => {
         fetchConsultantDetails();
     }, [id]);
 
+    const DUMMY_CONSULTANT = {
+        _id: 'dummy-c1',
+        name: 'Amit Verma',
+        userId: {
+            name: 'Amit Verma',
+            email: 'amit.verma@example.com',
+            mobile: '+91 9898989898',
+            city: 'Bangalore',
+            state: 'Karnataka'
+        },
+        primaryProfession: 'Data Scientist',
+        yearsOfExperience: 8,
+        categories: ['AI', 'Machine Learning', 'Data Analysis'],
+        languages: ['English', 'Hindi'],
+        bio: 'Senior Data Scientist with industry experience in Fintech.',
+        accountStatus: 'active',
+        isVerifiedBadge: true,
+        kyc: {
+            kycStatus: 'verified',
+            aadhaar: { verified: true, number: 'XXXX-XXXX-1234' },
+            pan: { verified: true, number: 'ABCDE1234F' },
+            bankAccount: { verified: true, holderName: 'Amit Verma', accountNumber: 'XXXXXX5678', ifsc: 'HDFC0001234' }
+        },
+        metrics: {
+            totalSessions: 45,
+            completedSessions: 42,
+            cancelledSessions: 3,
+            averageRating: 4.8
+        },
+        earnings: {
+            totalEarnings: 84000,
+            walletBalance: 12000,
+            totalWithdrawn: 72000,
+            platformCommission: 10
+        },
+        services: [
+            { type: 'video', isActive: true, durations: [15, 30, 60], pricing: [{ duration: 15, price: 500 }, { duration: 30, price: 1000 }, { duration: 60, price: 1800 }] }
+        ],
+        createdAt: new Date(Date.now() - 100 * 24 * 60 * 60 * 1000).toISOString()
+    };
+
     const fetchConsultantDetails = async () => {
         try {
             setLoading(true);
             const response = await axiosInstance.get(`/admin/consultants/${id}`);
-            setConsultant(response.data.data);
+            if (response.data?.data) {
+                setConsultant(response.data.data);
+            } else {
+                throw new Error('No Data');
+            }
         } catch (error) {
-            toast.error('Failed to fetch consultant details');
-            console.error(error);
+            console.error("API failed or consultant not found, falling back to dummy data", error);
+            setConsultant(DUMMY_CONSULTANT);
+            toast('Viewing Dummy Data (API Unreachable)', { icon: '🧪' });
         } finally {
             setLoading(false);
         }
