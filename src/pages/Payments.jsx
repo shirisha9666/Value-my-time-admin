@@ -46,10 +46,10 @@ const Payments = () => {
                     <h1 className="text-2xl font-bold text-slate-900">Finance Dashboard</h1>
                     <p className="mt-1 text-sm text-slate-500">Track platform revenue and manage payments.</p>
                 </div>
-                <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm">
+                {/* <button className="flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-600 rounded-lg text-sm font-medium hover:bg-slate-50 transition-colors shadow-sm">
                     <Download size={18} />
                     Export Report
-                </button>
+                </button> */}
             </div>
 
             <div className="grid gap-6 lg:grid-cols-3">

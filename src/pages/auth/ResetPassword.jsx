@@ -1,21 +1,33 @@
 import React, { useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import toast from 'react-hot-toast';
 
 const ResetPassword = () => {
     const [password, setPassword] = useState('');
     const [confirmPassword, setConfirmPassword] = useState('');
-    const { token } = useParams(); // Should match route param :token (renamed to :resetToken in App route definition if needed)
+    const { token } = useParams();
     const { resetPassword } = useAuth();
     const navigate = useNavigate();
+    const [loading, setLoading] = useState(false);
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (password !== confirmPassword) {
-            alert('Passwords do not match');
+
+        if (password.length < 6) {
+            toast.error('Password must be at least 6 characters');
             return;
         }
+
+        if (password !== confirmPassword) {
+            toast.error('Passwords do not match');
+            return;
+        }
+
+        setLoading(true);
         const success = await resetPassword(token, password);
+        setLoading(false);
+
         if (success) {
             navigate('/login');
         }
@@ -68,10 +80,11 @@ const ResetPassword = () => {
 
                         <div>
                             <button
+                                disabled={loading}
                                 type="submit"
-                                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400"
                             >
-                                Update Password
+                                {loading ? 'Updating...' : 'Update Password'}
                             </button>
                         </div>
                     </form>

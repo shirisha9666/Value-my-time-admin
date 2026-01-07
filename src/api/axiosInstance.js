@@ -1,37 +1,56 @@
 import axios from 'axios';
 
-// Create a centralized Axios instance
+/**
+ * Central Axios Instance
+ * - Token is attached ONLY when authenticate !== false
+ * - Default: authenticated requests
+ */
+
 const axiosInstance = axios.create({
-    baseURL: 'http://localhost:5000/api', // Should be in .env in production
+    //baseURL: 'http://localhost:5000/api',
+    baseURL: "https://buymytime-api.onrender.com/api",
     headers: {
         'Content-Type': 'application/json',
     },
 });
 
-// Request Interceptor: Attach Token
+/**
+ * Request Interceptor
+ */
 axiosInstance.interceptors.request.use(
     (config) => {
-        const token = localStorage.getItem('token');
-        if (token) {
-            config.headers['Authorization'] = `Bearer ${token}`;
+        // Default: authenticate = true
+        const authenticate = config.authenticate !== false;
+
+        if (authenticate) {
+            const token = localStorage.getItem('token');
+            if (token) {
+                config.headers.Authorization = `Bearer ${token}`;
+            }
         }
+
         return config;
     },
-    (error) => {
-        return Promise.reject(error);
-    }
+    (error) => Promise.reject(error)
 );
 
-// Response Interceptor: Handle Global Errors (like 401)
+/**
+ * Response Interceptor (Global Error Handling)
+ */
 axiosInstance.interceptors.response.use(
     (response) => response,
     (error) => {
-        // Optional: Handle token expiration here if needed
-        // if (error.response && error.response.status === 401) {
-        //     localStorage.removeItem('token');
-        //     localStorage.removeItem('user');
-        //     window.location.href = '/login';
-        // }
+        if (error.response?.status === 401) {
+            console.warn('Unauthorized – token expired or invalid');
+
+            // Optional auto-logout
+            localStorage.removeItem('token');
+            localStorage.removeItem('user');
+
+            // Optional redirect
+            // window.location.href = '/login';
+        }
+
         return Promise.reject(error);
     }
 );

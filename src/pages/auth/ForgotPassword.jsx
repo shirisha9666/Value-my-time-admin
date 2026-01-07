@@ -7,9 +7,13 @@ const ForgotPassword = () => {
     const { forgotPassword } = useAuth();
     const [sent, setSent] = useState(false);
 
+    const [loading, setLoading] = useState(false);
+
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setLoading(true);
         const success = await forgotPassword(email);
+        setLoading(false);
         if (success) {
             setSent(true);
         }
@@ -22,7 +26,7 @@ const ForgotPassword = () => {
                     Reset your password
                 </h2>
                 <p className="mt-2 text-center text-sm text-slate-600">
-                    Enter your email and we'll send you a link to get back into your account.
+                    Enter your email and we'll send you a new random password to get back into your account.
                 </p>
             </div>
 
@@ -50,17 +54,18 @@ const ForgotPassword = () => {
 
                             <div>
                                 <button
+                                    disabled={loading}
                                     type="submit"
-                                    className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    className="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 disabled:bg-indigo-400"
                                 >
-                                    Send Reset Link
+                                    {loading ? 'Sending...' : 'Send New Password'}
                                 </button>
                             </div>
                         </form>
                     ) : (
                         <div className="text-center">
                             <h3 className="text-lg font-medium text-green-600">Check your email</h3>
-                            <p className="mt-2 text-sm text-slate-500">We have sent a password reset link to {email}.</p>
+                            <p className="mt-2 text-sm text-slate-500">We have sent a new random password to {email}.</p>
                             <div className="mt-6">
                                 <Link to="/login" className="text-indigo-600 hover:text-indigo-500 font-medium">Back to Login</Link>
                             </div>
@@ -74,7 +79,7 @@ const ForgotPassword = () => {
                     )}
                 </div>
             </div>
-        </div>
+        </div >
     );
 };
 

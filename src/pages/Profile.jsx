@@ -3,12 +3,28 @@ import { useAuth } from '../context/AuthContext';
 import { User, Mail, Shield, Camera } from 'lucide-react';
 
 const Profile = () => {
-    const { user } = useAuth();
+    const { user, updateProfile } = useAuth();
     const [formData, setFormData] = useState({
         name: user?.name || '',
         email: user?.email || '',
+        city: user?.city || '',
+        state: user?.state || '',
         role: user?.role || 'Admin'
     });
+    const [loading, setLoading] = useState(false);
+
+    // Sync state with user context when it updates (e.g. after /me fetch)
+    React.useEffect(() => {
+        if (user) {
+            setFormData({
+                name: user.name || '',
+                email: user.email || '',
+                city: user.city || '',
+                state: user.state || '',
+                role: user.role || 'Admin'
+            });
+        }
+    }, [user]);
 
     const handleChange = (e) => {
         setFormData({
@@ -17,13 +33,21 @@ const Profile = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        // Update user profile (frontend only for now)
-        const updatedUser = { ...user, ...formData };
-        localStorage.setItem('user', JSON.stringify(updatedUser));
-        alert('Profile updated successfully!');
-        window.location.reload();
+        setLoading(true);
+        // Remove role from data as it cannot be updated here
+        const { role, ...profileData } = formData;
+
+        await updateProfile(profileData);
+        setLoading(false);
+    };
+
+    // Calculate profile completion
+    const calculateCompletion = () => {
+        const fields = ['name', 'email', 'city', 'state'];
+        const filled = fields.filter(field => formData[field]);
+        return Math.round((filled.length / fields.length) * 100);
     };
 
     return (
@@ -39,17 +63,35 @@ const Profile = () => {
                     <div className="flex items-center gap-6 pb-8 border-b border-slate-100">
                         <div className="relative">
                             <div className="h-24 w-24 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 p-[3px]">
-                                <div className="h-full w-full rounded-full bg-white flex items-center justify-center text-indigo-600 font-bold text-3xl">
-                                    {user?.name ? user.name.charAt(0).toUpperCase() : <User className="h-10 w-10" />}
-                                </div>
+                                {user?.profilePicture ? (
+                                    <img
+                                        src={user.profilePicture}
+                                        alt={user.name}
+                                        className="h-full w-full rounded-full object-cover border-2 border-white"
+                                    />
+                                ) : (
+                                    <div className="h-full w-full rounded-full bg-white flex items-center justify-center text-indigo-600 font-bold text-3xl border-2 border-white">
+                                        {user?.name ? user.name.charAt(0).toUpperCase() : <User className="h-10 w-10" />}
+                                    </div>
+                                )}
                             </div>
                             <button className="absolute bottom-0 right-0 h-8 w-8 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white flex items-center justify-center shadow-lg transition-colors">
                                 <Camera size={16} />
                             </button>
                         </div>
                         <div>
-                            <h2 className="text-lg font-semibold text-slate-900">{user?.name || 'Admin User'}</h2>
-                            <p className="text-sm text-slate-500">{user?.email || 'admin@buymytime.com'}</p>
+                            <h2 className="text-lg font-semibold text-slate-900">{user?.name || 'User'}</h2>
+                            <p className="text-sm text-slate-500">{user?.email || ''}</p>
+
+                            <div className="mt-4 flex items-center gap-4">
+                                <div className="h-2 w-32 bg-slate-100 rounded-full overflow-hidden">
+                                    <div
+                                        className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+                                        style={{ width: `${calculateCompletion()}%` }}
+                                    ></div>
+                                </div>
+                                <span className="text-xs font-medium text-slate-600">{calculateCompletion()}% Complete</span>
+                            </div>
                         </div>
                     </div>
 
@@ -90,8 +132,42 @@ const Profile = () => {
                                 />
                             </div>
 
-                            {/* Role Field (Read-only) */}
+                            {/* City Field */}
                             <div>
+                                <label htmlFor="city" className="block text-sm font-medium text-slate-700 mb-2">
+                                    <User className="inline h-4 w-4 mr-1" />
+                                    City
+                                </label>
+                                <input
+                                    type="text"
+                                    name="city"
+                                    id="city"
+                                    value={formData.city}
+                                    onChange={handleChange}
+                                    className="block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                                    placeholder="Enter your city"
+                                />
+                            </div>
+
+                            {/* State Field */}
+                            <div>
+                                <label htmlFor="state" className="block text-sm font-medium text-slate-700 mb-2">
+                                    <User className="inline h-4 w-4 mr-1" />
+                                    State
+                                </label>
+                                <input
+                                    type="text"
+                                    name="state"
+                                    id="state"
+                                    value={formData.state}
+                                    onChange={handleChange}
+                                    className="block w-full px-4 py-3 border border-slate-300 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
+                                    placeholder="Enter your state"
+                                />
+                            </div>
+
+                            {/* Role Field (Read-only) */}
+                            <div className="sm:col-span-2">
                                 <label htmlFor="role" className="block text-sm font-medium text-slate-700 mb-2">
                                     <Shield className="inline h-4 w-4 mr-1" />
                                     Role
@@ -111,9 +187,17 @@ const Profile = () => {
                         <div className="flex justify-end pt-6 border-t border-slate-100">
                             <button
                                 type="submit"
-                                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                disabled={loading}
+                                className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex items-center gap-2"
                             >
-                                Save Changes
+                                {loading ? (
+                                    <>
+                                        <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                        Saving...
+                                    </>
+                                ) : (
+                                    'Save Changes'
+                                )}
                             </button>
                         </div>
                     </form>

@@ -7,7 +7,10 @@ const AuthContext = createContext();
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }) => {
-    const [user, setUser] = useState(null);
+    const [user, setUser] = useState(() => {
+        const storedUser = localStorage.getItem('user');
+        return storedUser ? JSON.parse(storedUser) : null;
+    });
     const [token, setToken] = useState(localStorage.getItem('token'));
     const [loading, setLoading] = useState(true);
 
@@ -18,15 +21,18 @@ export const AuthProvider = ({ children }) => {
                 return;
             }
             try {
-                const storedUser = localStorage.getItem('user');
-                if (storedUser) {
-                    setUser(JSON.parse(storedUser));
-                }
-                // Optional: Verify token with backend
-                // await axiosInstance.get('/users/me'); 
+                // Verify token and get fresh user data
+                const response = await axiosInstance.get('/users/me', {
+                    authenticate: true,
+                })
+                console.log(response.data.data)
+                setUser(response.data.data);
             } catch (error) {
                 console.error('Auth check failed:', error);
-                logout();
+                // Only logout if token is invalid (401)
+                if (error.response && error.response.status === 401) {
+                    logout();
+                }
             } finally {
                 setLoading(false);
             }
@@ -49,7 +55,7 @@ export const AuthProvider = ({ children }) => {
             return true;
         } catch (error) {
             console.error('Login failed:', error);
-            toast.error(error.response?.data?.message || 'Login failed');
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Action failed');
             return false;
         }
     };
@@ -74,7 +80,7 @@ export const AuthProvider = ({ children }) => {
             return true;
         } catch (error) {
             console.error('Signup failed:', error);
-            toast.error(error.response?.data?.message || 'Registration failed');
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Registration failed');
             return false;
         }
     };
@@ -93,7 +99,7 @@ export const AuthProvider = ({ children }) => {
             toast.success('Password reset email sent');
             return true;
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Failed to send reset email');
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Failed to send reset email');
             return false;
         }
     }
@@ -104,7 +110,35 @@ export const AuthProvider = ({ children }) => {
             toast.success('Password reset successful');
             return true;
         } catch (error) {
-            toast.error(error.response?.data?.message || 'Failed to reset password');
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Failed to reset password');
+            return false;
+        }
+    };
+
+    const updateProfile = async (profileData) => {
+        try {
+            const response = await axiosInstance.put('/users/profile/basic', profileData);
+
+            // Update local user state
+            const updatedUser = { ...user, ...response.data.data };
+            setUser(updatedUser);
+            localStorage.setItem('user', JSON.stringify(updatedUser));
+
+            toast.success('Profile updated successfully');
+            return true;
+        } catch (error) {
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Failed to update profile');
+            return false;
+        }
+    }
+
+    const changePassword = async (currentPassword, newPassword) => {
+        try {
+            await axiosInstance.put('/users/updatepassword', { currentPassword, newPassword });
+            toast.success('Password updated successfully');
+            return true;
+        } catch (error) {
+            toast.error(error.response?.data?.error || error.response?.data?.message || 'Failed to update password');
             return false;
         }
     }
@@ -117,7 +151,9 @@ export const AuthProvider = ({ children }) => {
         signup,
         logout,
         forgotPassword,
-        resetPassword
+        resetPassword,
+        updateProfile,
+        changePassword
     };
 
     return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

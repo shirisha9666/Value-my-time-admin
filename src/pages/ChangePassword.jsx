@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { Lock, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 const ChangePassword = () => {
+    const { changePassword } = useAuth();
     const [formData, setFormData] = useState({
         currentPassword: '',
         newPassword: '',
@@ -13,6 +15,7 @@ const ChangePassword = () => {
         new: false,
         confirm: false
     });
+    const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => {
         setFormData({
@@ -28,7 +31,7 @@ const ChangePassword = () => {
         });
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
 
         // Validation
@@ -42,15 +45,18 @@ const ChangePassword = () => {
             return;
         }
 
-        // Frontend-only password change (just show success message)
-        toast.success('Password changed successfully!');
+        setLoading(true);
+        const success = await changePassword(formData.currentPassword, formData.newPassword);
+        setLoading(false);
 
-        // Reset form
-        setFormData({
-            currentPassword: '',
-            newPassword: '',
-            confirmPassword: ''
-        });
+        if (success) {
+            // Reset form
+            setFormData({
+                currentPassword: '',
+                newPassword: '',
+                confirmPassword: ''
+            });
+        }
     };
 
     return (
@@ -160,9 +166,17 @@ const ChangePassword = () => {
                             <div className="flex justify-end pt-6 border-t border-slate-100">
                                 <button
                                     type="submit"
-                                    className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+                                    disabled={loading}
+                                    className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white font-medium rounded-lg shadow-sm hover:shadow-md transition-all focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 flex items-center gap-2"
                                 >
-                                    Update Password
+                                    {loading ? (
+                                        <>
+                                            <div className="h-4 w-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                                            Updating...
+                                        </>
+                                    ) : (
+                                        'Update Password'
+                                    )}
                                 </button>
                             </div>
                         </form>

@@ -74,23 +74,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                         ))}
                     </div>
 
-                    {/* Admin Profile Icon - Only show when logged in */}
-                    {/* {user && (
-                        <div className="mt-auto pt-8 border-t border-slate-50">
-                            <div className="px-4 py-3 rounded-xl bg-gradient-to-br from-indigo-50 to-purple-50 border border-indigo-100">
-                                <div className="flex items-center gap-3">
-                                    <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-indigo-500 to-purple-600 p-[2px]">
-                                        <div className="h-full w-full rounded-full bg-white flex items-center justify-center text-indigo-600 font-bold text-sm">
-                                            {user.name ? user.name.charAt(0).toUpperCase() : <User className="h-5 w-5" />}
-                                        </div>
-                                    </div>
-                                    <div className="flex-1 min-w-0">
-                                        <p className="text-sm font-semibold text-slate-900">Admin</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    )} */}
+
                 </nav>
             </aside>
         </>

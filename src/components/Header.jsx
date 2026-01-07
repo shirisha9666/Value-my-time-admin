@@ -69,7 +69,7 @@ const Header = ({ toggleSidebar }) => {
 
                     {/* Profile Dropdown */}
                     <div className="relative" ref={dropdownRef}>
-                        {user ? (
+                        {user && (
                             <button
                                 className="-m-1.5 flex items-center gap-2 p-1.5 focus:outline-none transition-all duration-200 hover:bg-slate-50 rounded-lg"
                                 id="user-menu-button"
@@ -91,14 +91,6 @@ const Header = ({ toggleSidebar }) => {
                                         }`}
                                 />
                             </button>
-                        ) : (
-                            <Link
-                                to="/login"
-                                className="flex items-center gap-2 px-4 py-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 rounded-lg transition-colors shadow-sm hover:shadow-md"
-                            >
-                                <User size={18} />
-                                Log in
-                            </Link>
                         )}
 
                         {/* Dropdown Menu */}
