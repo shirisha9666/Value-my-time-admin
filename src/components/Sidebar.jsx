@@ -8,7 +8,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     const menuItems = [
         { name: 'Dashboard', icon: LayoutDashboard, path: '/' },
         { name: 'Customers', icon: Users, path: '/customers' },
-        { name: 'Consultants', icon: Briefcase, path: '/consultants' },
+        { name: 'Experts', icon: Briefcase, path: '/experts' },
         { name: 'KYC Verification', icon: Shield, path: '/kyc' },
         { name: 'Bookings', icon: Calendar, path: '/bookings' },
         { name: 'Transactions', icon: DollarSign, path: '/transactions' },

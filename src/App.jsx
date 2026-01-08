@@ -11,8 +11,8 @@ import ForgotPassword from './pages/auth/ForgotPassword';
 import ResetPassword from './pages/auth/ResetPassword';
 import Profile from './pages/Profile';
 import ChangePassword from './pages/ChangePassword';
-import ConsultantList from './pages/consultants/ConsultantList';
-import ConsultantDetail from './pages/consultants/ConsultantDetail';
+import ExpertList from './pages/experts/ExpertList';
+import ExpertDetail from './pages/experts/ExpertDetail';
 import CustomerList from './pages/customers/CustomerList';
 import CustomerDetail from './pages/customers/CustomerDetail';
 import BookingList from './pages/bookings/BookingList';
@@ -47,8 +47,8 @@ function App() {
             <Route path="customers" element={<CustomerList />} />
             <Route path="customers/:id" element={<CustomerDetail />} />
             <Route path="experts" element={<Experts />} />
-            <Route path="consultants" element={<ConsultantList />} />
-            <Route path="consultants/:id" element={<ConsultantDetail />} />
+            <Route path="experts" element={<ExpertList />} />
+            <Route path="experts/:id" element={<ExpertDetail />} />
             <Route path="bookings" element={<BookingList />} />
             <Route path="bookings/:id" element={<BookingDetail />} />
             <Route path="transactions" element={<TransactionList />} />

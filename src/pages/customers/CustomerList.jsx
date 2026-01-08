@@ -8,171 +8,38 @@ import toast from 'react-hot-toast';
 import { useNavigate } from 'react-router-dom';
 
 // Dummy customer data
-const DUMMY_CUSTOMERS = [
-    {
-        _id: 'u1',
-        name: 'Rahul Sharma',
-        email: 'rahul.sharma@example.com',
-        mobile: '+91 9876543210',
-        city: 'Mumbai',
-        state: 'Maharashtra',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u2',
-        name: 'Priya Patel',
-        email: 'priya.patel@example.com',
-        mobile: '+91 9876543211',
-        city: 'Ahmedabad',
-        state: 'Gujarat',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 38 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u3',
-        name: 'Amit Kumar',
-        email: 'amit.kumar@example.com',
-        mobile: '+91 9876543212',
-        city: 'Delhi',
-        state: 'Delhi',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u4',
-        name: 'Sneha Reddy',
-        email: 'sneha.reddy@example.com',
-        mobile: '+91 9876543213',
-        city: 'Hyderabad',
-        state: 'Telangana',
-        accountStatus: 'blocked',
-        createdAt: new Date(Date.now() - 25 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u5',
-        name: 'Vikram Singh',
-        email: 'vikram.singh@example.com',
-        mobile: '+91 9876543214',
-        city: 'Jaipur',
-        state: 'Rajasthan',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u6',
-        name: 'Anjali Mehta',
-        email: 'anjali.mehta@example.com',
-        mobile: '+91 9876543215',
-        city: 'Pune',
-        state: 'Maharashtra',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 15 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u7',
-        name: 'Karan Malhotra',
-        email: 'karan.malhotra@example.com',
-        mobile: '+91 9876543216',
-        city: 'Bangalore',
-        state: 'Karnataka',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u8',
-        name: 'Divya Nair',
-        email: 'divya.nair@example.com',
-        mobile: '+91 9876543217',
-        city: 'Chennai',
-        state: 'Tamil Nadu',
-        accountStatus: 'restricted',
-        createdAt: new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u9',
-        name: 'Rohan Desai',
-        email: 'rohan.desai@example.com',
-        mobile: '+91 9876543218',
-        city: 'Surat',
-        state: 'Gujarat',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
-    },
-    {
-        _id: 'u10',
-        name: 'Neha Kapoor',
-        email: 'neha.kapoor@example.com',
-        mobile: '+91 9876543219',
-        city: 'Kolkata',
-        state: 'West Bengal',
-        accountStatus: 'active',
-        createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
-    }
-];
 
 const CustomerList = () => {
     const navigate = useNavigate();
     const [customers, setCustomers] = useState([]);
     const [loading, setLoading] = useState(true);
-    const [useDummyData, setUseDummyData] = useState(true); // Toggle for dummy data
     const [searchTerm, setSearchTerm] = useState('');
     const [statusFilter, setStatusFilter] = useState('all');
     const [pagination, setPagination] = useState({ page: 1, limit: 10, total: 0 });
 
     useEffect(() => {
         fetchCustomers();
-    }, [pagination.page, statusFilter, useDummyData]);
+    }, [pagination.page, statusFilter]);
 
     const fetchCustomers = async () => {
         try {
             setLoading(true);
 
-            if (useDummyData) {
-                // Use dummy data
-                setTimeout(() => {
-                    let filteredCustomers = [...DUMMY_CUSTOMERS];
-
-                    // Apply status filter
-                    if (statusFilter !== 'all') {
-                        filteredCustomers = filteredCustomers.filter(c => c.accountStatus === statusFilter);
-                    }
-
-                    // Apply search filter
-                    if (searchTerm) {
-                        const searchLower = searchTerm.toLowerCase();
-                        filteredCustomers = filteredCustomers.filter(c =>
-                            c.name.toLowerCase().includes(searchLower) ||
-                            c.email.toLowerCase().includes(searchLower) ||
-                            c.mobile.includes(searchLower)
-                        );
-                    }
-
-                    setCustomers(filteredCustomers);
-                    setPagination(prev => ({ ...prev, total: filteredCustomers.length }));
-                    setLoading(false);
-                }, 500);
-            } else {
-                // Use real API
-                const response = await axiosInstance.get('/admin/users', {
-                    params: {
-                        role: 'user',
-                        search: searchTerm,
-                        status: statusFilter === 'all' ? undefined : statusFilter,
-                        page: pagination.page,
-                        limit: pagination.limit
-                    }
-                });
-                setCustomers(response.data.data);
-                setPagination(prev => ({ ...prev, total: response.data.count }));
-                setLoading(false);
-            }
+            const response = await axiosInstance.get('/admin/users', {
+                params: {
+                    role: 'user',
+                    search: searchTerm,
+                    status: statusFilter === 'all' ? undefined : statusFilter,
+                    page: pagination.page,
+                    limit: pagination.limit
+                }
+            });
+            setCustomers(response.data.data);
+            setPagination(prev => ({ ...prev, total: response.data.count }));
+            setLoading(false);
         } catch (error) {
             console.error(error);
-            if (!useDummyData) {
-                toast.error('API failed. Switching to Dummy Data.');
-                setUseDummyData(true); // Automatic fallback
-            }
+            toast.error('Failed to fetch customers from API');
         } finally {
             setLoading(false);
         }
@@ -182,6 +49,30 @@ const CustomerList = () => {
         e.preventDefault();
         setPagination({ ...pagination, page: 1 });
         fetchCustomers();
+    };
+
+    const handleBlockUser = async (userId) => {
+        if (!window.confirm("Are you sure you want to block this user?")) return;
+        try {
+            await axiosInstance.put(`/admin/users/${userId}/block`);
+            toast.success("User blocked successfully");
+            fetchCustomers();
+        } catch (error) {
+            console.error(error);
+            toast.error("Failed to block user");
+        }
+    };
+
+    const handleUnblockUser = async (userId) => {
+        if (!window.confirm("Are you sure you want to unblock this user?")) return;
+        try {
+            await axiosInstance.put(`/admin/users/${userId}/unblock`);
+            toast.success("User unblocked successfully");
+            fetchCustomers();
+        } catch (error) {
+            console.error(error);
+            toast.error("Failed to unblock user");
+        }
     };
 
     const getStatusBadge = (status) => {
@@ -201,15 +92,6 @@ const CustomerList = () => {
                     <p className="text-sm text-slate-500 mt-1">Manage and monitor demand-side participants</p>
                 </div>
                 <div className="flex items-center gap-2">
-                    <button
-                        onClick={() => setUseDummyData(!useDummyData)}
-                        className={`px-3 py-2 text-xs font-medium rounded-lg transition-colors border ${useDummyData
-                                ? 'bg-indigo-50 text-indigo-700 border-indigo-200 hover:bg-indigo-100'
-                                : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
-                            }`}
-                    >
-                        {useDummyData ? '🧪 Dummy Data' : '🔌 Live API'}
-                    </button>
                     <button
                         onClick={() => toast.success('Exporting customers...')}
                         className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
@@ -242,6 +124,7 @@ const CustomerList = () => {
                             <option value="all">All Status</option>
                             <option value="active">Active</option>
                             <option value="blocked">Blocked</option>
+                            <option value="restricted">Restricted</option>
                         </select>
                     </div>
                 </div>
@@ -315,12 +198,23 @@ const CustomerList = () => {
                                                 >
                                                     <Eye size={18} />
                                                 </button>
-                                                <button
-                                                    className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
-                                                    title="Block User"
-                                                >
-                                                    <Ban size={18} />
-                                                </button>
+                                                {customer.accountStatus === 'blocked' ? (
+                                                    <button
+                                                        onClick={() => handleUnblockUser(customer._id)}
+                                                        className="p-2 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all"
+                                                        title="Unblock User"
+                                                    >
+                                                        <CheckCircle size={18} />
+                                                    </button>
+                                                ) : (
+                                                    <button
+                                                        onClick={() => handleBlockUser(customer._id)}
+                                                        className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
+                                                        title="Block User"
+                                                    >
+                                                        <Ban size={18} />
+                                                    </button>
+                                                )}
                                             </div>
                                         </td>
                                     </tr>
