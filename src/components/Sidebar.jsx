@@ -36,7 +36,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
                 <div className="flex h-20 items-center justify-between px-8 border-b border-slate-200/60">
                     <div className="flex items-center gap-3">
                         {logo ? (
-                            <img src={logo} alt="Value My Time" className=" " width={200} />
+                            <img src={logo} alt="Value My Time" className=" " width={500} />
                         ) : (
                             <>
                                 <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">

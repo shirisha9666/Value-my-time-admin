@@ -146,14 +146,17 @@ const CustomerList = () => {
                         </thead>
                         <tbody className="divide-y divide-slate-200">
                             {loading ? (
-                                Array(5).fill(0).map((_, i) => (
-                                    <tr key={i} className="animate-pulse">
-                                        <td colSpan="6" className="px-6 py-4 bg-slate-50/50"></td>
-                                    </tr>
-                                ))
+                                <tr>
+                                    <td colSpan={6} className="px-6 py-12">
+                                        <div className="flex flex-col items-center justify-center gap-3 text-slate-600">
+                                            <div className="animate-spin rounded-full h-8 w-8 border-2 border-slate-300 border-t-indigo-600"></div>
+                                            <span className="text-sm font-medium">Loading customers...</span>
+                                        </div>
+                                    </td>
+                                </tr>
                             ) : customers.length === 0 ? (
                                 <tr>
-                                    <td colSpan="6" className="px-6 py-12 text-center text-slate-500">
+                                    <td colSpan={6} className="px-6 py-12 text-center text-slate-500">
                                         No customers found matching your criteria.
                                     </td>
                                 </tr>
