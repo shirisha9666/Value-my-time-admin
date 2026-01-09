@@ -1,7 +1,8 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
-import { LayoutDashboard, Users, Briefcase, Calendar, CreditCard, Settings, X, ChevronRight, User, DollarSign, MessageCircle, Shield, UserCheck } from 'lucide-react';
+import { LayoutDashboard, Users, Briefcase, Calendar, CreditCard, Settings, X, ChevronRight, User, DollarSign, MessageCircle, Shield, UserCheck, Link } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import logo from '../assets/logo-valuemytime.png';
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
     const { user } = useAuth();
@@ -34,10 +35,18 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
             >
                 <div className="flex h-20 items-center justify-between px-8 border-b border-slate-200/60">
                     <div className="flex items-center gap-3">
-                        <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center shadow-md shadow-indigo-200">
-                            <span className="text-white font-bold text-lg">B</span>
-                        </div>
-                        <span className="text-xl font-bold text-slate-800 tracking-tight">BuyMyTime</span>
+                        {logo ? (
+                            <img src={logo} alt="Value My Time" className=" " width={200} />
+                        ) : (
+                            <>
+                                <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
+                                    <span className="text-white font-bold text-lg">V</span>
+                                </div>
+                                <span className="text-xl font-bold text-slate-800">
+                                    Value My Time
+                                </span>
+                            </>
+                        )}
                     </div>
                     <button
                         onClick={toggleSidebar}
