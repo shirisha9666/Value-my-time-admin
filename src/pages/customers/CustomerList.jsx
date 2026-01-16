@@ -138,7 +138,7 @@ const CustomerList = () => {
                             <tr className="bg-slate-50 border-b border-slate-200">
                                 <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">User Details</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Contact</th>
-                                <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Location</th>
+                                {/* <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Location</th> */}
                                 <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Reg. Date</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Status</th>
                                 <th className="px-6 py-4 text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
@@ -166,36 +166,36 @@ const CustomerList = () => {
                                         <td className="px-6 py-4">
                                             <div className="flex items-center">
                                                 <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold border border-slate-200">
-                                                    {customer.name.charAt(0).toUpperCase()}
+                                                    {customer?.name?.charAt(0).toUpperCase()}
                                                 </div>
                                                 <div className="ml-4">
-                                                    <div className="text-sm font-medium text-slate-900">{customer.name}</div>
-                                                    <div className="text-xs text-slate-500">ID: {customer._id.slice(-8).toUpperCase()}</div>
+                                                    <div className="text-sm font-medium text-slate-900">{customer?.name}</div>
+                                                    <div className="text-xs text-slate-500">ID: {customer?._id.slice(-8).toUpperCase()}</div>
                                                 </div>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="text-sm text-slate-600 flex flex-col gap-1">
-                                                <span className="flex items-center gap-1.5"><Mail size={14} className="text-slate-400" /> {customer.email}</span>
-                                                <span className="flex items-center gap-1.5"><Phone size={14} className="text-slate-400" /> {customer.mobile}</span>
+                                                <span className="flex items-center gap-1.5"><Mail size={14} className="text-slate-400" /> {customer?.email}</span>
+                                                <span className="flex items-center gap-1.5"><Phone size={14} className="text-slate-400" /> {customer?.mobile}</span>
                                             </div>
                                         </td>
                                         <td className="px-6 py-4 text-sm text-slate-600">
-                                            <span className="flex items-center gap-1.5">
+                                            {/* <span className="flex items-center gap-1.5">
                                                 <MapPin size={14} className="text-slate-400" />
                                                 {customer.city}, {customer.state}
-                                            </span>
+                                            </span> */}
                                         </td>
                                         <td className="px-6 py-4 text-sm text-slate-600">
-                                            {new Date(customer.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                                            {new Date(customer?.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
                                         </td>
                                         <td className="px-6 py-4">
-                                            {getStatusBadge(customer.accountStatus || 'active')}
+                                            {getStatusBadge(customer?.accountStatus || 'active')}
                                         </td>
                                         <td className="px-6 py-4">
                                             <div className="flex items-center gap-2">
                                                 <button
-                                                    onClick={() => navigate(`/customers/${customer._id}`)}
+                                                    onClick={() => navigate(`/customers/${customer?._id}`)}
                                                     className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
                                                     title="View Details"
                                                 >
