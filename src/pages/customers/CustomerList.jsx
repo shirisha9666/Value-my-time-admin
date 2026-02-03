@@ -83,7 +83,7 @@ const CustomerList = () => {
         };
         return <span className={styles[status] || styles.active}>{status.charAt(0).toUpperCase() + status.slice(1)}</span>;
     };
-
+console.log("customers",customers)
     return (
         <div className="space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -166,7 +166,7 @@ const CustomerList = () => {
                                         <td className="px-6 py-4">
                                             <div className="flex items-center">
                                                 <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 font-bold border border-slate-200">
-                                                    {customer?.name?.charAt(0).toUpperCase()}
+                                                    {customer?.name?.charAt(0).toUpperCase()||""}
                                                 </div>
                                                 <div className="ml-4">
                                                     <div className="text-sm font-medium text-slate-900">{customer?.name}</div>
@@ -177,17 +177,12 @@ const CustomerList = () => {
                                         <td className="px-6 py-4">
                                             <div className="text-sm text-slate-600 flex flex-col gap-1">
                                                 <span className="flex items-center gap-1.5"><Mail size={14} className="text-slate-400" /> {customer?.email}</span>
-                                                <span className="flex items-center gap-1.5"><Phone size={14} className="text-slate-400" /> {customer?.mobile}</span>
+                                                <span className="flex items-center gap-1.5"><Phone size={14} className="text-slate-400" /> {customer?.phoneNumber}</span>
                                             </div>
                                         </td>
+                                      
                                         <td className="px-6 py-4 text-sm text-slate-600">
-                                            {/* <span className="flex items-center gap-1.5">
-                                                <MapPin size={14} className="text-slate-400" />
-                                                {customer.city}, {customer.state}
-                                            </span> */}
-                                        </td>
-                                        <td className="px-6 py-4 text-sm text-slate-600">
-                                            {new Date(customer?.createdAt).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' })}
+                                          {customer?.createdAt}
                                         </td>
                                         <td className="px-6 py-4">
                                             {getStatusBadge(customer?.accountStatus || 'active')}

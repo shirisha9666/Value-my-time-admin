@@ -94,6 +94,7 @@ const CustomerDetail = () => {
             </div>
         );
     }
+    console.log("customer",customer)
 
     return (
         <div className="space-y-6">
@@ -127,7 +128,8 @@ const CustomerDetail = () => {
                 <div className="md:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-slate-200">
                     <div className="flex items-start gap-6">
                         <div className="h-24 w-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center text-white text-3xl font-bold">
-                            {customer.name.charAt(0).toUpperCase()}
+                            {/* {customer.name.charAt(0).toUpperCase() || ""} */}
+                            {customer.name}
                         </div>
                         <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
                             <div className="space-y-1">
@@ -142,8 +144,8 @@ const CustomerDetail = () => {
                                 <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Mobile Number</label>
                                 <p className="text-slate-900 font-medium flex items-center gap-2">
                                     <Phone size={16} className="text-slate-400" />
-                                    {customer.mobile}
-                                    {customer.mobileVerified && <CheckCircle size={14} className="text-green-500" />}
+                                    {customer?.phoneNumber}
+                                    {customer?.mobileVerified && <CheckCircle size={14} className="text-green-500" />}
                                 </p>
                             </div>
                             <div className="space-y-1">
@@ -157,7 +159,8 @@ const CustomerDetail = () => {
                                 <label className="text-xs font-medium text-slate-400 uppercase tracking-wider">Date Joined</label>
                                 <p className="text-slate-900 font-medium flex items-center gap-2">
                                     <Calendar size={16} className="text-slate-400" />
-                                    {new Date(customer.createdAt).toLocaleDateString('en-IN', { dateStyle: 'long' })}
+                                    {customer?.createdAt}
+                                    {/* {new Date(customer.createdAt).toLocaleDateString('en-IN', { dateStyle: 'long' })} */}
                                 </p>
                             </div>
                         </div>
