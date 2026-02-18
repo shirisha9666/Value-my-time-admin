@@ -7,11 +7,18 @@ const CustomerComponent = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const[searchName,setSearchName]=useState("")
+  const [searchName, setSearchName] = useState("");
   const [allCustomers, setAllCustomers] = useState([]);
-  const [accountStatus,setAccountStatus]=useState("")
+  const [accountStatus, setAccountStatus] = useState("");
+  const [customer,setCustomer]=useState([])
+  const[customerSearch,setCustomerSearch]=useState("")
 
-  const handleAllCustomers = async (page = 1, limit = 5, searchName,accountStatus) => {
+  const handleAllCustomers = async (
+    page = 1,
+    limit = 5,
+    searchName,
+    accountStatus,
+  ) => {
     try {
       setLoading(true);
       const resp = await axiosInstance.get("/customers/get/all", {
@@ -19,7 +26,7 @@ const CustomerComponent = ({ children }) => {
           page,
           limit,
           searchName,
-          accountStatus
+          accountStatus,
         },
       });
 
@@ -31,12 +38,43 @@ const CustomerComponent = ({ children }) => {
     }
   };
 
-  useEffect(()=>{
-    handleAllCustomers(page,limit,searchName,accountStatus)
-  },[])
+  const handleCustomer = async (id,searchName) => {
+    try {
+      setLoading(true);
+      const resp = await axiosInstance.get(`/customers/get/${id}`, {
+        params: {
+          searchName,
+        },
+      });
+
+      setCustomer(resp?.data);
+    } catch (error) {
+      console.log("error.handleAllCustomers", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    handleAllCustomers(page, limit, searchName, accountStatus);
+  }, []);
 
   return (
-    <CustomerContext.Provider value={{allCustomers, loading ,handleAllCustomers,page,limit,searchName,setSearchName,accountStatus,setAccountStatus}}>
+    <CustomerContext.Provider
+      value={{
+        allCustomers,
+        loading,
+        handleAllCustomers,
+        page,
+        limit,
+        searchName,
+        setSearchName,
+        accountStatus,
+        setAccountStatus,
+        customer,
+        handleCustomer
+      }}
+    >
       {children}
     </CustomerContext.Provider>
   );
