@@ -7,13 +7,12 @@ import axiosInstance from "../../axios";
 export const ExpertContext = createContext();
 
 const ExpertComponet = ({ children }) => {
-  const [token, setToken] = useState(localStorage.getItem("token"));
-  const baseURL = "https://buymytime-api.onrender.com/api";
+
 
   const [loading, setLoading] = useState(false);
   const [tagname, setTagName] = useState("");
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(100);
+  const [limit, setLimit] = useState();
   const [allExpertsData, setAllExpertsData] = useState([]);
   const [expertsError, setExpertError] = useState("");
   const [expertDetails, setExpertDetails] = useState([]);
@@ -33,14 +32,14 @@ const ExpertComponet = ({ children }) => {
           },
         },
       );
-      console.log("response.data", response.data);
-      setAllExpertsData(response.data.data);
+    
+      setAllExpertsData(response.data);
     } catch (error) {
       let message = error?.response?.data?.message;
       toast.error(message);
       setExpertError(message);
-      // toast.error(message || "handleAllExperts error");
-      console.log("handleAllExperts.error", error);
+
+    
     } finally {
       setLoading(false);
     }
