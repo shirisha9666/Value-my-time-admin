@@ -50,9 +50,9 @@ const AdharPopUp = ({ handleCloseModal }) => {
   return (
     <div className="space-y-6">
       {/* ID Card Placeholder */}
-      <div className="bg-slate-50 rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
-        <div className="mx-auto  w-102 text-slate-400 mb-2">
-          <img
+      <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center" >
+        <div className="mx-auto  w-102 text-slate-400 mb-2 ">
+          <img className=" object-cover rounded-lg border"
             src={
               showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||"https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
             }

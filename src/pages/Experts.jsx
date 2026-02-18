@@ -22,7 +22,7 @@ const Experts = () => {
     limit,
     loading,
     expertsError,
-    handleAllExpertById
+    handleAllExpertById,
   } = useContext(ExpertContext);
   const [experts, setExperts] = useState([
     {
@@ -84,12 +84,11 @@ const Experts = () => {
     handleCloseModal();
   };
 
-   const handlePageClick = (data) => {
+  const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
-         handleAllExperts(selectedPage, limit, tagname);
+    handleAllExperts(selectedPage, limit, tagname);
     // handleAllCustomers(selectedPage, limit, searchName, accountStatus);
   };
-
 
   const getStatusColor = (status) => {
     switch (status) {
@@ -101,7 +100,6 @@ const Experts = () => {
         return "bg-amber-50 text-amber-700 border-amber-200";
     }
   };
-
 
   return (
     <div className="space-y-6">
@@ -120,9 +118,8 @@ const Experts = () => {
             <input
               onChange={(e) => {
                 let val = e.target.value;
-                    setTagName(val);
+                setTagName(val);
                 handleAllExperts(page, limit, val || undefined);
-            
               }}
               type="text"
               value={tagname}
@@ -209,9 +206,9 @@ const Experts = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                       <button
-                        onClick={() =>{ 
-                          handleOpenModal(expert)
-                        handleAllExpertById(expert)
+                        onClick={() => {
+                          handleOpenModal(expert);
+                          handleAllExpertById(expert);
                         }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
@@ -221,31 +218,29 @@ const Experts = () => {
                   </tr>
                 ))
               )}
-
-          
             </tbody>
           </table>
         </div>
       </div>
       <ReactPaginate
-          previousLabel={"←"}
-          nextLabel={"→"}
-          breakLabel={"..."}
-          pageCount={allExpertsData?.totalPages || 1}
-          marginPagesDisplayed={1}
-          pageRangeDisplayed={3}
-          onPageChange={handlePageClick}
-          containerClassName="flex gap-2 justify-center mt-4"
-          pageClassName="border rounded-md"
-          pageLinkClassName="px-3 py-1 block" // 👈 important
-          activeClassName="bg-blue-600 border-blue-600"
-          activeLinkClassName="text-white font-semibold" // 👈 important
-          previousClassName="border rounded-md"
-          previousLinkClassName="px-3 py-1 block"
-          nextClassName="border rounded-md"
-          nextLinkClassName="px-3 py-1 block"
-          disabledClassName="opacity-40 cursor-not-allowed"
-        />
+        previousLabel={"←"}
+        nextLabel={"→"}
+        breakLabel={"..."}
+        pageCount={allExpertsData?.totalPages || 1}
+        marginPagesDisplayed={1}
+        pageRangeDisplayed={3}
+        onPageChange={handlePageClick}
+        containerClassName="flex gap-2 justify-center mt-4"
+        pageClassName="border rounded-md"
+        pageLinkClassName="px-3 py-1 block" // 👈 important
+        activeClassName="bg-blue-600 border-blue-600"
+        activeLinkClassName="text-white font-semibold" // 👈 important
+        previousClassName="border rounded-md"
+        previousLinkClassName="px-3 py-1 block"
+        nextClassName="border rounded-md"
+        nextLinkClassName="px-3 py-1 block"
+        disabledClassName="opacity-40 cursor-not-allowed"
+      />
 
       <Modal
         isOpen={isModalOpen}
@@ -253,7 +248,8 @@ const Experts = () => {
         title="Expert Verification"
       >
         {selectedExpert && (
-          <AdharPopUp handleCloseModal={handleCloseModal}
+          <AdharPopUp
+            handleCloseModal={handleCloseModal}
             selectedExpert={selectedExpert}
             updateStatus={updateStatus}
           />

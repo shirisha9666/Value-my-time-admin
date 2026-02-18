@@ -32,6 +32,7 @@ const CustomerList = () => {
     setSearchName,
     accountStatus,
     setAccountStatus,
+  handleUserstatus,
   } = useContext(CustomerContext);
   let customers = allCustomers?.data;
   const navigate = useNavigate();
@@ -254,7 +255,7 @@ const CustomerList = () => {
                         </button>
                         {customer.accountStatus === "blocked" ? (
                           <button
-                            onClick={() => handleUnblockUser(customer._id)}
+                            onClick={() =>handleUserstatus(customer._id)}
                             className="p-2 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all"
                             title="Unblock User"
                           >

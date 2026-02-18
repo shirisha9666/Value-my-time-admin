@@ -1,5 +1,6 @@
 import { createContext, useEffect, useState } from "react";
 import axiosInstance from "../../axios";
+import toast from "react-hot-toast";
 
 export const CustomerContext = createContext();
 
@@ -10,8 +11,8 @@ const CustomerComponent = ({ children }) => {
   const [searchName, setSearchName] = useState("");
   const [allCustomers, setAllCustomers] = useState([]);
   const [accountStatus, setAccountStatus] = useState("");
-  const [customer,setCustomer]=useState([])
-  const[customerSearch,setCustomerSearch]=useState("")
+  const [customer, setCustomer] = useState([]);
+  const [toggleLoading, setToggleLoading] = useState(false);
 
   const handleAllCustomers = async (
     page = 1,
@@ -38,7 +39,7 @@ const CustomerComponent = ({ children }) => {
     }
   };
 
-  const handleCustomer = async (id,searchName) => {
+  const handleCustomer = async (id, searchName) => {
     try {
       setLoading(true);
       const resp = await axiosInstance.get(`/customers/get/${id}`, {
@@ -52,6 +53,21 @@ const CustomerComponent = ({ children }) => {
       console.log("error.handleAllCustomers", error);
     } finally {
       setLoading(false);
+    }
+  };
+  const handleUserstatus = async (id) => {
+    try {
+      setToggleLoading(true);
+      const resp = await axiosInstance.patch(`/customers/status/${id}`);
+      const message = resp?.data?.message;
+      console.log("resp?.data?.handleUserstatus", resp?.data);
+      handleAllCustomers(page, limit, searchName, accountStatus);
+      toast.success(message);
+      
+    } catch (error) {
+      console.log("handleUserstatus.error", error);
+    } finally {
+      setToggleLoading(false);
     }
   };
 
@@ -72,7 +88,8 @@ const CustomerComponent = ({ children }) => {
         accountStatus,
         setAccountStatus,
         customer,
-        handleCustomer
+        handleCustomer,
+        handleUserstatus,
       }}
     >
       {children}
