@@ -82,7 +82,7 @@ const Experts = () => {
     );
     handleCloseModal();
   };
-  console.log("allExpertsData.experts", allExpertsData);
+
 
   const getStatusColor = (status) => {
     switch (status) {

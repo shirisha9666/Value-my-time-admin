@@ -1,14 +1,45 @@
-import { createContext, useState } from "react";
+import { createContext, useEffect, useState } from "react";
+import axiosInstance from "../../axios";
 
+export const CustomerContext = createContext();
 
-export const CustomerContext=createContext()
+const CustomerComponent = ({ children }) => {
+  const [loading, setLoading] = useState(false);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(5);
+  const[searchName,setSearchName]=useState("")
+  const [allCustomers, setAllCustomers] = useState([]);
+  const [accountStatus,setAccountStatus]=useState("")
 
+  const handleAllCustomers = async (page = 1, limit = 5, searchName,accountStatus) => {
+    try {
+      setLoading(true);
+      const resp = await axiosInstance.get("/customers/get/all", {
+        params: {
+          page,
+          limit,
+          searchName,
+          accountStatus
+        },
+      });
 
-const CustomerComponent=({children})=>{
-    const [count,setCout]=useState(0)
-    return(
-        <CustomerContext.Provider value={{count}}>{children}</CustomerContext.Provider>
-    )
-}
+      setAllCustomers(resp?.data);
+    } catch (error) {
+      console.log("error.handleAllCustomers", error);
+    } finally {
+      setLoading(false);
+    }
+  };
 
-export default CustomerComponent
+  useEffect(()=>{
+    handleAllCustomers(page,limit,searchName,accountStatus)
+  },[])
+
+  return (
+    <CustomerContext.Provider value={{allCustomers, loading ,handleAllCustomers,page,limit,searchName,setSearchName,accountStatus,setAccountStatus}}>
+      {children}
+    </CustomerContext.Provider>
+  );
+};
+
+export default CustomerComponent;

@@ -13,7 +13,7 @@ const ExpertComponet = ({ children }) => {
   const [loading, setLoading] = useState(false);
   const [tagname, setTagName] = useState("");
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(50);
+  const [limit, setLimit] = useState(100);
   const [allExpertsData, setAllExpertsData] = useState([]);
   const [expertsError, setExpertError] = useState("");
   const [expertDetails, setExpertDetails] = useState([]);
