@@ -2,6 +2,7 @@ import { createContext, useEffect, useState } from "react";
 import api from "../../api/axiosInstance";
 import toast from "react-hot-toast";
 import axios from "axios";
+import axiosInstance from "../../axios";
 
 export const ExpertContext = createContext();
 
@@ -16,22 +17,19 @@ const ExpertComponet = ({ children }) => {
   const [allExpertsData, setAllExpertsData] = useState([]);
   const [expertsError, setExpertError] = useState("");
   const [expertDetails, setExpertDetails] = useState([]);
-    const[showAdharDetails,setAdharDetails]=useState([])
+  const [showAdharDetails, setAdharDetails] = useState([]);
 
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
       setLoading(true);
       setExpertError("");
-      const response = await axios.get(
-        `${baseURL}/experts/get/all/experts/admin`,
+      const response = await axiosInstance.get(
+        `/experts/get/all/experts/admin`,
         {
           params: {
             page,
             limit,
             expertName: tagname,
-          },
-          headers: {
-            Authorization: `Bearer ${token}`,
           },
         },
       );
@@ -49,19 +47,14 @@ const ExpertComponet = ({ children }) => {
   };
 
   const handleAllExpertById = async (expert) => {
-    setAdharDetails(expert)
+    setAdharDetails(expert);
     const id = expert._id;
 
     try {
       setLoading(true);
       setExpertError("");
-      const response = await axios.get(
-        `${baseURL}/experts/get/experts/admin/${id}`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        },
+      const response = await axiosInstance.get(
+        `/experts/get/experts/admin/${id}`,
       );
       console.log("response.data", response.data);
       setExpertDetails(response.data.data);
