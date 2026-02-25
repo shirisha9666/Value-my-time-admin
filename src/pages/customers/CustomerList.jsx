@@ -139,7 +139,7 @@ const CustomerList = () => {
               <option value="">All Status</option>
               <option value="active">Active</option>
               <option value="blocked">Blocked</option>
-              <option value="restricted">Restricted</option>
+              {/* <option value="restricted">Restricted</option> */}
             </select>
           </div>
         </div>
