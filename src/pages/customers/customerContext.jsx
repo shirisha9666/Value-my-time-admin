@@ -35,6 +35,7 @@ const CustomerComponent = ({ children }) => {
       });
 
       setAllCustomers(resp?.data);
+      return resp?.data?.data
     } catch (error) {
       console.log("error.handleAllCustomers", error);
       let message=error?.response?.data?.message

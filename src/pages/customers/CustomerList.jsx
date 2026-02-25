@@ -18,6 +18,7 @@ import toast from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
 import { CustomerContext } from "./customerContext";
 import ReactPaginate from "react-paginate";
+import { exportToExcel } from "../../config/ExcelDownload";
 
 // Dummy customer data
 
@@ -85,7 +86,35 @@ const CustomerList = () => {
   useEffect(() => {
     handleAllCustomers(page, limit, searchName, accountStatus);
   }, [page, limit, searchName, accountStatus]);
-  console.log("constallCustomers0000000000", allCustomers);
+
+const handleDownload =async()=>{
+  const res=await  handleAllCustomers(
+      null,
+      null,
+      searchName,
+      accountStatus
+    );
+     const allCustomers = res || [];
+
+ 
+  const formattedData =allCustomers?.map((c)=>({
+    _id:c._id,
+     Name: c.name,
+    RegDate: c.createdAt,
+    Phone: c.phoneNumber,
+    Status: c.accountStatus,
+  }))
+  exportToExcel(formattedData,"Customers")
+  handleAllCustomers(
+      page,
+      limit,
+      searchName,
+      accountStatus
+    );
+}
+
+
+  // console.log("constallCustomers0000000000", allCustomers);
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -97,7 +126,7 @@ const CustomerList = () => {
         </div>
         <div className="flex items-center gap-2">
           <button
-            onClick={() => toast.success("Exporting customers...")}
+            onClick={() => handleDownload()}
             className="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-lg hover:bg-slate-50 transition-colors"
           >
             Export CSV
