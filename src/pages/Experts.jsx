@@ -101,6 +101,7 @@ const Experts = () => {
     }
   };
 
+  console.log("allExpertsData",allExpertsData)
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">

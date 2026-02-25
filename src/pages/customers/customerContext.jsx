@@ -13,6 +13,7 @@ const CustomerComponent = ({ children }) => {
   const [accountStatus, setAccountStatus] = useState("");
   const [customer, setCustomer] = useState([]);
   const [toggleLoading, setToggleLoading] = useState(false);
+  const [customerErrors,setCustomererror]=useState("")
 
   const handleAllCustomers = async (
     page = 1,
@@ -22,18 +23,25 @@ const CustomerComponent = ({ children }) => {
   ) => {
     try {
       setLoading(true);
+      setAllCustomers([])
+         setCustomererror("")
       const resp = await axiosInstance.get("/customers/get/all", {
         params: {
           page,
           limit,
           searchName,
-          accountStatus,
+          status:accountStatus,
         },
       });
 
       setAllCustomers(resp?.data);
     } catch (error) {
       console.log("error.handleAllCustomers", error);
+      let message=error?.response?.data?.message
+         console.log("error.handleAllCustomers.message", message);
+      setCustomererror(message)
+       setAllCustomers([])
+
     } finally {
       setLoading(false);
     }
@@ -90,6 +98,7 @@ const CustomerComponent = ({ children }) => {
         customer,
         handleCustomer,
         handleUserstatus,
+        customerErrors
       }}
     >
       {children}

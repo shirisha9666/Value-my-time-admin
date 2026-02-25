@@ -32,12 +32,12 @@ const CustomerList = () => {
     setSearchName,
     accountStatus,
     setAccountStatus,
-  handleUserstatus,
+    handleUserstatus,
+    customerErrors,
   } = useContext(CustomerContext);
   let customers = allCustomers?.data;
   const navigate = useNavigate();
 
-  const [statusFilter, setStatusFilter] = useState("all");
   const [pagination, setPagination] = useState({
     page: 1,
     limit: 10,
@@ -67,18 +67,6 @@ const CustomerList = () => {
     }
   };
 
-  const handleUnblockUser = async (userId) => {
-    if (!window.confirm("Are you sure you want to unblock this user?")) return;
-    try {
-      await axiosInstance.put(`/admin/users/${userId}/unblock`);
-      toast.success("User unblocked successfully");
-      handleAllCustomers(page, limit, searchName);
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to unblock user");
-    }
-  };
-
   const getStatusBadge = (status) => {
     const styles = {
       active:
@@ -97,7 +85,7 @@ const CustomerList = () => {
   useEffect(() => {
     handleAllCustomers(page, limit, searchName, accountStatus);
   }, [page, limit, searchName, accountStatus]);
-  console.log("constallCustomers", allCustomers);
+  console.log("constallCustomers0000000000", allCustomers);
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -126,7 +114,7 @@ const CustomerList = () => {
           />
           <input
             type="text"
-            placeholder="Search by name, email, or mobile..."
+            placeholder="Search by name or mobile..."
             className="w-full pl-10 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 transition-all"
             value={searchName}
             onChange={(e) => {
@@ -193,7 +181,7 @@ const CustomerList = () => {
                     </div>
                   </td>
                 </tr>
-              ) : customers.length === 0 ? (
+              ) : customers?.length === 0 ? (
                 <tr>
                   <td
                     colSpan={6}
@@ -201,6 +189,10 @@ const CustomerList = () => {
                   >
                     No customers found matching your criteria.
                   </td>
+                </tr>
+              ) : customerErrors ? (
+                <tr key="error">
+                  <td colSpan="5" className="text-center py-6 text-red-600 font-medium">{customerErrors}</td>
                 </tr>
               ) : (
                 customers.map((customer) => (
@@ -255,7 +247,7 @@ const CustomerList = () => {
                         </button>
                         {customer.accountStatus === "blocked" ? (
                           <button
-                            onClick={() =>handleUserstatus(customer._id)}
+                            onClick={() => handleUserstatus(customer._id)}
                             className="p-2 text-slate-400 hover:text-green-600 hover:bg-green-50 rounded-lg transition-all"
                             title="Unblock User"
                           >
