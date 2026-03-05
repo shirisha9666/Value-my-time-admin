@@ -21,11 +21,13 @@ const AdharPopUp = ({ handleCloseModal }) => {
   } = useContext(ExpertContext);
 
   const [loading, setLoading] = useState(false);
+  const [storeStatus, setStoreStatus] = useState("");
   let userId = showAdharDetails._id;
 
   const handleAdharVarification = async (status) => {
     try {
       setLoading(true);
+      setStoreStatus(status);
       const response = await axios.patch(
         `${baseURL}/experts/varify/experts/${userId}`,
         { status },
@@ -44,37 +46,29 @@ const AdharPopUp = ({ handleCloseModal }) => {
       console.log("handleAdharVarification.error", error);
     } finally {
       setLoading(false);
+      setStoreStatus("");
     }
   };
   console.log(" showAdharDetails", showAdharDetails);
   return (
     <div className="space-y-6">
       {/* ID Card Placeholder */}
-      <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center" >
+      <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
         <div className="mx-auto  w-102 text-slate-400 mb-2 ">
-          <img className=" object-cover rounded-lg border"
+          <img
+            className=" object-cover rounded-lg border"
             src={
-              showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||"https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
+              showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||
+              "https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
             }
           />
         </div>
         <p className="text-sm font-medium text-slate-900">
           Aadhaar / ID Verification
         </p>
-        <p className="text-xs text-slate-500 mt-1">Provided by {showAdharDetails?.name}</p>
-
-        {/* <div className="mt-4 grid grid-cols-2 gap-4 text-left bg-white p-3 rounded-lg border border-slate-100 shadow-sm">
-          <div>
-            <p className="text-xs text-slate-400 uppercase">Aadhaar Number</p>
-            <p className="text-sm font-semibold text-slate-700">
-              XXXX-XXXX-1234
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-slate-400 uppercase">DOB</p>
-            <p className="text-sm font-semibold text-slate-700">12/05/1990</p>
-          </div>
-        </div> */}
+        <p className="text-xs text-slate-500 mt-1">
+          Provided by {showAdharDetails?.name}
+        </p>
       </div>
 
       <div className="flex items-center gap-3 pt-2">
@@ -84,14 +78,14 @@ const AdharPopUp = ({ handleCloseModal }) => {
         >
           <CheckCircle size={18} />
 
-          {loading ? "loading..." : "Approve Expert"}
+          {storeStatus === "Verified" ? "Loading..." : "Approve Expert"}
         </button>
         <button
           onClick={() => handleAdharVarification("Rejected")}
           className="flex-1 flex items-center justify-center gap-2 bg-white text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl hover:bg-rose-50 transition-colors font-medium"
         >
           <XCircle size={18} />
-          {loading ? "loading..." : "Reject Application"}
+          {storeStatus === "Rejected" ? "Loading..." : "Reject Application"}
         </button>
       </div>
     </div>
