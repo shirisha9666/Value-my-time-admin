@@ -91,6 +91,7 @@ const CustomerComponent = ({ children }) => {
         loading,
         handleAllCustomers,
         page,
+      
         limit,
         searchName,
         setSearchName,

@@ -65,6 +65,7 @@ const BookingComponent = ({ children }) => {
         setSearchInput,
         status,
         setStatus,
+        setPage,
         typeOfConversation,
         setTypeOfConversation,
         typeOfPayment,

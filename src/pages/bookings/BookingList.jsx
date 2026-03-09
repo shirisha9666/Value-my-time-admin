@@ -29,6 +29,7 @@ const BookingList = () => {
     bookingErrors,
     limit,
     setStatus,
+    setPage,
     searchInput,
     status,
     typeOfConversation,
@@ -64,7 +65,8 @@ const BookingList = () => {
   ];
   let bookingData = allbookings?.data;
 
- 
+  console.log("bookingData", allbookings);
+
   const [filters, setFilters] = useState({
     search: "",
     status: "",
@@ -78,6 +80,9 @@ const BookingList = () => {
 
   const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
+    console.log("Clicked page:", selectedPage);
+    setPage(selectedPage);
+
     handleAllBookings(
       selectedPage,
       limit,
@@ -89,53 +94,6 @@ const BookingList = () => {
   };
 
   // Handle filter change
-
-  // Export bookings
-  const handleExport = async () => {
-    try {
-      const queryParams = new URLSearchParams();
-      if (filters.startDate) queryParams.append("startDate", filters.startDate);
-      if (filters.endDate) queryParams.append("endDate", filters.endDate);
-      if (filters.status) queryParams.append("status", filters.status);
-
-      const response = await api.get(
-        `/admin/bookings/export?${queryParams.toString()}`,
-      );
-
-      if (response.data.success) {
-        // Convert to CSV and download
-        const csvContent = convertToCSV(response.data.data);
-        downloadCSV(
-          csvContent,
-          `bookings_${new Date().toISOString().split("T")[0]}.csv`,
-        );
-      }
-    } catch (error) {
-      console.error("Error exporting bookings:", error);
-    }
-  };
-
-  // Convert to CSV
-  const convertToCSV = (data) => {
-    if (!data.length) return "";
-
-    const headers = Object.keys(data[0]).join(",");
-    const rows = data.map((row) => Object.values(row).join(",")).join("\n");
-    return `${headers}\n${rows}`;
-  };
-
-  // Download CSV
-  const downloadCSV = (content, filename) => {
-    const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
-    const link = document.createElement("a");
-    const url = URL.createObjectURL(blob);
-    link.setAttribute("href", url);
-    link.setAttribute("download", filename);
-    link.style.visibility = "hidden";
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  };
 
   // Get status badge color
   const getStatusColor = (status) => {
@@ -188,7 +146,6 @@ const BookingList = () => {
   //   );
   // };
 
-
   const handleDownload = async () => {
     const res = await handleAllBookings(
       null,
@@ -199,7 +156,7 @@ const BookingList = () => {
       typeOfPayment,
     );
     const allbookings = res || [];
-    console.log("allbookings",allbookings)
+    console.log("allbookings", allbookings);
 
     const formattedData = allbookings?.map((c) => ({
       _id: c._id,
@@ -501,6 +458,8 @@ const BookingList = () => {
                 marginPagesDisplayed={1}
                 pageRangeDisplayed={3}
                 onPageChange={handlePageClick}
+                forcePage={(allbookings?.currentPage || 1) - 1}
+                
                 containerClassName="flex gap-2 justify-center mt-4"
                 pageClassName="border rounded-md overflow-hidden"
                 pageLinkClassName="px-3 py-1 block text-gray-700"
