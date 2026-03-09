@@ -13,7 +13,7 @@ const BookingComponent = ({ children }) => {
   const [allbookings, setAllBookings] = useState([]);
   const [bookingErrors, setBookingErrors] = useState("");
 
-  const handleAllCustomers = async (
+  const handleAllBookings = async (
     page = 1,
     limit = 5,
     searchInput,
@@ -43,13 +43,13 @@ const BookingComponent = ({ children }) => {
       let message = error?.response?.data?.message;
       console.log("error.handleAllCustomers.message", message);
       setBookingErrors(message);
-      setAllCustomers([]);
+     
     } finally {
       setLoading(false);
     }
   };
   useEffect(() => {
-    handleAllCustomers(
+    handleAllBookings(
       page,
       limit,
       searchInput,
@@ -71,10 +71,13 @@ const BookingComponent = ({ children }) => {
         setTtypeOfPayment,
         allbookings,
         setAllBookings,
+        loading,
         bookingErrors,
         setBookingErrors,
-        handleAllCustomers,
-        loading,
+        handleAllBookings,
+     
+   
+     
       }}
     >
       {children}
