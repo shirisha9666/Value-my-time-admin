@@ -16,6 +16,8 @@ import api from "../../api/axiosInstance";
 import { BookingContext } from "./bookingContext";
 import ReactPaginate from "react-paginate";
 import { exportToExcel } from "../../config/ExcelDownload";
+import { ChatContext } from "../../Chat/ChatContext";
+import { LargerSpinner, SimpleSpinner } from "../Loading";
 
 const BookingList = () => {
   const navigate = useNavigate();
@@ -37,8 +39,11 @@ const BookingList = () => {
     setTypeOfConversation,
     setSearchInput,
     setTtypeOfPayment,
+    handleBooking,
     loading,
   } = useContext(BookingContext);
+  const { chatloading, handleBookingChat, bookingChat } =
+    useContext(ChatContext);
 
   const bookingtableHeaddings = [
     "Booking ID",
@@ -64,19 +69,6 @@ const BookingList = () => {
     { id: 8, name: "Fully Paid", value: "FullyPaid" },
   ];
   let bookingData = allbookings?.data;
-
-  console.log("bookingData", allbookings);
-
-  const [filters, setFilters] = useState({
-    search: "",
-    status: "",
-    consultationType: "",
-    paymentStatus: "",
-    startDate: "",
-    endDate: "",
-    page: 1,
-    limit: 20,
-  });
 
   const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
@@ -221,7 +213,7 @@ const BookingList = () => {
               />
               <input
                 type="text"
-                placeholder="Search by Booking ID, User, Consultant..."
+                placeholder="Search by Booking ID"
                 value={searchInput}
                 onChange={(e) => {
                   const value = e.target.value;
@@ -363,7 +355,7 @@ const BookingList = () => {
                 <thead className="bg-gray-50 border-b border-gray-100">
                   <tr>
                     {bookingtableHeaddings.map((val) => (
-                      <th className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      <th key ={val} className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
                         {val}
                       </th>
                     ))}
@@ -437,11 +429,19 @@ const BookingList = () => {
 
                       <td className="px-6 py-4">
                         <button
-                          onClick={() => navigate(`/bookings/${booking?._id}`)}
+                          onClick={async () => {
+                            //                           await handleBooking(booking?._id);
+                            await handleBookingChat(booking?._id);
+                            navigate(`/bookings/${booking?._id}`);
+                          }}
                           className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                           title="View Details"
                         >
-                          <Eye size={18} />
+                          {chatloading === booking?._id ? (
+                            <SimpleSpinner />
+                          ) : (
+                            <Eye size={18} />
+                          )}
                         </button>
                       </td>
                     </tr>
@@ -459,7 +459,6 @@ const BookingList = () => {
                 pageRangeDisplayed={3}
                 onPageChange={handlePageClick}
                 forcePage={(allbookings?.currentPage || 1) - 1}
-                
                 containerClassName="flex gap-2 justify-center mt-4"
                 pageClassName="border rounded-md overflow-hidden"
                 pageLinkClassName="px-3 py-1 block text-gray-700"

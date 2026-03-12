@@ -28,6 +28,7 @@ import AdminUserDetail from './pages/admin/AdminUserDetail';
 import ProtectedRoute from './components/ProtectedRoute';
 import PublicRoute from './components/PublicRoute';
 import { AuthProvider } from './context/AuthContext';
+import BookingChatUI from './pages/bookings/BookingChat';
 
 function App() {
   return (
@@ -50,7 +51,7 @@ function App() {
             <Route path="experts" element={<ExpertList />} />
             <Route path="experts/:id" element={<ExpertDetail />} />
             <Route path="bookings" element={<BookingList />} />
-            <Route path="bookings/:id" element={<BookingDetail />} />
+            <Route path="bookings/:id" element={<BookingChatUI />} />
             <Route path="transactions" element={<TransactionList />} />
             <Route path="support" element={<SupportTicketList />} />
             <Route path="support/:id" element={<SupportTicketDetail />} />

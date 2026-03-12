@@ -1,5 +1,7 @@
 import { createContext, useEffect, useState } from "react";
 import axiosInstance from "../../axios";
+import toast from "react-hot-toast";
+import { ChatContext } from "../../Chat/ChatContext";
 
 export const BookingContext = createContext();
 const BookingComponent = ({ children }) => {
@@ -11,7 +13,17 @@ const BookingComponent = ({ children }) => {
   const [typeOfConversation, setTypeOfConversation] = useState("");
   const [typeOfPayment, setTtypeOfPayment] = useState("");
   const [allbookings, setAllBookings] = useState([]);
+  const [booking, setBooking] = useState([]);
   const [bookingErrors, setBookingErrors] = useState("");
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [scheduleLoading, setScheduleLoading] = useState(false);
+  const [statusLoading, setStatusLoading] = useState(false);
+  const [scheduledData, setScheduledData] = useState({
+    scheduledStartDate: "",
+    scheduledStartTime: "",
+  });
+  const [bookingStatus, setBookingStatus] = useState("");
+  const { handleBookingChat } = createContext(ChatContext);
 
   const handleAllBookings = async (
     page = 1,
@@ -43,9 +55,64 @@ const BookingComponent = ({ children }) => {
       let message = error?.response?.data?.message;
       console.log("error.handleAllCustomers.message", message);
       setBookingErrors(message);
-     
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleBooking = async (id) => {
+    try {
+      setBookingLoading(true);
+
+      const resp = await axiosInstance.get(`/booking/user/get/${id}`);
+
+      setBooking(resp?.data);
+      return resp?.data?.data;
+    } catch (error) {
+      console.log("error.handleAllCustomers", error);
+      let message = error?.response?.data?.message;
+      console.log("error.handleAllCustomers.message", message);
+    } finally {
+      setBookingLoading(false);
+    }
+  };
+
+  // adminUpdateBookingSchedule
+  const adminUpdateBookingSchedule = async (id, scheduledData) => {
+   
+    try {
+      setScheduleLoading(true);
+
+      const resp = await axiosInstance.patch(
+        `/booking/user/rescheduled/${id}`,
+        scheduledData,
+      );
+      const result = resp?.data?.message;
+      await handleBookingChat(id);
+      toast.success(result || "Status updated Successfully");
+    } catch (error) {
+      console.log("error in adminUpdateBookingSchedule", error);
+    } finally {
+      setScheduleLoading(false);
+    }
+  };
+
+  // adminUpdateBookingStatus
+  const adminUpdateBookingStatus = async (id, bookingStatus) => {
+    try {
+      setStatusLoading(true);
+      const resp = await axiosInstance.patch(
+        `/booking/user/status/update/${id}`,
+        { status: bookingStatus },
+      );
+      const result = resp?.data?.message;
+
+      await handleBookingChat(id);
+      toast.success(result || "Schedule updated Successfully");
+    } catch (error) {
+      console.log("error in adminUpdateBookingSchedule", error);
+    } finally {
+      setStatusLoading(false);
     }
   };
   useEffect(() => {
@@ -58,6 +125,7 @@ const BookingComponent = ({ children }) => {
       typeOfPayment,
     );
   }, []);
+
   return (
     <BookingContext.Provider
       value={{
@@ -76,9 +144,16 @@ const BookingComponent = ({ children }) => {
         bookingErrors,
         setBookingErrors,
         handleAllBookings,
-     
-   
-     
+        scheduledData,
+        setScheduledData,
+        statusLoading,
+        scheduleLoading,
+        bookingStatus,
+        setBookingStatus,
+        adminUpdateBookingStatus,
+        adminUpdateBookingSchedule,
+        handleBooking,
+        booking,
       }}
     >
       {children}
