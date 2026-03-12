@@ -1,4 +1,4 @@
-import { createContext, useEffect, useState } from "react";
+import { createContext, useContext, useEffect, useState } from "react";
 import axiosInstance from "../../axios";
 import toast from "react-hot-toast";
 import { ChatContext } from "../../Chat/ChatContext";
@@ -23,7 +23,7 @@ const BookingComponent = ({ children }) => {
     scheduledStartTime: "",
   });
   const [bookingStatus, setBookingStatus] = useState("");
-  const { handleBookingChat } = createContext(ChatContext);
+  const { handleBookingChat } = useContext(ChatContext);
 
   const handleAllBookings = async (
     page = 1,
@@ -106,9 +106,11 @@ const BookingComponent = ({ children }) => {
         { status: bookingStatus },
       );
       const result = resp?.data?.message;
+  
+      
 
       await handleBookingChat(id);
-      toast.success(result || "Schedule updated Successfully");
+      toast.success(result || "Staus updated Successfully");
     } catch (error) {
       console.log("error in adminUpdateBookingSchedule", error);
     } finally {

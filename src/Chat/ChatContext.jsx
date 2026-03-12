@@ -12,14 +12,19 @@ const ChatComponent = ({ children }) => {
     try {
       setChatLoading(id);
       setChatError("");
-      setBookingChat([])
+      setBookingChat([]);
 
       const resp = await axiosInstance.get(`/user/chat/get/${id}`);
       const result = resp.data.message;
       setBookingChat(resp.data);
     } catch (error) {
       let msg = error.response.data.message;
-      setChatError(msg);
+
+      if (msg === "Not Found Booking Chat") {
+        setBookingChat([]);
+      } else {
+        setChatError(msg || "Failed to load chat");
+      }
       console.log("error in handleBookingChat", error);
     } finally {
       setChatLoading(null);
@@ -28,7 +33,7 @@ const ChatComponent = ({ children }) => {
 
   return (
     <ChatContext.Provider
-      value={{ chatloading, handleBookingChat, bookingChat,chatError }}
+      value={{ chatloading, handleBookingChat, bookingChat, chatError }}
     >
       {children}
     </ChatContext.Provider>
