@@ -18,6 +18,11 @@ const BookingComponent = ({ children }) => {
   const [bookingLoading, setBookingLoading] = useState(false);
   const [scheduleLoading, setScheduleLoading] = useState(false);
   const [statusLoading, setStatusLoading] = useState(false);
+
+  const [filterDate,setFilterDate]=useState({
+    fillterDateStart:"",
+    fillterDateEnd:""
+  })
   const [scheduledData, setScheduledData] = useState({
     scheduledStartDate: "",
     scheduledStartTime: "",
@@ -32,6 +37,8 @@ const BookingComponent = ({ children }) => {
     status,
     typeOfConversation,
     typeOfPayment,
+    fillterDateStart,
+    fillterDateEnd
   ) => {
     try {
       setLoading(true);
@@ -45,6 +52,8 @@ const BookingComponent = ({ children }) => {
           status,
           typeOfConversation,
           typeOfPayment,
+          fillterDateStart,
+    fillterDateEnd
         },
       });
 
@@ -118,6 +127,8 @@ const BookingComponent = ({ children }) => {
     }
   };
   useEffect(() => {
+    let fillterDateEnd=filterDate.fillterDateEnd
+        let fillterDateStart=filterDate.fillterDateStart
     handleAllBookings(
       page,
       limit,
@@ -125,6 +136,9 @@ const BookingComponent = ({ children }) => {
       status,
       typeOfConversation,
       typeOfPayment,
+      fillterDateStart,
+      fillterDateEnd
+      
     );
   }, []);
 
@@ -156,6 +170,7 @@ const BookingComponent = ({ children }) => {
         adminUpdateBookingSchedule,
         handleBooking,
         booking,
+        filterDate,setFilterDate
       }}
     >
       {children}

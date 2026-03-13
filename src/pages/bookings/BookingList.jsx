@@ -41,9 +41,14 @@ const BookingList = () => {
     setTtypeOfPayment,
     handleBooking,
     loading,
+    filterDate,
+    setFilterDate,
   } = useContext(BookingContext);
   const { chatloading, handleBookingChat, bookingChat } =
     useContext(ChatContext);
+
+  let fillterDateEnd = filterDate.fillterDateEnd;
+  let fillterDateStart = filterDate.fillterDateStart;
 
   const bookingtableHeaddings = [
     "Booking ID",
@@ -82,21 +87,47 @@ const BookingList = () => {
       status,
       typeOfConversation,
       typeOfPayment,
+      fillterDateStart,
+      fillterDateEnd,
     );
+  };
+  const handleFilterChange = (e) => {
+    let { name, value } = e.target;
+    setFilterDate((val) => ({
+      ...val,
+      [name]: value,
+    }));
+
+    
   };
 
   // Handle filter change
 
   // Get status badge color
+  const getPaymentColor = (status) => {
+    const colors = {
+      Pending: "bg-yellow-100 text-yellow-700",
+      Upcoming: "bg-blue-100 text-blue-700",
+      Completed: "bg-green-100 text-green-700",
+      Cancelled: "bg-red-100 text-red-700",
+      AdvancePaid: "bg-orange-100 text-orange-700",
+      Refunded: "bg-pink-100 text-pink-700",
+      FullyPaid: "bg-emerald-100 text-emerald-700",
+    };
+
+    return colors[status] || "bg-gray-100 text-gray-700";
+  };
+
   const getStatusColor = (status) => {
     const colors = {
-      upcoming: "bg-blue-100 text-blue-700",
-      ongoing: "bg-green-100 text-green-700",
-      completed: "bg-gray-100 text-gray-700",
-      cancelled: "bg-red-100 text-red-700",
-      no_show_user: "bg-orange-100 text-orange-700",
-      no_show_consultant: "bg-orange-100 text-orange-700",
+      Pending: "bg-yellow-100 text-yellow-700",
+      Upcoming: "bg-blue-100 text-blue-700",
+      Completed: "bg-green-100 text-green-700",
+      Cancelled: "bg-red-100 text-red-700",
+      "Waiting-pay": "bg-orange-100 text-orange-700",
+      "Expert-confirm": "bg-purple-100 text-purple-700",
     };
+
     return colors[status] || "bg-gray-100 text-gray-700";
   };
 
@@ -146,6 +177,8 @@ const BookingList = () => {
       status,
       typeOfConversation,
       typeOfPayment,
+      fillterDateStart,
+      fillterDateEnd,
     );
     const allbookings = res || [];
     console.log("allbookings", allbookings);
@@ -164,14 +197,17 @@ const BookingList = () => {
     }));
     exportToExcel(formattedData, "Bookings");
     handleAllBookings(
-      null,
-      null,
+      1,
+      5,
       searchInput,
       status,
       typeOfConversation,
       typeOfPayment,
+      fillterDateStart,
+      fillterDateEnd,
     );
   };
+  console.log("filterDate", filterDate);
   return (
     <div className="p-2 bg-gray-50 min-h-screen">
       {/* Header */}
@@ -225,6 +261,8 @@ const BookingList = () => {
                     status,
                     typeOfConversation,
                     typeOfPayment,
+                    fillterDateStart,
+                    fillterDateEnd,
                   );
                   setSearchInput(value);
                 }}
@@ -246,6 +284,8 @@ const BookingList = () => {
                 value,
                 typeOfConversation,
                 typeOfPayment,
+                fillterDateStart,
+                fillterDateEnd,
               );
               setStatus(value);
             }}
@@ -257,6 +297,7 @@ const BookingList = () => {
             <option value="Completed">Completed</option>
             <option value="Cancelled">Cancelled</option>
             <option value="Waiting-pay">Waiting-pay</option>
+            <option value="Expert-confirm">Expert-confirm</option>
           </select>
 
           {/* Consultation Type Filter */}
@@ -272,6 +313,8 @@ const BookingList = () => {
                 status,
                 value,
                 typeOfPayment,
+                fillterDateStart,
+                fillterDateEnd,
               );
               setTypeOfConversation(value);
             }}
@@ -296,6 +339,8 @@ const BookingList = () => {
                 status,
                 typeOfConversation,
                 value,
+                fillterDateStart,
+                fillterDateEnd,
               );
               setTtypeOfPayment(value);
             }}
@@ -311,19 +356,56 @@ const BookingList = () => {
 
         {/* Date Range & Actions */}
         <div className="flex flex-wrap items-center gap-4 mt-4">
-          {/* <input
+          <input
             type="date"
-            value={filters.startDate}
-            onChange={(e) => handleFilterChange("startDate", e.target.value)}
+            name="fillterDateStart"
+            value={fillterDateStart}
+            onChange={(e)=>{
+              
+                     let val=e.target.value
+              handleFilterChange(e)
+
+               handleAllBookings(
+      page,
+      limit,
+      searchInput,
+      status,
+      typeOfConversation,
+      typeOfPayment,
+      val,
+      fillterDateEnd
+      
+    );
+  
+              
+            }}
             className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500"
           />
           <span className="text-gray-500">to</span>
           <input
             type="date"
-            value={filters.endDate}
-            onChange={(e) => handleFilterChange("endDate", e.target.value)}
+            name="fillterDateEnd"
+            value={fillterDateEnd}
+            onChange={(e)=>{
+              let val=e.target.value
+              
+              handleFilterChange(e)
+
+               handleAllBookings(
+      page,
+      limit,
+      searchInput,
+      status,
+      typeOfConversation,
+      typeOfPayment,
+      fillterDateStart,
+      val
+      
+    );
+              
+            }}
             className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500"
-          /> */}
+          />
 
           <div className="ml-auto flex gap-2">
             <button
@@ -355,7 +437,10 @@ const BookingList = () => {
                 <thead className="bg-gray-50 border-b border-gray-100">
                   <tr>
                     {bookingtableHeaddings.map((val) => (
-                      <th key ={val} className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">
+                      <th
+                        key={val}
+                        className="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider"
+                      >
                         {val}
                       </th>
                     ))}
@@ -415,16 +500,24 @@ const BookingList = () => {
                       <td className="px-6 py-4 text-sm font-medium text-gray-900">
                         ₹{booking?.amount}
                       </td>
+                      <td className="px-6 py-4 text-sm capitalize text-gray-700">
+                        <span
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${getPaymentColor(
+                            booking?.paymentStatus,
+                          )}`}
+                        >
+                          {booking?.paymentStatus}
+                        </span>
+                        {/* {booking?.paymentStatus} */}
+                      </td>
                       <td className="px-6 py-4">
                         <span
-                          className={`px-2 py-1 text-xs font-medium rounded-full ${getStatusColor(booking.bookingStatus)}`}
+                          className={`px-2 py-1 rounded-full text-xs font-medium ${getStatusColor(
+                            booking?.status,
+                          )}`}
                         >
                           {booking?.status}
                         </span>
-                      </td>
-
-                      <td className="px-6 py-4 text-sm capitalize text-gray-700">
-                        {booking?.paymentStatus}
                       </td>
 
                       <td className="px-6 py-4">
