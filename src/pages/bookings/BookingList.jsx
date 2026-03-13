@@ -495,7 +495,7 @@ const BookingList = () => {
                         </span>
                       </td>
                       <td className="px-6 py-4 text-sm text-gray-700">
-                        {booking.duration} min
+                        {booking?.expertProfile?.duration} min
                       </td>
                       <td className="px-6 py-4 text-sm font-medium text-gray-900">
                         ₹{booking?.amount}
