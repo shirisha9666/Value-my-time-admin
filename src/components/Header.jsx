@@ -43,7 +43,7 @@ const Header = ({ toggleSidebar }) => {
                     >
                         <Menu size={24} />
                     </button>
-
+{/* 
                     <div className="hidden md:flex items-center max-w-md w-full">
                         <div className="relative w-full">
                             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
@@ -55,7 +55,7 @@ const Header = ({ toggleSidebar }) => {
                                 placeholder="Search..."
                             />
                         </div>
-                    </div>
+                    </div> */}
                 </div>
 
                 <div className="ml-4 flex items-center gap-2 sm:gap-4">

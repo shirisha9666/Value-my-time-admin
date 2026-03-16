@@ -12,6 +12,7 @@
   "dependencies": {
     "autoprefixer": "^10.4.23",
     "axios": "^1.13.2",
+    "framer-motion": "^12.36.0",
     "lucide-react": "^0.562.0",
     "pdfkit": "^0.17.2",
     "postcss": "^8.5.6",
