@@ -36,6 +36,7 @@ import { AuthProvider } from "./context/AuthContext";
 import BookingChatUI from "./pages/bookings/BookingChat";
 import Payouts from "./pages/Payouts/Payouts";
 import Reports from "./pages/Reports/Reports";
+import SettingsForm from "./pages/settings/LogoUpload";
 
 function App() {
   return (
@@ -101,7 +102,7 @@ function App() {
             <Route path="support" element={<SupportTicketList />} />
             <Route path="support/:id" element={<SupportTicketDetail />} />
             <Route path="payments" element={<Payments />} />
-            <Route path="settings" element={<Settings />} />
+            <Route path="settings" element={<SettingsForm />} />
             <Route path="kyc" element={<KYCList />} />
             <Route path="kyc/:id" element={<KYCDetail />} />
             <Route path="admins" element={<AdminUserList />} />
