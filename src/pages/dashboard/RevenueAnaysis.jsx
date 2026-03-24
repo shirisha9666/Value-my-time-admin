@@ -68,7 +68,7 @@ export default function RevenueAnalysis() {
             Total Revenue Analysis
           </h3>
           <p className="text-sm text-slate-500 mt-1">
-            Total Amount: <span className="font-bold text-indigo-600">${totalAmount.toLocaleString()}</span>
+            Total Amount: <span className="font-bold text-indigo-600">₹{totalAmount.toLocaleString()}</span>
           </p>
         </div>
       </div>
