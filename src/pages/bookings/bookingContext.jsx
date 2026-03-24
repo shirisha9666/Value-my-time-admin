@@ -116,11 +116,14 @@ const BookingComponent = ({ children }) => {
       );
       const result = resp?.data?.message;
   
-      
+      console.log("result", resp?.data)
 
       await handleBookingChat(id);
       toast.success(result || "Staus updated Successfully");
     } catch (error) {
+      const message=error?.response?.data?.message
+      console.log("message",message)
+      toast.error(message)
       console.log("error in adminUpdateBookingSchedule", error);
     } finally {
       setStatusLoading(false);

@@ -26,6 +26,12 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
   const { chatloading, handleBookingChat, bookingChat, chatError } =
     useContext(ChatContext);
 
+      const currentUserId = user._id;
+  const expertId = booking?.expertId?._id;
+  const userId = booking?.userId?._id;
+  const adminId = user._id;
+
+
   const [loading, setLoading] = useState(false);
   const statusMap = [
     "Pending",
@@ -117,6 +123,8 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
   // };
   const receiverId =
     activeTab === "expert" ? booking?.expertId?._id : booking?.userId?._id;
+    console.log("booking?.expertId?._id",booking?.expertId?._id)
+      console.log("booking?.userId?._id",booking?.userId?._id)
 
   const handleSendMessage = async (e) => {
     try {
@@ -150,45 +158,53 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
     }));
   };
 
-  const currentUserId = user._id;
-  const expertId = booking?.expertId?._id;
-  const userId = booking?.userId?._id;
-  const adminId = user._id;
 
-  // Filter messages based on the current user and active tab
-  // const visibleMessages = messages.filter((msg) => {
-  //   if (currentUserRole === "admin") {
-  //     // Admin sees messages between them and the active tab user
+  // const visibleMessages = bookingChat.filter((msg) => {
+  //   if (activeTab === "user") {
   //     return (
-  //       (msg.sender === "admin" && msg.receiver === activeTab) ||
-  //       (msg.sender === activeTab && msg.receiver === "admin")
-  //     );
-  //   } else {
-  //     // User or Expert sees only messages between them and Admin
-  //     return (
-  //       (msg.sender === currentUserRole && msg.receiver === "admin") ||
-  //       (msg.sender === "admin" && msg.receiver === currentUserRole)
+  //       (String(msg.senderId) === String(adminId) &&
+  //         String(msg.receiverId) === String(userId)) ||
+  //       (String(msg.senderId) === String(userId) &&
+  //         String(msg.receiverId) === String(adminId))
   //     );
   //   }
+  //   if (activeTab === "expert") {
+  //     return (
+  //       (String(msg.senderId) === String(adminId) &&
+  //         String(msg.receiverId) === String(expertId)) ||
+  //       (String(msg.senderId) === String(expertId) &&
+  //         String(msg.receiverId) === String(adminId))
+  //     );
+  //   }
+
+  //   return false;
   // });
 
+
+
+  console.log("adminId",typeof(adminId),adminId)
+    console.log("userId",typeof(userId),userId)
   const visibleMessages = bookingChat.filter((msg) => {
-    if (activeTab === "user") {
-      return (
-        (msg.senderId === adminId && msg.receiverId === userId) ||
-        (msg.senderId === userId && msg.receiverId === adminId)
-      );
-    }
-    if (activeTab === "expert") {
-      return (
-        (msg.senderId === adminId && msg.receiverId === expertId) ||
-        (msg.senderId === expertId && msg.receiverId === adminId)
-      );
-    }
+  if (activeTab === "user") {
+    return (
+      (String(msg.senderId) === String(adminId) &&
+        String(msg.receiverId) === String(userId)) ||
+      (String(msg.senderId) === String(userId) &&
+        String(msg.receiverId) === String(adminId))
+    );
+  }
 
-    return false;
-  });
+  if (activeTab === "expert") {
+    return (
+      (String(msg.senderId) === String(adminId) &&
+        String(msg.receiverId) === String(expertId)) ||
+      (String(msg.senderId) === String(expertId) &&
+        String(msg.receiverId) === String(adminId))
+    );
+  }
 
+  return false;
+});
   console.log("booking", booking);
   console.log("bookingChat", bookingChat);
   useEffect(() => {
@@ -199,7 +215,8 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
       handleBookingChat(id);
     }
   }, []);
-  console.log("chatError", chatError);
+  console.log("visibleMessages", visibleMessages);
+  console.log("bookingChat", bookingChat);
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8 font-sans text-gray-800">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">

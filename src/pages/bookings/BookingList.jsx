@@ -56,7 +56,7 @@ const BookingList = () => {
     "User",
     "Consultant",
     "Type",
-    "Duration",
+    // "Duration",
     "Amount",
     "Payment",
     "Status",
@@ -131,43 +131,7 @@ const BookingList = () => {
     return colors[status] || "bg-gray-100 text-gray-700";
   };
 
-  // Get payment status badge
-  // const getPaymentStatusBadge = (booking) => {
-  //   const { advancePayment, balancePayment, refund } = booking?.payment || null;
-
-  //   if (refund.status === "completed") {
-  //     return (
-  //       <span className="px-2 py-1 text-xs font-medium rounded-full bg-purple-100 text-purple-700">
-  //         Refunded
-  //       </span>
-  //     );
-  //   }
-
-  //   if (
-  //     advancePayment.status === "success" &&
-  //     balancePayment.status === "success"
-  //   ) {
-  //     return (
-  //       <span className="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-700">
-  //         Fully Paid
-  //       </span>
-  //     );
-  //   }
-
-  //   if (advancePayment?.status === "success") {
-  //     return (
-  //       <span className="px-2 py-1 text-xs font-medium rounded-full bg-yellow-100 text-yellow-700">
-  //         Advance Paid
-  //       </span>
-  //     );
-  //   }
-
-  //   return (
-  //     <span className="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-700">
-  //       Failed
-  //     </span>
-  //   );
-  // };
+ 
 
   const handleDownload = async () => {
     const res = await handleAllBookings(
@@ -207,7 +171,7 @@ const BookingList = () => {
       fillterDateEnd,
     );
   };
-  console.log("filterDate", filterDate);
+
   return (
     <div className="p-2 bg-gray-50 min-h-screen">
       {/* Header */}
@@ -494,9 +458,9 @@ const BookingList = () => {
                           {booking?.consultation_type}
                         </span>
                       </td>
-                      <td className="px-6 py-4 text-sm text-gray-700">
+                      {/* <td className="px-6 py-4 text-sm text-gray-700">
                         {booking?.expertProfile?.duration} min
-                      </td>
+                      </td> */}
                       <td className="px-6 py-4 text-sm font-medium text-gray-900">
                         ₹{booking?.amount}
                       </td>
