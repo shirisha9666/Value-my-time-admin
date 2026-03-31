@@ -7,8 +7,6 @@ import axiosInstance from "../../axios";
 export const ExpertContext = createContext();
 
 const ExpertComponet = ({ children }) => {
-
-
   const [loading, setLoading] = useState(false);
   const [tagname, setTagName] = useState("");
   const [page, setPage] = useState(1);
@@ -17,6 +15,10 @@ const ExpertComponet = ({ children }) => {
   const [expertsError, setExpertError] = useState("");
   const [expertDetails, setExpertDetails] = useState([]);
   const [showAdharDetails, setAdharDetails] = useState([]);
+  const [searchBookinid, setSearchBookingId] = useState("");
+  const [expetbookings, setExpertBookings] = useState([]);
+  const [expetbookingsError, setExpertBookingsError] = useState("");
+  const [expertBookingLoading,setExpertBookingLoading]=useState(null)
 
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
@@ -32,16 +34,42 @@ const ExpertComponet = ({ children }) => {
           },
         },
       );
-    
+
       setAllExpertsData(response.data);
     } catch (error) {
       let message = error?.response?.data?.message;
       toast.error(message);
       setExpertError(message);
-
-    
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleAllExpertsBooking = async (
+    id,
+    page = 1,
+    limit = 5,
+    searchBookinid,
+  ) => {
+    try {
+      setExpertBookingLoading(id);
+      setExpertBookingsError("");
+      const response = await axiosInstance.get(`/experts/bookings/${id}`, {
+        params: {
+          page,
+          limit,
+          search: searchBookinid,
+        },
+      });
+
+      setExpertBookings(response.data);
+    } catch (error) {
+      let message = error?.response?.data?.message;
+      console.log("message", message);
+
+      setExpertBookingsError(message);
+    } finally {
+      setExpertBookingLoading(null);
     }
   };
 
@@ -86,6 +114,12 @@ const ExpertComponet = ({ children }) => {
         expertsError,
         expertDetails,
         showAdharDetails,
+        searchBookinid,
+        setSearchBookingId,
+        handleAllExpertsBooking,
+        expetbookings,
+        expetbookingsError,
+        expertBookingLoading
       }}
     >
       {children}

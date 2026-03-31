@@ -13,6 +13,7 @@ import AdharPopUp from "./experts/AdharPopUp";
 import { ExpertContext } from "./experts/expertsContext";
 import ReactPaginate from "react-paginate";
 import { useNavigate } from "react-router-dom";
+import { SimpleSpinner } from "./Loading";
 
 const Experts = () => {
   const {
@@ -25,6 +26,10 @@ const Experts = () => {
     loading,
     expertsError,
     handleAllExpertById,
+    searchBookinid,
+    setSearchBookingId,
+    expertBookingLoading,
+    handleAllExpertsBooking,
   } = useContext(ExpertContext);
   const navigator = useNavigate();
   const [experts, setExperts] = useState([
@@ -221,12 +226,22 @@ const Experts = () => {
                     center"
                     >
                       <button
-                        onClick={() =>
-                          navigator(`/experts/bookings/${expert._id}`)
-                        }
+                        onClick={async () => {
+                          await handleAllExpertsBooking(
+                            expert._id,
+                            page,
+                            limit,
+                            searchBookinid,
+                          );
+                          navigator(`/experts/bookings/${expert._id}`);
+                        }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
-                        <Eye size={18} />
+                        {expertBookingLoading===  expert._id ? (
+                          <SimpleSpinner />
+                        ) : (
+                          <Eye size={18} />
+                        )}
                       </button>
                       <button
                         onClick={() => {

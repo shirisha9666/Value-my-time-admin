@@ -36,7 +36,7 @@ const AddExpert = () => {
       reader.readAsDataURL(file);
     }
   };
-  console.log("formData", formData);
+
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -57,7 +57,7 @@ const AddExpert = () => {
         },
       );
 
-      console.log("response", response);
+   
       const responseMessage = response?.data?.message;
       await handleAllExperts(page, limit, tagname);
       
