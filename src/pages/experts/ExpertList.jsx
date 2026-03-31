@@ -292,6 +292,8 @@ const ExpertList = () => {
                                             })}
                                         </td>
                                         <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+
+                                            
                                             <div className="flex items-center justify-end gap-2">
                                                 <Link
                                                     to={`/experts/${expert._id}`}
@@ -300,6 +302,8 @@ const ExpertList = () => {
                                                 >
                                                     <Eye size={18} />
                                                 </Link>
+
+                                             
                                                 {expert.accountStatus === 'suspended' ? (
                                                     <button
                                                         onClick={() => handleUpdateStatus(expert._id, 'active')}
@@ -319,6 +323,8 @@ const ExpertList = () => {
                                                 )}
                                             </div>
                                         </td>
+
+                                        
                                     </tr>
                                 ))
                             )}

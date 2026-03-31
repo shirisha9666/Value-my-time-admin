@@ -5,12 +5,14 @@ import {
   XCircle,
   Search,
   Filter,
+  Ban,
   MoreHorizontal,
 } from "lucide-react";
 import Modal from "../components/Modal";
 import AdharPopUp from "./experts/AdharPopUp";
 import { ExpertContext } from "./experts/expertsContext";
 import ReactPaginate from "react-paginate";
+import { useNavigate } from "react-router-dom";
 
 const Experts = () => {
   const {
@@ -24,6 +26,7 @@ const Experts = () => {
     expertsError,
     handleAllExpertById,
   } = useContext(ExpertContext);
+  const navigator = useNavigate();
   const [experts, setExperts] = useState([
     {
       id: 1,
@@ -101,9 +104,17 @@ const Experts = () => {
     }
   };
 
-  console.log("allExpertsData",allExpertsData)
+  console.log("allExpertsData", allExpertsData);
   return (
     <div className="space-y-6">
+      <div className="text-right">
+        <button
+          onClick={() => navigator("/experts/add")}
+          className="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow-md transition duration-300"
+        >
+          + Create Expert
+        </button>
+      </div>
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-bold text-slate-900">
@@ -205,7 +216,18 @@ const Experts = () => {
                         {expert?.expertProfileId?.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+                    <td
+                      className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium  gap-1
+                    center"
+                    >
+                      <button
+                        onClick={() =>
+                          navigator(`/experts/bookings/${expert._id}`)
+                        }
+                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
+                      >
+                        <Eye size={18} />
+                      </button>
                       <button
                         onClick={() => {
                           handleOpenModal(expert);
@@ -213,7 +235,7 @@ const Experts = () => {
                         }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
-                        <Eye size={18} />
+                        <Ban size={18} />
                       </button>
                     </td>
                   </tr>

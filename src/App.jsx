@@ -37,6 +37,8 @@ import BookingChatUI from "./pages/bookings/BookingChat";
 import Payouts from "./pages/Payouts/Payouts";
 import Reports from "./pages/Reports/Reports";
 import SettingsForm from "./pages/settings/LogoUpload";
+import ExpertBookingAdmin from "./pages/experts/ExpertBookingList";
+import AddExpert from "./pages/experts/AddExpert";
 
 function App() {
   return (
@@ -96,6 +98,8 @@ function App() {
             <Route path="reports" element={<Reports />} />
 
             <Route path="experts/:id" element={<ExpertDetail />} />
+            <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />
+             <Route path="experts/add" element={<AddExpert />} />
             <Route path="bookings" element={<BookingList />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />
             <Route path="transactions" element={<TransactionList />} />
