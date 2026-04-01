@@ -66,12 +66,12 @@ const BookingList = () => {
   const paymentType = [
     { id: 1, name: "All Payment", value: "" },
     { id: 2, name: "Pending", value: "Pending" },
-    { id: 3, name: "Upcoming", value: "Upcoming" },
+    // { id: 3, name: "Upcoming", value: "Upcoming" },
     { id: 4, name: "Completed", value: "Completed" },
     { id: 5, name: "Cancelled", value: "Cancelled" },
     { id: 6, name: "Advance Paid", value: "AdvancePaid" },
     { id: 7, name: "Refunded", value: "Refunded" },
-    { id: 8, name: "Fully Paid", value: "FullyPaid" },
+    // { id: 8, name: "Fully Paid", value: "FullyPaid" },
   ];
   let bookingData = allbookings?.data;
 
