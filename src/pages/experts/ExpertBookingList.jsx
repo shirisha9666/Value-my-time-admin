@@ -119,7 +119,7 @@ const StatusBadge = ({ status }) => {
       className={`inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${styles[status]}`}
     >
       {icons[status]}
-      {status.charAt(0).toUpperCase() + status.slice(1)}
+      {status?.charAt(0).toUpperCase() + status?.slice(1)}
     </span>
   );
 };
@@ -202,11 +202,9 @@ export default function ExpertBookingAdmin() {
   } = useContext(ExpertContext);
   const { id } = useParams();
 
-
-    const handlePageClick = (data) => {
+  const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
     handleAllExpertsBooking(id, selectedPage, limit, searchBookinid);
-
   };
   useEffect(() => {
     handleAllExpertsBooking(id, page, limit, searchBookinid);
@@ -215,7 +213,6 @@ export default function ExpertBookingAdmin() {
   let tableData = expetbookings?.result;
   console.log("tableData", tableData);
   console.log("expetbookingsError", expetbookingsError);
-
 
   return (
     <div className="min-h-screen bg-slate-50 p-6 font-sans text-slate-900">
@@ -346,53 +343,112 @@ export default function ExpertBookingAdmin() {
                           </span>
                           <div className="flex items-center text-xs text-slate-500 mt-1">
                             <Calendar className="w-3 h-3 mr-1" />
-                            {booking?.scheduledStartDate}
+                            {booking?.bookingDetails?.scheduledStartDate}
                             <span className="mx-1.5">•</span>
-                            {booking?.scheduledStartTime}
+                            {booking?.bookingDetails?.scheduledStartTime}
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+
+                      <td className="px-4 py-4">
                         <div className="flex items-center gap-3">
-                          <div className="w-8 h-8 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-xs flex-shrink-0">
-                            {booking.user.name.charAt(0)}
+                          {/* ✅ Avatar (REPLACES letter circle) */}
+                          <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                            <img
+                              src={
+                                booking?.bookingDetails?.userId?.profilePicture
+                                  ?.url
+                              }
+                              alt="user"
+                              className="w-full h-full object-cover"
+                            />
                           </div>
+
+                          {/* ✅ User info */}
                           <div className="flex flex-col">
                             <span className="font-medium text-slate-900 text-sm">
-                              {booking?.user?.name}
+                              {booking?.bookingDetails?.userId?.name}
                             </span>
                             <span className="text-xs text-slate-500 flex items-center mt-0.5">
                               <Phone className="w-3 h-3 mr-1" />
-                              {booking?.user?.phoneNumber}
+                              {booking?.bookingDetails?.userId?.phoneNumber}
                             </span>
                           </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
-                        <div className="flex flex-col">
-                          <span className="font-medium text-slate-900 text-sm flex items-center">
-                            <User className="w-3.5 h-3.5 mr-1.5 text-slate-400" />
-                            {booking?.expert?.name}
-                          </span>
-                          <span className="text-xs text-slate-500 mt-1">
-                            {booking?.service}
-                          </span>
+                      <td className="px-4 py-4">
+                        <div className="flex items-center gap-3">
+                          {/* ✅ Avatar (REPLACES letter circle) */}
+                          <div className="w-8 h-8 rounded-full overflow-hidden flex-shrink-0">
+                            <img
+                              src={
+                                booking?.bookingDetails?.expertId
+                                  ?.profilePicture?.url
+                              }
+                              alt="user"
+                              className="w-full h-full object-cover"
+                            />
+                          </div>
+
+                          {/* ✅ User info */}
+                          <div className="flex flex-col">
+                            <span className="font-medium text-slate-900 text-sm">
+                              {booking?.bookingDetails?.expertId?.name}
+                            </span>
+                            <span className="text-xs text-slate-500 flex items-center mt-0.5">
+                              <Phone className="w-3 h-3 mr-1" />
+                              {booking?.bookingDetails?.expertId?.phoneNumber}
+                            </span>
+                          </div>
                         </div>
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <StatusBadge status={booking?.bookingDetails?.status} />
                       </td>
-                      <td className="px-6 py-4">
+                      <td className="px-4 py-4">
                         <AudioPlayer
                           url={booking?.calls[0]?.audioFileRecord?.url}
                           duration={booking.calls[0]?.callDuration}
                         />
                       </td>
-                      <td className="px-6 py-4 text-right">
+                      {/* <td className="px-6 py-4 text-right">
                         {booking.calls[0]?.callStatus}
-                      </td>
+                      </td> */}
 
-                      <td className="px-6 py-4">3.5</td>
+                      <td className="px-6 py-4">
+                        <StatusBadge status={booking.calls[0]?.callStatus} />
+                      </td>
+                      <td className="px-6 py-4">
+                        <div className="flex items-center gap-1">
+                          {[1, 2, 3, 4, 5].map((star) => {
+                            const rating =
+                              booking?.bookingDetails?.ratingId?.rating || 0;
+
+                            let starType = "empty";
+
+                            if (rating >= star) {
+                              starType = "full";
+                            } else if (rating >= star - 0.5) {
+                              starType = "half";
+                            }
+
+                            return (
+                              <span key={star} className="text-lg">
+                                {starType === "full" && (
+                                  <span className="text-yellow-400">★</span>
+                                )}
+                                {starType === "half" && (
+                                  <span className="text-yellow-400">☆</span>
+                                )}{" "}
+                                {/* simple half */}
+                                {starType === "empty" && (
+                                  <span className="text-gray-300">★</span>
+                                )}
+                              </span>
+                            );
+                          })}
+                        </div>
+                      </td>
                     </motion.tr>
                   ))
                 )}
@@ -429,25 +485,25 @@ export default function ExpertBookingAdmin() {
           </div>
 
           {/* Pagination */}
-            <ReactPaginate
-        previousLabel={"←"}
-        nextLabel={"→"}
-        breakLabel={"..."}
-        pageCount={expetbookings?.totalPages || 1}
-        marginPagesDisplayed={1}
-        pageRangeDisplayed={3}
-        onPageChange={handlePageClick}
-        containerClassName="flex gap-2 justify-center mt-4"
-        pageClassName="border rounded-md"
-        pageLinkClassName="px-3 py-1 block" // 👈 important
-        activeClassName="bg-blue-600 border-blue-600"
-        activeLinkClassName="text-white font-semibold" // 👈 important
-        previousClassName="border rounded-md"
-        previousLinkClassName="px-3 py-1 block"
-        nextClassName="border rounded-md"
-        nextLinkClassName="px-3 py-1 block"
-        disabledClassName="opacity-40 cursor-not-allowed"
-      />
+          <ReactPaginate
+            previousLabel={"←"}
+            nextLabel={"→"}
+            breakLabel={"..."}
+            pageCount={expetbookings?.totalPages || 1}
+            marginPagesDisplayed={1}
+            pageRangeDisplayed={3}
+            onPageChange={handlePageClick}
+            containerClassName="flex gap-2 justify-center mt-4"
+            pageClassName="border rounded-md"
+            pageLinkClassName="px-3 py-1 block" // 👈 important
+            activeClassName="bg-blue-600 border-blue-600"
+            activeLinkClassName="text-white font-semibold" // 👈 important
+            previousClassName="border rounded-md"
+            previousLinkClassName="px-3 py-1 block"
+            nextClassName="border rounded-md"
+            nextLinkClassName="px-3 py-1 block"
+            disabledClassName="opacity-40 cursor-not-allowed"
+          />
           {/* <div className="border-t border-slate-200 px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/50">
             <span className="text-sm text-slate-500">
               Showing{" "}
