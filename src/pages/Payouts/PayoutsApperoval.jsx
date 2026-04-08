@@ -162,7 +162,7 @@ const ExpertWallet = () => {
               <p className="text-sm font-medium text-gray-500">Total Pending</p>
               <h3 className="text-2xl font-bold text-gray-900 mt-1">
                 {" "}
-                ₹{payOutsData?.totalPending || 0}
+                {payOutsData?.totalPending || 0}
               </h3>
             </div>
             <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-600">
@@ -188,7 +188,7 @@ const ExpertWallet = () => {
                 Total Approved
               </p>
               <h3 className="text-2xl font-bold text-gray-900 mt-1">
-                ₹{payOutsData?.totalApproved || 0}
+                {payOutsData?.totalApproved || 0}
               </h3>
             </div>
             <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
@@ -215,7 +215,7 @@ const ExpertWallet = () => {
               </p>
               <h3 className="text-2xl font-bold text-gray-900 mt-1">
                 {" "}
-                ₹{payOutsData?.totalRejected || 0}
+                {payOutsData?.totalRejected || 0}
               </h3>
             </div>
             <div className="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-600">
