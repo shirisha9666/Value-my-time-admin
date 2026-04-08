@@ -7,20 +7,22 @@ import CustomerComponent from "./pages/customers/customerContext.jsx";
 import BookingComponent from "./pages/bookings/bookingContext.jsx";
 import ChatComponent from "./Chat/ChatContext.jsx";
 import DashboardComponent from "./pages/dashboard/dashbordContext.jsx";
-
+import PayoutComponent from "./pages/Payouts/PayoutsContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <DashboardComponent>
-    <ChatComponent>
-    <BookingComponent>
-    <CustomerComponent>
-    <ExpertComponet>
-      <App />
-    </ExpertComponet>
-    </CustomerComponent>
-    </BookingComponent>
-    </ChatComponent>
-    </DashboardComponent>
+    <PayoutComponent>
+      <DashboardComponent>
+        <ChatComponent>
+          <BookingComponent>
+            <CustomerComponent>
+              <ExpertComponet>
+                <App />
+              </ExpertComponet>
+            </CustomerComponent>
+          </BookingComponent>
+        </ChatComponent>
+      </DashboardComponent>
+    </PayoutComponent>
   </StrictMode>,
 );
