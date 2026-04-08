@@ -15,6 +15,7 @@ import {
   ChevronLeft,
   ChevronRight
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 // Mock Data
 const stats = [
@@ -47,6 +48,7 @@ const statusIcons = {
 };
 
 export default function Payouts() {
+  const navigation=useNavigate()
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('All');
   
@@ -216,8 +218,8 @@ export default function Payouts() {
                               {payout.status}
                             </span>
                           </td>
-                          <td className="whitespace-nowrap px-6 py-4 text-right">
-                            <button className="rounded p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors focus:outline-none">
+                          <td className="whitespace-nowrap px-6 py-4 text-right" >
+                            <button onClick={()=>navigation("/payouts/:id")} className="rounded p-2 text-gray-400 hover:bg-gray-100 hover:text-gray-600 transition-colors focus:outline-none">
                               <MoreVertical className="h-4 w-4" />
                             </button>
                           </td>
@@ -263,7 +265,7 @@ export default function Payouts() {
                   <button className="relative inline-flex items-center px-4 py-2 text-sm font-semibold text-gray-900 ring-1 ring-inset ring-gray-200 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 hidden md:inline-flex transition-colors">
                     3
                   </button>
-                  <button className="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-200 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 transition-colors">
+                  <button  className="relative inline-flex items-center rounded-r-md px-2 py-2 text-gray-400 ring-1 ring-inset ring-gray-200 hover:bg-gray-50 focus:z-20 focus:outline-offset-0 transition-colors">
                     <span className="sr-only">Next</span>
                     <ChevronRight className="h-4 w-4" aria-hidden="true" />
                   </button>

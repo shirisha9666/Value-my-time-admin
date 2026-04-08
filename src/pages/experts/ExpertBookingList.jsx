@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { ExpertContext } from "./expertsContext";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { LargerSpinner, ModernDotsLoader, SimpleSpinner } from "../Loading";
 import ReactPaginate from "react-paginate";
 
@@ -188,6 +188,7 @@ const AudioPlayer = ({ url, duration }) => {
 
 export default function ExpertBookingAdmin() {
   const [searchTerm, setSearchTerm] = useState("");
+  const navigator=useNavigate()
 
   const {
     searchBookinid,
@@ -219,7 +220,7 @@ export default function ExpertBookingAdmin() {
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Header Section */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-          <div>
+          <div >
             <h1 className="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2">
               <HeadsetIcon className="w-7 h-7 text-indigo-600" />
               Expert Bookings
@@ -336,7 +337,7 @@ export default function ExpertBookingAdmin() {
                       key={booking.bookingId}
                       className="hover:bg-slate-50/50 transition-colors group"
                     >
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 cursor-pointer" onClick={()=>navigator(`/bookings/view/:id`)}>
                         <div className="flex flex-col">
                           <span className="font-semibold text-slate-900 text-sm">
                             {booking?.bookingDetails?.bookingId}

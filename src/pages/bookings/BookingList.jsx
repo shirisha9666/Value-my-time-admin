@@ -484,7 +484,7 @@ const BookingList = () => {
                         </span>
                       </td>
 
-                      <td className="px-6 py-4">
+                      <td className="px-6 py-4 flex">
                         <button
                           onClick={async () => {
                             //                           await handleBooking(booking?._id);
@@ -496,9 +496,22 @@ const BookingList = () => {
                         >
                           {chatloading === booking?._id ? (
                             <SimpleSpinner />
+                          ) : "Chat"}
+                        </button>
+                         <button
+                          onClick={ () => {
+                      
+                            navigate(`/bookings/view/${booking?._id}`);
+                          }}
+                          className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                          title="View Details"
+                        >
+                          <Eye size={18} />
+                          {/* {chatloading === booking?._id ? (
+                            <SimpleSpinner />
                           ) : (
                             <Eye size={18} />
-                          )}
+                          )} */}
                         </button>
                       </td>
                     </tr>

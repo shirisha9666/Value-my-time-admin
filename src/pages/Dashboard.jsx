@@ -52,7 +52,7 @@ const StatCard = ({
       </div>
     </div>
 
-    <div className="mt-4 flex items-center text-sm">
+    {/* <div className="mt-4 flex items-center text-sm">
       <span
         className={`flex items-center gap-1 font-semibold ${trend === "up" ? "text-emerald-600" : "text-rose-600"}`}
       >
@@ -64,7 +64,7 @@ const StatCard = ({
         {change}
       </span>
       <span className="ml-2 text-slate-400">vs last month</span>
-    </div>
+    </div> */}
   </div>
 );
 
@@ -120,7 +120,7 @@ const Dashboard = () => {
         <StatCard
           title="Total Revenue"
           value={revenueLoading?<SimpleSpinner/>:`₹${dashboardData.totalRevenue || 0}`}
-          change="20.1%"
+          // change="20.1%"
           trend="up"
           icon={DollarSign}
           color="text-indigo-600"
@@ -129,7 +129,7 @@ const Dashboard = () => {
         <StatCard
           title="Active Customers"
           value={`${dashboardData.totalCustomers || 0}`}
-          change={`${dashboardData.customerGrowth || 0}%`}
+          // change={`${dashboardData.customerGrowth || 0}%`}
           trend="up"
           icon={Users}
           color="text-purple-600"
@@ -138,7 +138,7 @@ const Dashboard = () => {
         <StatCard
           title="Active Experts"
           value={`${dashboardData.totalExperts}`}
-          change={`${dashboardData.expertGrowth}%`}
+          // change={`${dashboardData.expertGrowth}%`}
           trend="down"
           icon={TrendingUp}
           color="text-blue-600"
@@ -147,7 +147,7 @@ const Dashboard = () => {
         <StatCard
           title="Booking Rate"
           value={`${dashboardData.bookingRate}%`}
-          change={`${dashboardData.bookingGrowth}%`}
+          // change={`${dashboardData.bookingGrowth}%`}
           trend="up"
           icon={Activity}
           color="text-emerald-600"
@@ -155,13 +155,7 @@ const Dashboard = () => {
         />
       </div>
 
-      {/* Quick Actions Bar */}
-      {/* <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-4">
-                <QuickAction to="/consultants" icon={Plus} label="Add Consultant" color="text-indigo-600" />
-                <QuickAction to="/kyc" icon={Shield} label="Verify KYC" color="text-emerald-600" />
-                <QuickAction to="/bookings" icon={FileText} label="View Bookings" color="text-blue-600" />
-                <QuickAction to="/settings" icon={Settings} label="Settings" color="text-slate-600" />
-            </div> */}
+
 
       {/* Main Content Area */}
     
