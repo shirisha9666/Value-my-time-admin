@@ -1,18 +1,19 @@
 import { createContext, useEffect, useState } from "react";
 import axiosInstance from "../../axios";
+import toast from "react-hot-toast";
 
 export const PayoutContext = createContext();
 
 const PayoutComponent = ({ children }) => {
   const [payOutsData, setPayOutsData] = useState([]);
   const [payoutsLoading, setpayOutsLoading] = useState(false);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(null);
   const [page, setPage] = useState(null);
   const [totalPages, setTotalPages] = useState(null);
   const [status, setStatus] = useState("");
-  const [searchName, setSearchName] = useState("");
+  const [walletRequest, setWalletRequest] = useState("");
 
-  const handleAllPayouts = async (page, totalPages, status, searchName) => {
+  const handleAllPayouts = async (page, totalPages, status) => {
     try {
       setpayOutsLoading(true);
       const resp = await axiosInstance.get("/expert/wallet/get", {
@@ -20,7 +21,7 @@ const PayoutComponent = ({ children }) => {
           page,
           limit: totalPages,
           status,
-          expertName: searchName,
+          // expertName: searchName,
         },
       });
 
@@ -31,8 +32,26 @@ const PayoutComponent = ({ children }) => {
       setpayOutsLoading(false);
     }
   };
+  const handleAdminApproval = async (id, status) => {
+
+    try {
+      setLoading(status);
+
+      const resp = await axiosInstance.patch(`/expert/wallet/status/${id}`, {
+        status,
+      });
+      await handleAllPayouts(page, totalPages, "");
+     
+      toast.success(resp?.data?.message)
+
+    } catch (error) {
+      console.log("error.AdminApproval", error);
+    } finally {
+      setLoading(null);
+    }
+  };
   useEffect(() => {
-    handleAllPayouts(page, totalPages, status, searchName);
+    handleAllPayouts(page, totalPages, status);
   }, []);
 
   return (
@@ -41,15 +60,17 @@ const PayoutComponent = ({ children }) => {
         page,
         totalPages,
         status,
-        searchName,
+
         payOutsData,
         payoutsLoading,
         loading,
         setTotalPages,
         setStatus,
-        setSearchName,
+        setWalletRequest,
+        walletRequest,
         setPage,
         handleAllPayouts,
+        handleAdminApproval,
       }}
     >
       {children}

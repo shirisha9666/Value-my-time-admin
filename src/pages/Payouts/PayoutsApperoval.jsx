@@ -5,19 +5,30 @@ import { ModernDotsLoader, SimpleSpinner } from "../Loading";
 import ReactPaginate from "react-paginate";
 
 const ExpertWallet = () => {
+  const tableHeadings = [
+    "Expert Info",
+    "Date",
+    "Phone",
+    "Amount",
+    "Status",
+    "Actions",
+  ];
+  let filterButtons = ["All", "Approved", "Rejected", "WithDrewRequest"];
   const {
     page,
     totalPages,
     status,
-    searchName,
+
     payOutsData,
     payoutsLoading,
     loading,
     setTotalPages,
     setStatus,
-    setSearchName,
+    setWalletRequest,
+    walletRequest,
     setPage,
     handleAllPayouts,
+    handleAdminApproval,
   } = useContext(PayoutContext);
   // Mock data for expert wallet withdrawal requests
   const [requests, setRequests] = useState([
@@ -102,15 +113,6 @@ const ExpertWallet = () => {
     }
   };
   const navigator = useNavigate();
-  const tableHeadings = [
-    "Expert Info",
-    "Date",
-    "Phone",
-    "Amount",
-    "Status",
-    "Actions",
-  ];
-  let filterButtons = ["All", "Approved", "Rejected", "WithDrewRequest"];
 
   return (
     <div className="min-h-screen bg-gray-50/50 p-6 md:p-8">
@@ -133,9 +135,9 @@ const ExpertWallet = () => {
                   className="px-4 py-1.5 text-sm font-medium rounded-md bg-indigo-50 text-indigo-600"
                   onClick={() => {
                     if (val === "All") {
-                      handleAllPayouts(page, totalPages, "", searchName);
+                      handleAllPayouts(page, totalPages, "");
                     } else {
-                      handleAllPayouts(page, totalPages, val, searchName);
+                      handleAllPayouts(page, totalPages, val);
                     }
                   }}
                 >
@@ -293,11 +295,71 @@ const ExpertWallet = () => {
                         {getStatusBadge(request.status)}
                       </td>
                       <td className="py-4 px-6 text-right">
-                        {request.status === "WithDrewRequest" ? (
+                        <div className="flex items-center justify-end gap-2">
+                          <button
+                            onClick={() =>
+                              handleAdminApproval(
+                                request?.expertId?._id,
+                                "Approved",
+                              )
+                            }
+                            className="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors tooltip-trigger"
+                            title="Approve Request"
+                          >
+                            {loading === "Approved" ? (
+                              <SimpleSpinner />
+                            ) : (
+                              <svg
+                                className="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M5 13l4 4L19 7"
+                                />
+                              </svg>
+                            )}
+                          </button>
+                          <button
+                            onClick={() =>
+                              handleAdminApproval(
+                                request?.expertId?._id,
+                                "Rejected",
+                              )
+                            }
+                            className="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg transition-colors tooltip-trigger"
+                            title="Reject Request"
+                          >
+                            {loading === "Rejected" ? (
+                              <SimpleSpinner />
+                            ) : (
+                              <svg
+                                className="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24"
+                                xmlns="http://www.w3.org/2000/svg"
+                              >
+                                <path
+                                  strokeLinecap="round"
+                                  strokeLinejoin="round"
+                                  strokeWidth={2}
+                                  d="M6 18L18 6M6 6l12 12"
+                                />
+                              </svg>
+                            )}
+                          </button>
+                        </div>
+                        {/* {request.status === "WithDrewRequest" ? (
                           <div className="flex items-center justify-end gap-2">
                             <button
                               onClick={() =>
-                                handleAction(request.id, "Approved")
+                                handleAdminApproval(request?.expertId?._id, "Approved")
                               }
                               className="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors tooltip-trigger"
                               title="Approve Request"
@@ -319,7 +381,7 @@ const ExpertWallet = () => {
                             </button>
                             <button
                               onClick={() =>
-                                handleAction(request.id, "Rejected")
+                                handleAdminApproval(request?.expertId?._id, "Rejected")
                               }
                               className="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg transition-colors tooltip-trigger"
                               title="Reject Request"
@@ -344,7 +406,7 @@ const ExpertWallet = () => {
                           <span className="text-sm text-gray-400 font-medium">
                             Processed
                           </span>
-                        )}
+                        )} */}
                       </td>
                     </tr>
                   ))
