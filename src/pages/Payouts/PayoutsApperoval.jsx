@@ -14,6 +14,7 @@ const ExpertWallet = () => {
     "Actions",
   ];
   let filterButtons = ["All", "Approved", "Rejected", "WithDrewRequest"];
+  const [activeFilter, setActiveFilter] = useState("All");
   const {
     page,
     totalPages,
@@ -132,8 +133,14 @@ const ExpertWallet = () => {
             <div className="bg-white p-1 rounded-lg border border-gray-200 flex shadow-sm inline-flex gap-2">
               {filterButtons.map((val) => (
                 <button
-                  className="px-4 py-1.5 text-sm font-medium rounded-md bg-indigo-50 text-indigo-600"
+                  className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors
+      ${
+        activeFilter === val
+          ? "bg-indigo-600 text-white"   // 🔥 active
+          : "bg-indigo-50 text-indigo-600 hover:bg-indigo-100"
+      }`}
                   onClick={() => {
+                      setActiveFilter(val);
                     if (val === "All") {
                       handleAllPayouts(page, totalPages, "");
                     } else {

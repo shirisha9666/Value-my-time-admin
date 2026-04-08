@@ -445,9 +445,7 @@ const BookingList = () => {
                       </td>
                       <td className="px-6 py-4">
                         <button
-                          onClick={() =>
-                            navigate(`/experts/${booking?.consultant._id}`)
-                          }
+                        
                           className="text-sm text-gray-900 hover:text-indigo-600"
                         >
                           {booking?.expertId?.name || null}
