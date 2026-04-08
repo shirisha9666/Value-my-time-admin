@@ -11,6 +11,8 @@ import {
   ChevronLeft,
   ChevronRight,
   RefreshCw,
+  MessageCircle,
+  MessageSquareShare,
 } from "lucide-react";
 import api from "../../api/axiosInstance";
 import { BookingContext } from "./bookingContext";
@@ -419,7 +421,7 @@ const BookingList = () => {
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <button
-                            onClick={() => navigate(`/bookings/${booking._id}`)}
+                            onClick={() => navigate(`/bookings/view/${booking._id}`)}
                             className="text-indigo-600 hover:text-indigo-800 font-medium"
                           >
                             {booking?.bookingId}
@@ -494,7 +496,7 @@ const BookingList = () => {
                         >
                           {chatloading === booking?._id ? (
                             <SimpleSpinner />
-                          ) : "Chat"}
+                          ) : <MessageSquareShare size={18}/>}
                         </button>
                          <button
                           onClick={ () => {

@@ -1,3 +1,4 @@
+import { MessageCircle, MessageSquare } from "lucide-react";
 import React from "react";
 import { useNavigate } from "react-router-dom";
 
@@ -56,7 +57,7 @@ const BookingView = () => {
             <span
               className={`px-4 py-1.5 rounded-full text-sm font-medium bg-yellow-50`}
             >
-              Chat
+         <MessageCircle />
             </span>
           </button>
         </div>

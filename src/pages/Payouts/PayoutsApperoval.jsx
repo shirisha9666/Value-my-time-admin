@@ -136,11 +136,11 @@ const ExpertWallet = () => {
                   className={`px-4 py-1.5 text-sm font-medium rounded-md transition-colors
       ${
         activeFilter === val
-          ? "bg-indigo-600 text-white"   // 🔥 active
+          ? "bg-indigo-600 text-white" // 🔥 active
           : "bg-indigo-50 text-indigo-600 hover:bg-indigo-100"
       }`}
                   onClick={() => {
-                      setActiveFilter(val);
+                    setActiveFilter(val);
                     if (val === "All") {
                       handleAllPayouts(page, totalPages, "");
                     } else {
@@ -160,7 +160,10 @@ const ExpertWallet = () => {
           <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex items-center justify-between">
             <div>
               <p className="text-sm font-medium text-gray-500">Total Pending</p>
-              <h3 className="text-2xl font-bold text-gray-900 mt-1">₹500.00</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mt-1">
+                {" "}
+                ₹{payOutsData?.totalPending || 0}
+              </h3>
             </div>
             <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center text-amber-600">
               <svg
@@ -185,7 +188,7 @@ const ExpertWallet = () => {
                 Total Approved
               </p>
               <h3 className="text-2xl font-bold text-gray-900 mt-1">
-                ₹2,050.00
+                ₹{payOutsData?.totalApproved || 0}
               </h3>
             </div>
             <div className="w-12 h-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600">
@@ -210,7 +213,10 @@ const ExpertWallet = () => {
               <p className="text-sm font-medium text-gray-500">
                 Total Rejected
               </p>
-              <h3 className="text-2xl font-bold text-gray-900 mt-1">₹300.00</h3>
+              <h3 className="text-2xl font-bold text-gray-900 mt-1">
+                {" "}
+                ₹{payOutsData?.totalRejected || 0}
+              </h3>
             </div>
             <div className="w-12 h-12 bg-rose-50 rounded-full flex items-center justify-center text-rose-600">
               <svg
