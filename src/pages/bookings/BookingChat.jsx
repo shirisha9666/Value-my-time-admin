@@ -91,36 +91,7 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, activeTab]);
 
-  // const handleSendMessage = (e) => {
-  //   e.preventDefault();
-  //   if (!newMessage.trim()) return;
 
-  //   let receiver = "admin";
-  //   if (currentUserRole === "admin") {
-  //     receiver = activeTab;
-  //   }
-
-  //   const newMsg = {
-  //     id: messages.length + 1,
-  //     sender: currentUserRole,
-  //     receiver: receiver,
-  //     name:
-  //       currentUserRole === "admin"
-  //         ? "Admin Support"
-  //         : currentUserRole === "expert"
-  //           ? "Expert"
-  //           : "User",
-  //     text: newMessage,
-  //     time: new Date().toLocaleTimeString([], {
-  //       hour: "2-digit",
-  //       minute: "2-digit",
-  //     }),
-  //     date: "Today",
-  //   };
-
-  //   setMessages([...messages, newMsg]);
-  //   setNewMessage("");
-  // };
   const receiverId =
     activeTab === "expert" ? booking?.expertId?._id : booking?.userId?._id;
     console.log("booking?.expertId?._id",booking?.expertId?._id)
@@ -159,31 +130,9 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
   };
 
 
-  // const visibleMessages = bookingChat.filter((msg) => {
-  //   if (activeTab === "user") {
-  //     return (
-  //       (String(msg.senderId) === String(adminId) &&
-  //         String(msg.receiverId) === String(userId)) ||
-  //       (String(msg.senderId) === String(userId) &&
-  //         String(msg.receiverId) === String(adminId))
-  //     );
-  //   }
-  //   if (activeTab === "expert") {
-  //     return (
-  //       (String(msg.senderId) === String(adminId) &&
-  //         String(msg.receiverId) === String(expertId)) ||
-  //       (String(msg.senderId) === String(expertId) &&
-  //         String(msg.receiverId) === String(adminId))
-  //     );
-  //   }
-
-  //   return false;
-  // });
 
 
 
-  console.log("adminId",typeof(adminId),adminId)
-    console.log("userId",typeof(userId),userId)
   const visibleMessages = bookingChat.filter((msg) => {
   if (activeTab === "user") {
     return (
@@ -205,8 +154,7 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
 
   return false;
 });
-  console.log("booking", booking);
-  console.log("bookingChat", bookingChat);
+
   useEffect(() => {
     handleBooking(id);
     if (chatError) {
@@ -215,8 +163,7 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
       handleBookingChat(id);
     }
   }, []);
-  console.log("visibleMessages", visibleMessages);
-  console.log("bookingChat", bookingChat);
+
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-8 font-sans text-gray-800">
       <div className="max-w-7xl mx-auto flex flex-col lg:flex-row gap-8">

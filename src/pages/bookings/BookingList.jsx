@@ -42,8 +42,10 @@ const BookingList = () => {
     setSearchInput,
     setTtypeOfPayment,
     handleBooking,
+    handleBookingAdmin,
     loading,
     filterDate,
+    bookingLoading,
     setFilterDate,
   } = useContext(BookingContext);
   const { chatloading, handleBookingChat, bookingChat } =
@@ -99,8 +101,6 @@ const BookingList = () => {
       ...val,
       [name]: value,
     }));
-
-    
   };
 
   // Handle filter change
@@ -132,8 +132,6 @@ const BookingList = () => {
 
     return colors[status] || "bg-gray-100 text-gray-700";
   };
-
- 
 
   const handleDownload = async () => {
     const res = await handleAllBookings(
@@ -326,24 +324,20 @@ const BookingList = () => {
             type="date"
             name="fillterDateStart"
             value={fillterDateStart}
-            onChange={(e)=>{
-              
-                     let val=e.target.value
-              handleFilterChange(e)
+            onChange={(e) => {
+              let val = e.target.value;
+              handleFilterChange(e);
 
-               handleAllBookings(
-      page,
-      limit,
-      searchInput,
-      status,
-      typeOfConversation,
-      typeOfPayment,
-      val,
-      fillterDateEnd
-      
-    );
-  
-              
+              handleAllBookings(
+                page,
+                limit,
+                searchInput,
+                status,
+                typeOfConversation,
+                typeOfPayment,
+                val,
+                fillterDateEnd,
+              );
             }}
             className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500"
           />
@@ -352,23 +346,21 @@ const BookingList = () => {
             type="date"
             name="fillterDateEnd"
             value={fillterDateEnd}
-            onChange={(e)=>{
-              let val=e.target.value
-              
-              handleFilterChange(e)
+            onChange={(e) => {
+              let val = e.target.value;
 
-               handleAllBookings(
-      page,
-      limit,
-      searchInput,
-      status,
-      typeOfConversation,
-      typeOfPayment,
-      fillterDateStart,
-      val
-      
-    );
-              
+              handleFilterChange(e);
+
+              handleAllBookings(
+                page,
+                limit,
+                searchInput,
+                status,
+                typeOfConversation,
+                typeOfPayment,
+                fillterDateStart,
+                val,
+              );
             }}
             className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500"
           />
@@ -421,7 +413,9 @@ const BookingList = () => {
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-2">
                           <button
-                            onClick={() => navigate(`/bookings/view/${booking._id}`)}
+                            onClick={() =>
+                              navigate(`/bookings/view/${booking._id}`)
+                            }
                             className="text-indigo-600 hover:text-indigo-800 font-medium"
                           >
                             {booking?.bookingId}
@@ -446,10 +440,7 @@ const BookingList = () => {
                         </button>
                       </td>
                       <td className="px-6 py-4">
-                        <button
-                        
-                          className="text-sm text-gray-900 hover:text-indigo-600"
-                        >
+                        <button className="text-sm text-gray-900 hover:text-indigo-600">
                           {booking?.expertId?.name || null}
                         </button>
                       </td>
@@ -496,22 +487,24 @@ const BookingList = () => {
                         >
                           {chatloading === booking?._id ? (
                             <SimpleSpinner />
-                          ) : <MessageSquareShare size={18}/>}
+                          ) : (
+                            <MessageSquareShare size={18} />
+                          )}
                         </button>
-                         <button
-                          onClick={ () => {
-                      
+                    
+                        <button
+                          onClick={async () => {
+                            await handleBookingAdmin(booking?._id);
                             navigate(`/bookings/view/${booking?._id}`);
                           }}
                           className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
                           title="View Details"
                         >
-                          <Eye size={18} />
-                          {/* {chatloading === booking?._id ? (
+                          {bookingLoading == booking?._id ? (
                             <SimpleSpinner />
                           ) : (
                             <Eye size={18} />
-                          )} */}
+                          )}
                         </button>
                       </td>
                     </tr>

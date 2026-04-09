@@ -15,14 +15,15 @@ const BookingComponent = ({ children }) => {
   const [allbookings, setAllBookings] = useState([]);
   const [booking, setBooking] = useState([]);
   const [bookingErrors, setBookingErrors] = useState("");
-  const [bookingLoading, setBookingLoading] = useState(false);
+  const [bookingLoading, setBookingLoading] = useState(null);
   const [scheduleLoading, setScheduleLoading] = useState(false);
   const [statusLoading, setStatusLoading] = useState(false);
+  const [viewBooking, setViewBooking] = useState([]);
 
-  const [filterDate,setFilterDate]=useState({
-    fillterDateStart:"",
-    fillterDateEnd:""
-  })
+  const [filterDate, setFilterDate] = useState({
+    fillterDateStart: "",
+    fillterDateEnd: "",
+  });
   const [scheduledData, setScheduledData] = useState({
     scheduledStartDate: "",
     scheduledStartTime: "",
@@ -38,7 +39,7 @@ const BookingComponent = ({ children }) => {
     typeOfConversation,
     typeOfPayment,
     fillterDateStart,
-    fillterDateEnd
+    fillterDateEnd,
   ) => {
     try {
       setLoading(true);
@@ -53,7 +54,7 @@ const BookingComponent = ({ children }) => {
           typeOfConversation,
           typeOfPayment,
           fillterDateStart,
-    fillterDateEnd
+          fillterDateEnd,
         },
       });
 
@@ -71,7 +72,7 @@ const BookingComponent = ({ children }) => {
 
   const handleBooking = async (id) => {
     try {
-      setBookingLoading(true);
+      setBookingLoading(id);
 
       const resp = await axiosInstance.get(`/booking/user/get/${id}`);
 
@@ -82,13 +83,28 @@ const BookingComponent = ({ children }) => {
       let message = error?.response?.data?.message;
       console.log("error.handleAllCustomers.message", message);
     } finally {
-      setBookingLoading(false);
+      setBookingLoading(null);
     }
   };
 
+  const handleBookingAdmin = async (id) => {
+    try {
+      setBookingLoading(id);
+
+      const resp = await axiosInstance.get(`/booking/user/get/admin/${id}`);
+
+      setViewBooking(resp?.data);
+      return resp?.data?.data;
+    } catch (error) {
+      console.log("error.handleAllCustomers", error);
+      let message = error?.response?.data?.message;
+      console.log("error.handleAllCustomers.message", message);
+    } finally {
+      setBookingLoading(null);
+    }
+  };
   // adminUpdateBookingSchedule
   const adminUpdateBookingSchedule = async (id, scheduledData) => {
-   
     try {
       setScheduleLoading(true);
 
@@ -115,23 +131,23 @@ const BookingComponent = ({ children }) => {
         { status: bookingStatus },
       );
       const result = resp?.data?.message;
-  
-      console.log("result", resp?.data)
+
+      console.log("result", resp?.data);
 
       await handleBookingChat(id);
       toast.success(result || "Staus updated Successfully");
     } catch (error) {
-      const message=error?.response?.data?.message
-      console.log("message",message)
-      toast.error(message)
+      const message = error?.response?.data?.message;
+      console.log("message", message);
+      toast.error(message);
       console.log("error in adminUpdateBookingSchedule", error);
     } finally {
       setStatusLoading(false);
     }
   };
   useEffect(() => {
-    let fillterDateEnd=filterDate.fillterDateEnd
-        let fillterDateStart=filterDate.fillterDateStart
+    let fillterDateEnd = filterDate.fillterDateEnd;
+    let fillterDateStart = filterDate.fillterDateStart;
     handleAllBookings(
       page,
       limit,
@@ -140,8 +156,7 @@ const BookingComponent = ({ children }) => {
       typeOfConversation,
       typeOfPayment,
       fillterDateStart,
-      fillterDateEnd
-      
+      fillterDateEnd,
     );
   }, []);
 
@@ -172,8 +187,12 @@ const BookingComponent = ({ children }) => {
         adminUpdateBookingStatus,
         adminUpdateBookingSchedule,
         handleBooking,
+        bookingLoading,
         booking,
-        filterDate,setFilterDate
+        filterDate,
+        setFilterDate,
+        handleBookingAdmin,
+        viewBooking,
       }}
     >
       {children}

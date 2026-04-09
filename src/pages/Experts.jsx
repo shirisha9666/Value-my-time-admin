@@ -109,7 +109,14 @@ const Experts = () => {
     }
   };
 
-  console.log("allExpertsData", allExpertsData);
+  const tableHeading = [
+    "Expert Name",
+    "Rank",
+    "Expertise",
+    "Status",
+    "Rating",
+    "Actions",
+  ];
   return (
     <div className="space-y-6">
       <div className="text-right">
@@ -157,30 +164,14 @@ const Experts = () => {
           <table className="min-w-full divide-y divide-slate-200">
             <thead className="bg-slate-50">
               <tr>
-                <th
-                  scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider"
-                >
-                  Expert Name
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider"
-                >
-                  Expertise
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider"
-                >
-                  Status
-                </th>
-                <th
-                  scope="col"
-                  className="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider"
-                >
-                  Actions
-                </th>
+                {tableHeading.map((val) => (
+                  <th
+                    scope="col"
+                    className="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider"
+                  >
+                    {val}
+                  </th>
+                ))}
               </tr>
             </thead>
             <tbody className="bg-white divide-y divide-slate-200">
@@ -209,6 +200,8 @@ const Experts = () => {
                         </div>
                       </div>
                     </td>
+                    <td className="px-6 py-4 whitespace-nowrap">2</td>
+
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
                         {expert?.expertProfileId?.experience[0]?.designation}
@@ -221,8 +214,9 @@ const Experts = () => {
                         {expert?.expertProfileId?.status}
                       </span>
                     </td>
+                    <td className="px-6 py-4 whitespace-nowrap">4</td>
                     <td
-                      className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium  gap-1
+                      className="px-6 py-4 whitespace-nowrap  text-sm font-medium  gap-1
                     center"
                     >
                       <button
@@ -237,7 +231,7 @@ const Experts = () => {
                         }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
-                        {expertBookingLoading===  expert._id ? (
+                        {expertBookingLoading === expert._id ? (
                           <SimpleSpinner />
                         ) : (
                           <Eye size={18} />

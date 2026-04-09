@@ -1,6 +1,7 @@
 import { MessageCircle, MessageSquare } from "lucide-react";
-import React from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useContext, useEffect } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { BookingContext } from "./bookingContext";
 
 const BookingView = () => {
   const navigate = useNavigate();
@@ -26,6 +27,17 @@ const BookingView = () => {
       "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
   };
 
+  const { handleBookingAdmin, viewBooking, handleBooking, booking } =
+    useContext(BookingContext);
+
+  const { id } = useParams();
+  console.log("view booking id", id);
+
+  useEffect(() => {
+    handleBookingAdmin(id);
+  }, []);
+  console.log("viewBooking", viewBooking);
+
   return (
     <div className="min-h-screen bg-gray-50 p-6 md:p-8">
       <div className="max-w-4xl mx-auto space-y-6">
@@ -35,7 +47,9 @@ const BookingView = () => {
             <h1 className="text-2xl font-bold text-gray-900">
               Booking Details
             </h1>
-            <p className="text-sm text-gray-500 mt-1">ID: {bookingData.id}</p>
+            <p className="text-sm text-gray-500 mt-1">
+              ID: {viewBooking?.bookingId}
+            </p>
           </div>
           <div className="flex items-center gap-3">
             <span
@@ -47,19 +61,9 @@ const BookingView = () => {
                     : "bg-blue-50 text-blue-700 border border-blue-200"
               }`}
             >
-              {bookingData.status}
+              {viewBooking?.status}
             </span>
           </div>
-          <button
-            className="flex items-center gap-3"
-            onClick={() => navigate(`/bookings/:id`)}
-          >
-            <span
-              className={`px-4 py-1.5 rounded-full text-sm font-medium bg-yellow-50`}
-            >
-         <MessageCircle />
-            </span>
-          </button>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -90,15 +94,15 @@ const BookingView = () => {
                     Name
                   </label>
                   <p className="text-gray-900  font-medium mt-1">
-                    {bookingData.customerName}
+                    {viewBooking?.userId?.name}
                   </p>
                 </div>
                 <div>
                   <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
-                    Email
+                    Rank
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {bookingData.customerEmail}
+                    {viewBooking?.userId?.rank || 0}
                   </p>
                 </div>
                 <div>
@@ -106,7 +110,7 @@ const BookingView = () => {
                     Phone
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {bookingData.customerPhone}
+                    {viewBooking?.userId?.phoneNumber}
                   </p>
                 </div>
               </div>
@@ -137,7 +141,7 @@ const BookingView = () => {
                     Expert/Service
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {bookingData.expertName} - {bookingData.serviceType}
+                    {viewBooking?.expertId?.name} - {bookingData.serviceType}
                   </p>
                 </div>
                 <div>
@@ -145,7 +149,8 @@ const BookingView = () => {
                     Date & Time
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {bookingData.date} at {bookingData.time}
+                    {viewBooking?.scheduledStartDate} at{" "}
+                    {viewBooking?.scheduledStartTime}
                   </p>
                 </div>
                 <div>
@@ -153,7 +158,36 @@ const BookingView = () => {
                     Duration
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {bookingData.duration}
+                    {viewBooking?.callDuration || null}
+                  </p>
+                </div>
+
+                <div>
+                  <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                    Rating
+                  </label>
+                  <div className="flex mt-1">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <span key={star} className="text-2xl">
+                        {star <= (viewBooking?.ratingId?.rating || 0) ? (
+                          <span className="text-yellow-500">★</span>
+                        ) : (
+                          <span className="text-gray-300">★</span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
+                  {/* <p className="text-gray-900 font-medium mt-1">
+                    {viewBooking?.ratingId?.rating || null}
+                  </p> */}
+                </div>
+
+                <div>
+                  <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                    Message
+                  </label>
+                  <p className="text-gray-900 font-medium mt-1">
+                    {viewBooking?.ratingId?.message || "Not mentioned"}
                   </p>
                 </div>
                 <div>
@@ -161,7 +195,7 @@ const BookingView = () => {
                     Call Type
                   </label>
                   <p className="text-gray-900 font-medium mt-1 flex items-center gap-1.5">
-                    {bookingData.callType === "Video Call" ? (
+                    {viewBooking?.consultation_type === "Video" ? (
                       <svg
                         className="w-4 h-4 text-indigo-500"
                         fill="none"
@@ -192,19 +226,12 @@ const BookingView = () => {
                         />
                       </svg>
                     )}
-                    {bookingData.callType}
+                    {viewBooking?.consultation_type}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-100">
-                <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
-                  Additional Notes
-                </label>
-                <p className="text-gray-700 mt-2 text-sm leading-relaxed bg-gray-50 p-4 rounded-xl">
-                  {bookingData.notes}
-                </p>
-              </div>
+             
             </div>
 
             {/* Call Recording Section */}
@@ -257,7 +284,7 @@ const BookingView = () => {
                   <audio
                     controls
                     className="w-full h-12 outline-none rounded-full"
-                    src={bookingData.callRecordUrl}
+                    src={viewBooking?.audioRecord?.audioFileRecord?.url || bookingData.callRecordUrl}
                   >
                     Your browser does not support the audio element.
                   </audio>
@@ -291,21 +318,19 @@ const BookingView = () => {
                 <div className="flex justify-between items-center py-2 border-b border-gray-50">
                   <span className="text-sm text-gray-500">Service Fee</span>
                   <span className="text-sm font-medium text-gray-900">
-                    {bookingData.amount}
+                    ₹{viewBooking.amount}
                   </span>
                 </div>
                 <div className="flex justify-between items-center py-2 border-b border-gray-50">
-                  <span className="text-sm text-gray-500">Taxes</span>
-                  <span className="text-sm font-medium text-gray-900">
-                    $0.00
-                  </span>
+                  <span className="text-sm text-gray-500">PlotForm Charge</span>
+                  <span className="text-sm font-medium text-gray-900">20%</span>
                 </div>
                 <div className="flex justify-between items-center pt-2">
                   <span className="text-base font-semibold text-gray-900">
                     Total
                   </span>
                   <span className="text-lg font-bold text-indigo-600">
-                    {bookingData.amount}
+                    ₹{viewBooking.amount}
                   </span>
                 </div>
 
@@ -314,12 +339,12 @@ const BookingView = () => {
                     <span className="text-sm text-gray-500">Status</span>
                     <span
                       className={`px-2.5 py-1 rounded-md text-xs font-semibold ${
-                        bookingData.paymentStatus === "Paid"
+                        viewBooking?.paymentStatus === "Paid"
                           ? "bg-emerald-50 text-emerald-600"
                           : "bg-rose-50 text-rose-600"
                       }`}
                     >
-                      {bookingData.paymentStatus}
+                      {viewBooking?.paymentStatus}
                     </span>
                   </div>
                 </div>
@@ -363,7 +388,10 @@ const BookingView = () => {
                   </svg>
                   Download Invoice
                 </button>
-                <button className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 py-2.5 px-4 rounded-xl text-sm font-medium transition-colors">
+                <button
+                  onClick={() => navigate(`/bookings/${booking?._id}`)}
+                  className="w-full flex items-center justify-center gap-2 bg-white border border-gray-200 hover:bg-gray-50 text-gray-700 py-2.5 px-4 rounded-xl text-sm font-medium transition-colors"
+                >
                   <svg
                     className="w-4 h-4"
                     fill="none"
@@ -378,7 +406,7 @@ const BookingView = () => {
                       d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"
                     />
                   </svg>
-                  Email Customer
+                  Chat Customer
                 </button>
               </div>
             </div>
