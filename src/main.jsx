@@ -8,9 +8,11 @@ import BookingComponent from "./pages/bookings/bookingContext.jsx";
 import ChatComponent from "./Chat/ChatContext.jsx";
 import DashboardComponent from "./pages/dashboard/dashbordContext.jsx";
 import PayoutComponent from "./pages/Payouts/PayoutsContext.jsx";
+import SupportComponent from "./pages/support/SupportContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <SupportComponent>
     <PayoutComponent>
       <DashboardComponent>
         <ChatComponent>
@@ -24,5 +26,6 @@ createRoot(document.getElementById("root")).render(
         </ChatComponent>
       </DashboardComponent>
     </PayoutComponent>
+    </SupportComponent>
   </StrictMode>,
 );

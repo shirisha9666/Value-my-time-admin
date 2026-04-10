@@ -97,14 +97,7 @@ const BookingView = () => {
                     {viewBooking?.userId?.name}
                   </p>
                 </div>
-                <div>
-                  <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
-                    Rank
-                  </label>
-                  <p className="text-gray-900 font-medium mt-1">
-                    {viewBooking?.userId?.rank || 0}
-                  </p>
-                </div>
+            
                 <div>
                   <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
                     Phone
