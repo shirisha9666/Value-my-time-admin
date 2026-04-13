@@ -17,75 +17,6 @@ import { SupportContext } from "./SupportContext";
 import ReactPaginate from "react-paginate";
 import { ModernDotsLoader } from "../Loading";
 
-// Comprehensive dummy data for testing
-const DUMMY_TICKETS = [
-  {
-    _id: "tkt1",
-    ticketId: "TKT1735460001",
-    createdAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-    raisedBy: { name: "Rahul Sharma", role: "user" },
-    issueCategory: "booking_issue",
-    subject: "Consultant did not join session",
-    priority: "high",
-    status: "open",
-    assignedTo: null,
-    lastUpdated: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-    relatedBooking: { bookingId: "BK17354567890001" },
-  },
-  {
-    _id: "tkt2",
-    ticketId: "TKT1735460002",
-    createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
-    raisedBy: { name: "Dr. Rajesh Verma", role: "consultant" },
-    issueCategory: "payment_refund",
-    subject: "Payout for last week pending",
-    priority: "medium",
-    status: "in_progress",
-    assignedTo: { name: "Admin User" },
-    lastUpdated: new Date(Date.now() - 5 * 60 * 60 * 1000).toISOString(),
-    relatedTransaction: { transactionId: "PYT17354567890001" },
-  },
-  {
-    _id: "tkt3",
-    ticketId: "TKT1735460003",
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-    raisedBy: { name: "Sneha Reddy", role: "user" },
-    issueCategory: "technical_issue",
-    subject: "Cannot upload profile picture",
-    priority: "low",
-    status: "resolved",
-    assignedTo: { name: "Support Agent" },
-    lastUpdated: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString(),
-    relatedBooking: null,
-  },
-  {
-    _id: "tkt4",
-    ticketId: "TKT1735460004",
-    createdAt: new Date(Date.now() - 48 * 60 * 60 * 1000).toISOString(),
-    raisedBy: { name: "Amit Kumar", role: "user" },
-    issueCategory: "session_issue",
-    subject: "Video quality was very poor",
-    priority: "medium",
-    status: "waiting_for_user",
-    assignedTo: { name: "Tech Support" },
-    lastUpdated: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
-    relatedBooking: { bookingId: "BK17354567890003" },
-  },
-  {
-    _id: "tkt5",
-    ticketId: "TKT1735460005",
-    createdAt: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
-    raisedBy: { name: "Kavita Desai", role: "consultant" },
-    issueCategory: "general_query",
-    subject: "How to update availability?",
-    priority: "low",
-    status: "closed",
-    assignedTo: { name: "Admin User" },
-    lastUpdated: new Date(Date.now() - 4 * 24 * 60 * 60 * 1000).toISOString(),
-    relatedBooking: null,
-  },
-];
-
 const SupportTicketList = () => {
   const {
     page,
@@ -97,11 +28,10 @@ const SupportTicketList = () => {
     loading,
     setTotalPages,
     setStatus,
-    setWalletRequest,
-    walletRequest,
+    ticketData,
     setPage,
     handleAllSuppotTicketes,
-    handleAdminApproval,
+    handleTicket,
     setTicketName,
     ticketName,
   } = useContext(SupportContext);
@@ -164,7 +94,6 @@ const SupportTicketList = () => {
             Manage and resolve user and consultant issues.
           </p>
         </div>
-       
       </div>
 
       {/* Filters */}
@@ -228,7 +157,7 @@ const SupportTicketList = () => {
                     colSpan="8"
                     className="px-6 py-8 text-center text-gray-500"
                   >
-                  <ModernDotsLoader/>
+                    <ModernDotsLoader />
                   </td>
                 </tr>
               ) : supportData?.result?.length === 0 ? (

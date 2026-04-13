@@ -12,7 +12,11 @@ const SupportComponent = ({ children }) => {
   const [totalPages, setTotalPages] = useState(null);
   const [status, setStatus] = useState("");
   const [ticketName, setTicketName] = useState("");
-  const [walletRequest, setWalletRequest] = useState("");
+  const [ticketData, setTicketData] = useState("");
+  const [ticketError, setTicketError] = useState("");
+  const [chatLoading, setChatLoading] = useState(false);
+  const [message, setMessage] = useState("");
+  const [closerequestLoading, setCloseRequestLoading] = useState(false);
 
   const handleAllSuppotTicketes = async (
     page,
@@ -38,17 +42,18 @@ const SupportComponent = ({ children }) => {
       setSupportLoading(false);
     }
   };
-  const handleAdminApproval = async (id, status) => {
+  const handleTicket = async (id) => {
     try {
-      setLoading(status);
+      setLoading(id);
+      setTicketError("");
+      const resp = await axiosInstance.get(`/support/tickete/${id}`);
+      console.log("resp", resp);
 
-      const resp = await axiosInstance.patch(`/expert/wallet/status/${id}`, {
-        status,
-      });
-      await handleAllSuppotTicketes(page, totalPages, "");
-
-      toast.success(resp?.data?.message);
+      setTicketData(resp.data);
     } catch (error) {
+      console.log("error.handleTicket", error);
+      let message = error.response.data.messsage;
+      setTicketError(message);
       console.log("error.AdminApproval", error);
     } finally {
       setLoading(null);
@@ -57,6 +62,37 @@ const SupportComponent = ({ children }) => {
   useEffect(() => {
     handleAllSuppotTicketes(page, totalPages, status, ticketName);
   }, []);
+
+  const handleSendMessages = async (id) => {
+    try {
+      setChatLoading(true);
+      const resp = await axiosInstance.patch(`/support/chat/${id}`, {
+        message,
+      });
+      console.log("resp", resp);
+      await handleTicket(id);
+      setMessage("");
+      toast.success("Message Sent successfully");
+    } catch (error) {
+      console.log("error.handleSendMessages", error);
+    } finally {
+      setChatLoading(false);
+    }
+  };
+
+  const handleCloseRequest = async (id) => {
+    try {
+      setCloseRequestLoading(true);
+      const resp = await axiosInstance.patch(`/support/close/${id}`);
+      console.log("resp.handleCloseRequest",resp)
+       await handleTicket(id);
+       toast.success(resp?.data?.message || "Ticket Request Closed Successfully")
+    } catch (error) {
+      console.log("handleCloseRequest.error", error);
+    } finally {
+      setCloseRequestLoading(false);
+    }
+  };
 
   return (
     <SupportContext.Provider
@@ -70,13 +106,19 @@ const SupportComponent = ({ children }) => {
         loading,
         setTotalPages,
         setStatus,
-        setWalletRequest,
-        walletRequest,
+        setTicketData,
+        ticketData,
         setPage,
         handleAllSuppotTicketes,
-        handleAdminApproval,
+        handleTicket,
         setTicketName,
         ticketName,
+        handleSendMessages,
+        message,
+        setMessage,
+        chatLoading,
+        handleCloseRequest,
+        closerequestLoading
       }}
     >
       {children}
