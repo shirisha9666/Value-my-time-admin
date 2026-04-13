@@ -41,6 +41,7 @@ import ExpertBookingAdmin from "./pages/experts/ExpertBookingList";
 import AddExpert from "./pages/experts/AddExpert";
 import BookingView from "./pages/bookings/BookingView";
 import ExpertWallet from "./pages/Payouts/PayoutsApperoval";
+import ExpertView from "./pages/experts/ExpertProfileView";
 
 function App() {
   return (
@@ -103,6 +104,7 @@ function App() {
             <Route path="experts/:id" element={<ExpertDetail />} />
             <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />
              <Route path="experts/add" element={<AddExpert />} />
+                  <Route path="experts/view/:id" element={<ExpertView />} />
             <Route path="bookings" element={<BookingList />} />
              <Route path="bookings/view/:id" element={<BookingView />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />

@@ -1,0 +1,230 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Star, 
+  Award, 
+  Calendar, 
+  ChevronLeft, 
+  MessageSquare,
+  Video,
+  Shield, 
+  Clock 
+} from 'lucide-react';
+
+export default function ExpertView() {
+  const [expert, setExpert] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  // Simulated API fetch
+  useEffect(() => {
+    const fetchExpertProfile = async () => {
+      try {
+        setLoading(true);
+        // Simulate API delay
+        await new Promise(resolve => setTimeout(resolve, 1000));
+        
+        // Mock data that would typically come from an API based on an ID
+        const mockData = {
+          id: 'exp_123',
+          name: 'Meera Deshmukh',
+          title: 'Senior Gemologist & Master Valuer',
+          experience: '15+ Years',
+          rating: 4.9,
+          reviewsCount: 342,
+          location: 'Mumbai, India (Available Online)',
+          availability: 'Next available: Tomorrow at 10:00 AM',
+          bio: 'With over 15 years of experience in the fine jewelry industry, I specialize in diamond grading, antique jewelry valuation, and custom bridal design. I have a passion for helping clients find the perfect piece that tells their unique story while ensuring authenticity and value.',
+          image: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80',
+          specialties: ['Diamond Grading', 'Bridal Jewelry', 'Antique Valuation', 'Custom Design'],
+          languages: ['English', 'Hindi', 'Marathi'],
+          education: 'GIA Graduate Gemologist',
+        };
+
+        setExpert(mockData);
+      } catch (err) {
+        setError('Failed to load expert profile. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchExpertProfile();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-12 h-12 border-4 border-amber-600 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-slate-600 font-medium">Loading expert profile...</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !expert) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-4">
+        <div className="bg-white p-8 rounded-2xl shadow-sm text-center max-w-md w-full border border-red-100">
+          <div className="w-16 h-16 bg-red-50 text-red-500 rounded-full flex items-center justify-center mx-auto mb-4">
+            <Shield className="w-8 h-8" />
+          </div>
+          <h2 className="text-xl font-bold text-slate-900 mb-2">Oops!</h2>
+          <p className="text-slate-600 mb-6">{error || 'Expert not found'}</p>
+          <button 
+            onClick={() => window.location.reload()}
+            className="w-full bg-amber-600 text-white py-3 px-4 rounded-xl font-medium hover:bg-amber-700 transition-colors"
+          >
+            Try Again
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-slate-50 pb-20">
+
+      {/* Header/Nav */}
+      <header className="bg-white sticky top-0 z-10 border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+          <button className="p-2 -ml-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors flex items-center gap-2">
+            <ChevronLeft className="w-5 h-5" />
+            <span className="font-medium hidden sm:inline">Back</span>
+          </button>
+          <div className="font-semibold text-slate-900 absolute left-1/2 -translate-x-1/2">
+            Expert Profile
+          </div>
+          <div className="w-10"></div> {/* Spacer for centering */}
+        </div>
+      </header>
+
+      <main className="max-w-5xl mx-auto px-4 py-8">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          
+          {/* Left Column: Profile Card */}
+          <div className="lg:col-span-1">
+            <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden sticky top-24">
+              <div className="h-32 bg-gradient-to-r from-amber-700 to-amber-500"></div>
+              <div className="px-6 pb-6 relative">
+                <div className="w-32 h-32 rounded-full border-4 border-white bg-slate-200 mx-auto -mt-16 overflow-hidden relative z-1 shadow-md">
+                  <img 
+                    src={expert.image} 
+                    alt={expert.name}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                
+                <div className="text-center mt-4 mb-6">
+                  <h1 className="text-2xl font-bold text-slate-900">{expert.name}</h1>
+                  <p className="text-amber-700 font-medium mt-1">{expert.title}</p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
+                    <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
+                    <div>
+                      <span className="font-bold text-slate-900">{expert.rating}</span>
+                      <span className="text-sm ml-1">({expert.reviewsCount} reviews)</span>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
+                    <Award className="w-5 h-5 text-amber-600" />
+                    <span className="font-medium text-slate-900">{expert.experience} Experience</span>
+                  </div>
+
+                  <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
+                    <MapPin className="w-5 h-5 text-slate-400" />
+                    <span className="text-sm">{expert.location}</span>
+                  </div>
+                </div>
+
+                {/* Quick Actions */}
+                <div className="mt-8 space-y-3">
+                  <button className="w-full bg-amber-600 text-white py-3.5 px-4 rounded-xl font-semibold hover:bg-amber-700 transition-all active:scale-[0.98] shadow-sm flex items-center justify-center gap-2">
+                    <Calendar className="w-5 h-5" />
+                    Book Consultation
+                  </button>
+                  <div className="grid grid-cols-2 gap-3">
+                    <button className="w-full bg-slate-100 text-slate-700 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                      <MessageSquare className="w-4 h-4" />
+                      Chat
+                    </button>
+                    <button className="w-full bg-slate-100 text-slate-700 py-3 px-4 rounded-xl font-medium hover:bg-slate-200 transition-colors flex items-center justify-center gap-2">
+                      <Video className="w-4 h-4" />
+                      Video Call
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Column: Details */}
+          <div className="lg:col-span-2 space-y-8">
+            
+            {/* Next Available Banner */}
+            <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
+              <div className="flex items-center gap-3 text-emerald-800">
+                <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                  <Clock className="w-5 h-5" />
+                </div>
+                <div>
+                  <p className="text-sm font-medium text-emerald-600 uppercase tracking-wider">Availability</p>
+                  <p className="font-semibold">{expert.availability}</p>
+                </div>
+              </div>
+              <button className="text-emerald-700 font-medium text-sm hover:underline">
+                See calendar
+              </button>
+            </div>
+
+            {/* About Section */}
+            <section className="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-slate-200">
+              <h2 className="text-xl font-bold text-slate-900 mb-4">About Me</h2>
+              <p className="text-slate-600 leading-relaxed">
+                {expert.bio}
+              </p>
+            </section>
+
+            {/* Specialties & Info */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">Specialties</h3>
+                <div className="flex flex-wrap gap-2">
+                  {expert.specialties.map((item, index) => (
+                    <span 
+                      key={index} 
+                      className="bg-amber-50 text-amber-800 border border-amber-100 text-sm font-medium px-3 py-1.5 rounded-lg"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              </section>
+
+              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">Information</h3>
+                <ul className="space-y-4">
+                  <li>
+                    <span className="block text-sm text-slate-500 mb-1">Education</span>
+                    <span className="text-slate-900 font-medium">{expert.education}</span>
+                  </li>
+                  <li>
+                    <span className="block text-sm text-slate-500 mb-1">Languages</span>
+                    <span className="text-slate-900 font-medium">{expert.languages.join(', ')}</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+          </div>
+        </div>
+      </main>
+    </div>
+  );
+}
