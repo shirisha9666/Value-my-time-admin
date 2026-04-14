@@ -187,8 +187,13 @@ const Experts = () => {
                   >
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
-                        <div onClick={() => navigator(`/experts/view/${expert._id}`)} className="h-10 w-10
-                         flex-shrink-0 rounded-full bg-indigo-100 cursor-pointer flex items-center justify-center text-indigo-600 font-bold">
+                        <div
+                          onClick={() =>
+                            navigator(`/experts/view/${expert._id}`)
+                          }
+                          className="h-10 w-10
+                         flex-shrink-0 rounded-full bg-indigo-100 cursor-pointer flex items-center justify-center text-indigo-600 font-bold"
+                        >
                           {expert?.name?.charAt(0)}
                         </div>
                         <div className="ml-4">

@@ -18,7 +18,8 @@ const ExpertComponet = ({ children }) => {
   const [searchBookinid, setSearchBookingId] = useState("");
   const [expetbookings, setExpertBookings] = useState([]);
   const [expetbookingsError, setExpertBookingsError] = useState("");
-  const [expertBookingLoading,setExpertBookingLoading]=useState(null)
+  const [expertBookingLoading, setExpertBookingLoading] = useState(null);
+  const [expertView, setExpertView] = useState([]);
 
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
@@ -96,6 +97,21 @@ const ExpertComponet = ({ children }) => {
     }
   };
 
+  const handleAllExpertview = async (id) => {
+    try {
+      setLoading(true);
+      setExpertError("");
+      const response = await axiosInstance.get(`/user/dashboard/get/${id}`);
+      console.log("response.data", response.data);
+      setExpertView(response.data.result);
+    } catch (error) {
+      let message = error?.response?.data?.message;
+
+      console.log("handleAllExpertview.error", error, message);
+    } finally {
+      setLoading(false);
+    }
+  };
   useEffect(() => {
     handleAllExperts(page, limit, tagname);
   }, []);
@@ -119,7 +135,9 @@ const ExpertComponet = ({ children }) => {
         handleAllExpertsBooking,
         expetbookings,
         expetbookingsError,
-        expertBookingLoading
+        expertBookingLoading,
+        expertView,
+        handleAllExpertview,
       }}
     >
       {children}

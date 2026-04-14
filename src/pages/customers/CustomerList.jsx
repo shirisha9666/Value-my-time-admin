@@ -104,7 +104,7 @@ const handleDownload =async()=>{
     Phone: c.phoneNumber,
     Status: c.accountStatus,
   }))
-  exportToExcel(formattedData,"Customers")
+
   handleAllCustomers(
       page,
       limit,
@@ -224,7 +224,7 @@ const handleDownload =async()=>{
                   <td colSpan="5" className="text-center py-6 text-red-600 font-medium">{customerErrors}</td>
                 </tr>
               ) : (
-                customers.map((customer) => (
+                customers?.map((customer) => (
                   <tr
                     key={customer._id}
                     className="hover:bg-slate-50 transition-colors group"

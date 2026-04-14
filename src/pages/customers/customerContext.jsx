@@ -14,6 +14,7 @@ const CustomerComponent = ({ children }) => {
   const [customer, setCustomer] = useState([]);
   const [toggleLoading, setToggleLoading] = useState(false);
   const [customerErrors,setCustomererror]=useState("")
+  const [status,setStatus]=useState("")
 
   const handleAllCustomers = async (
     page = 1,
@@ -48,12 +49,12 @@ const CustomerComponent = ({ children }) => {
     }
   };
 
-  const handleCustomer = async (id, searchName) => {
+  const handleCustomer = async (id, status) => {
     try {
       setLoading(true);
       const resp = await axiosInstance.get(`/customers/get/${id}`, {
         params: {
-          searchName,
+         status
         },
       });
 
@@ -100,6 +101,7 @@ const CustomerComponent = ({ children }) => {
         customer,
         handleCustomer,
         handleUserstatus,
+        status,setStatus,
         customerErrors
       }}
     >

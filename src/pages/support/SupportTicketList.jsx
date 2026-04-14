@@ -36,11 +36,9 @@ const SupportTicketList = () => {
     ticketName,
   } = useContext(SupportContext);
   const navigate = useNavigate();
-  console.log("supportData", supportData.result);
-  const [tickets, setTickets] = useState([]);
-  // const [loading,
-  // ] = useState(true);
-  const [useDummyData, setUseDummyData] = useState(true);
+
+  
+
 
   // Filters
   const [filters, setFilters] = useState({
@@ -53,9 +51,7 @@ const SupportTicketList = () => {
     limit: 20,
   });
 
-  const handleFilterChange = (key, value) => {
-    setFilters((prev) => ({ ...prev, [key]: value, page: 1 }));
-  };
+
   const getStatusBadge = (status) => {
     const normalizedStatus = status?.toLowerCase().trim();
 

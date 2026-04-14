@@ -24,13 +24,13 @@ import { CustomerContext } from "./customerContext";
 
 const CustomerDetail = () => {
   const { id } = useParams();
-  const { handleCustomer, customer, loading } = useContext(CustomerContext);
+  const { handleCustomer, customer, loading, status, setStatus } =
+    useContext(CustomerContext);
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = useState("overview");
   const [actionLoading, setActionLoading] = useState(false);
   const [customerSearch, setCustomerSearch] = useState("");
-
 
   const handleAction = async (action, note = "") => {
     try {
@@ -52,9 +52,8 @@ const CustomerDetail = () => {
     }
   };
   useEffect(() => {
-    handleCustomer(id, customerSearch);
+    handleCustomer(id, status);
   }, []);
-
 
   if (loading) {
     return (
@@ -63,6 +62,7 @@ const CustomerDetail = () => {
       </div>
     );
   }
+  console.log("status", status);
 
   if (!customer) {
     return (
@@ -80,7 +80,9 @@ const CustomerDetail = () => {
       </div>
     );
   }
-  console.log("customer", customer);
+  let filtering=customer?.filtering
+  console.log("customer00000000000000000", customer);
+  console.log("customer?.filtering?.result?.length",filtering?.result)
 
   return (
     <div className="space-y-6">
@@ -98,22 +100,22 @@ const CustomerDetail = () => {
               {customer.name}
             </h1>
             <p className="text-sm text-slate-500">
-              Customer ID: {customer?._id?.toUpperCase() || null}
+              Customer ID: {customer?.result?._id?.toUpperCase() || null}
             </p>
           </div>
         </div>
         <div className="flex gap-2">
           <span
             className={`px-3 py-1 rounded-full text-xs font-semibold ${
-              customer.accountStatus === "active"
+              customer?.result?.accountStatus === "active"
                 ? "bg-green-100 text-green-700"
                 : "bg-red-100 text-red-700"
             }`}
           >
-            {customer.accountStatus?.toUpperCase()}
+            {customer.result?.accountStatus?.toUpperCase()}
           </span>
           <span className="px-3 py-1 rounded-full text-xs font-semibold bg-blue-100 text-blue-700">
-            {customer.role?.toUpperCase()}
+            {customer.result?.role?.toUpperCase()}
           </span>
         </div>
       </div>
@@ -125,15 +127,15 @@ const CustomerDetail = () => {
             <div
               className="h-24 w-24 rounded-2xl flex items-center justify-center text-white text-sm font-bold bg-gray-200 overflow-hidden"
               style={{
-                backgroundImage: customer?.profilePicture
-                  ? `url(${customer?.profilePicture?.url})`
+                backgroundImage: customer?.result?.profilePicture
+                  ? `url(${customer?.result?.profilePicture?.url})`
                   : "none",
                 backgroundSize: "cover",
                 backgroundPosition: "center",
               }}
             >
-              {!customer?.profilePic &&
-                customer?.name?.charAt(0)?.toUpperCase()}
+              {!customer?.result?.profilePic &&
+                customer?.result?.name?.charAt(0)?.toUpperCase()}
             </div>
             <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -142,8 +144,8 @@ const CustomerDetail = () => {
                 </label>
                 <p className="text-slate-900 font-medium flex items-center gap-2">
                   <Mail size={16} className="text-slate-400" />
-                  {customer.email}
-                  {customer.emailVerified && (
+                  {customer?.result?.email}
+                  {customer?.result?.emailVerified && (
                     <CheckCircle size={14} className="text-green-500" />
                   )}
                 </p>
@@ -154,8 +156,8 @@ const CustomerDetail = () => {
                 </label>
                 <p className="text-slate-900 font-medium flex items-center gap-2">
                   <Phone size={16} className="text-slate-400" />
-                  {customer?.phoneNumber}
-                  {customer?.mobileVerified && (
+                  {customer?.result?.phoneNumber}
+                  {customer?.result?.mobileVerified && (
                     <CheckCircle size={14} className="text-green-500" />
                   )}
                 </p>
@@ -166,7 +168,8 @@ const CustomerDetail = () => {
                 </label>
                 <p className="text-slate-900 font-medium flex items-center gap-2">
                   <MapPin size={16} className="text-slate-400" />
-                  {customer.city}, {customer.state}, {customer.country}
+                  {customer?.result?.city}, {customer.result?.state},{" "}
+                  {customer.result?.country}
                 </p>
               </div>
               <div className="space-y-1">
@@ -175,7 +178,7 @@ const CustomerDetail = () => {
                 </label>
                 <p className="text-slate-900 font-medium flex items-center gap-2">
                   <Calendar size={16} className="text-slate-400" />
-                  {customer?.createdAt}
+                  {customer?.result?.createdAt}
                   {/* {new Date(customer.createdAt).toLocaleDateString('en-IN', { dateStyle: 'long' })} */}
                 </p>
               </div>
@@ -194,7 +197,7 @@ const CustomerDetail = () => {
                 <Smartphone size={14} /> Source
               </span>
               <span className="font-medium text-slate-900 capitalize">
-                {customer.registrationSource || "Web"}
+                {customer?.result?.registrationSource || "Web"}
               </span>
             </div>
             <div className="flex items-center justify-between text-sm">
@@ -227,38 +230,43 @@ const CustomerDetail = () => {
             value: "Overview",
             label: "Overview",
             icon: History,
+            filterValues: "OverView",
           },
           {
             id: "bookings",
             value: "BookingHistory",
             label: "Booking History",
             icon: Calendar,
+            filterValues: "Booking",
           },
           {
             id: "payments",
             value: "PaymentHistory",
             label: "Payment History",
             icon: CreditCard,
+            filterValues: "Payment",
           },
           {
             id: "support",
             value: "Support",
             label: "Support & Tickets",
             icon: MessageSquare,
+            filterValues: "Support",
           },
-          {
-            id: "controls",
-            value: "AdminControls",
-            label: "Admin Controls",
-            icon: Shield,
-          },
+          // {
+          //   id: "controls",
+          //   value: "AdminControls",
+          //   label: "Admin Controls",
+          //   icon: Shield,
+          //   filterValues: "",
+          // },
         ].map((tab) => (
           <button
             key={tab.id}
-            onClick={(e) => {
-              let val = e.target.value;
-              handleCustomer(val);
-              setCustomerSearch(val);
+            onClick={async (e) => {
+              await handleCustomer(id, tab.filterValues);
+              setStatus(tab.filterValues);
+              // setCustomerSearch(val);
               setActiveTab(tab.id);
             }}
             className={`px-6 py-4 text-sm font-medium flex items-center gap-2 transition-all border-b-2 relative ${
@@ -274,7 +282,80 @@ const CustomerDetail = () => {
       </div>
 
       {/* Tab Content */}
+
       <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200 min-h-[300px]">
+        {activeTab === "bookings" && (
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Booking ID
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Service
+                  </th>
+                    <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Record
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Date
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Amount
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtering?.result?.length > 0 ? (
+                 filtering?.result?.map((b) => (
+                    <tr
+                      key={b.id}
+                      className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+                    >
+                      <td className="px-4 py-3 font-mono text-xs text-slate-500">
+                        {b.bookingId}
+                      </td>
+                      <td className="px-4 py-3 text-slate-800">{b.consultation_type}</td>
+                          <td className="px-4 py-3 text-slate-800">
+                            <audio controls>
+                              <source src={b?.audioFileRecord?.url||b.consultation_type} type="audio/mpeg" ></source>
+                            </audio>
+                          </td>
+                      <td className="px-4 py-3 text-slate-600">{b.scheduledStartDate}</td>
+                      <td className="px-4 py-3 text-slate-800">₹{b.amount}</td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                            b.status === "Completed"
+                              ? "bg-green-100 text-green-800"
+                              : b.status === "Cancelled"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-amber-100 text-amber-800"
+                          }`}
+                        >
+                          {b.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={5}
+                      className="text-center py-16 text-slate-400"
+                    >
+                      No booking history found.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        )}
         {activeTab === "overview" && (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div>
@@ -283,62 +364,205 @@ const CustomerDetail = () => {
               </h4>
               <div className="grid grid-cols-2 gap-4">
                 <div className="p-4 bg-indigo-50 rounded-xl border border-indigo-100">
-                  <p className="text-indigo-600 font-bold text-2xl">0</p>
+                  <p className="text-indigo-600 font-bold text-2xl">
+                    {customer?.filtering?.totalBookings}
+                  </p>
                   <p className="text-xs text-indigo-500 font-medium">
                     Total Bookings
                   </p>
                 </div>
                 <div className="p-4 bg-green-50 rounded-xl border border-green-100">
-                  <p className="text-green-600 font-bold text-2xl">₹0</p>
+                  <p className="text-green-600 font-bold text-2xl">
+                    ₹{customer?.filtering?.totalSpend}
+                  </p>
                   <p className="text-xs text-green-500 font-medium">Spends</p>
                 </div>
                 <div className="p-4 bg-amber-50 rounded-xl border border-amber-100">
-                  <p className="text-amber-600 font-bold text-2xl">0</p>
+                  <p className="text-amber-600 font-bold text-2xl">
+                    {customer?.filtering?.supportCount}
+                  </p>
                   <p className="text-xs text-amber-500 font-medium">
                     Support Tickets
                   </p>
                 </div>
                 <div className="p-4 bg-slate-50 rounded-xl border border-slate-100">
-                  <p className="text-slate-600 font-bold text-2xl">0</p>
+                  <p className="text-slate-600 font-bold text-2xl">
+                    {customer?.filtering?.cancelBookings}
+                  </p>
                   <p className="text-xs text-slate-500 font-medium">
                     Cancelled
                   </p>
                 </div>
               </div>
             </div>
-            <div>
+            {/* <div>
               <h4 className="font-semibold text-slate-900 mb-4 uppercase tracking-wider text-xs">
                 Bio / Notes
               </h4>
               <div className="p-4 bg-slate-50 rounded-xl border border-slate-100 italic text-slate-500">
                 {customer.bio || "No bio provided by user."}
               </div>
-            </div>
+            </div> */}
           </div>
         )}
 
-        {activeTab === "bookings" && (
-          <div className="text-center py-20 text-slate-400">
-            <Calendar size={48} className="mx-auto mb-4 opacity-20" />
-            <p>No booking history found for this user.</p>
-          </div>
-        )}
+       
 
         {activeTab === "payments" && (
-          <div className="text-center py-20 text-slate-400">
-            <CreditCard size={48} className="mx-auto mb-4 opacity-20" />
-            <p>No payment history found for this user.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Transaction ID
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Date
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Method
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Amount
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {filtering?.length > 0 ? (
+                  filtering.map((p) => (
+                    <tr
+                      key={p.id}
+                      className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+                    >
+                      <td className="px-4 py-3 font-mono text-xs text-slate-500">
+                        {p.bookingId}
+                      </td>
+                      <td className="px-4 py-3 text-slate-600">{p.createdAt}</td>
+                      <td className="px-4 py-3 text-slate-800">{p.consultation_type}</td>
+                      <td className="px-4 py-3 text-slate-800">₹{p.amount}</td>
+                      <td className="px-4 py-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                            p.status === "Success"
+                              ? "bg-green-100 text-green-800"
+                              : p.status === "Refunded"
+                                ? "bg-amber-100 text-amber-800"
+                                : p.status === "Failed"
+                                  ? "bg-red-100 text-red-800"
+                                  : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {p.paymentStatus}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={5}
+                      className="text-center py-16 text-slate-400"
+                    >
+                      <CreditCard
+                        size={40}
+                        className="mx-auto mb-3 opacity-20"
+                      />
+                      <p>No payment history found for this user.</p>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         )}
 
         {activeTab === "support" && (
-          <div className="text-center py-20 text-slate-400">
-            <MessageSquare size={48} className="mx-auto mb-4 opacity-20" />
-            <p>No support tickets raised by this user.</p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="bg-slate-50 border-b border-slate-200">
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Ticket ID
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Subject
+                  </th>
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Created
+                  </th>
+                 
+                  <th className="text-left px-4 py-3 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                    Status
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {customer?.filtering?.supportResult?.length > 0 ? (
+               customer?.filtering?.supportResult?.map((t) => (
+                    <tr
+                      key={t.id}
+                      className="border-b border-slate-100 hover:bg-slate-50 transition-colors"
+                    >
+                      <td className="px-4 py-3 font-mono text-xs text-slate-500">
+                        {t.ticketId}
+                      </td>
+                      <td className="px-4 py-3 text-slate-800">{t.subject}</td>
+                      <td className="px-4 py-3 text-slate-600">
+                        {t.createdAt}
+                      </td>
+                      {/* <td className="px-4 py-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                            t.priority === "High"
+                              ? "bg-red-100 text-red-800"
+                              : t.priority === "Medium"
+                                ? "bg-amber-100 text-amber-800"
+                                : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {t.priority}
+                        </span>
+                      </td> */}
+                      <td className="px-4 py-3">
+                        <span
+                          className={`px-2.5 py-1 rounded-full text-xs font-medium ${
+                            t.status === "Resolved"
+                              ? "bg-green-100 text-green-800"
+                              : t.status === "In Progress"
+                                ? "bg-blue-100 text-blue-800"
+                                : t.status === "Open"
+                                  ? "bg-amber-100 text-amber-800"
+                                  : "bg-slate-100 text-slate-600"
+                          }`}
+                        >
+                          {t.status}
+                        </span>
+                      </td>
+                    </tr>
+                  ))
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={5}
+                      className="text-center py-16 text-slate-400"
+                    >
+                      <MessageSquare
+                        size={40}
+                        className="mx-auto mb-3 opacity-20"
+                      />
+                      <p>No support tickets raised by this user.</p>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
           </div>
         )}
 
-        {activeTab === "controls" && (
+        {/* {activeTab === "controls" && (
           <div className="max-w-xl space-y-6">
             <div className="p-4 bg-red-50 border border-red-100 rounded-xl flex items-start gap-4">
               <AlertCircle className="text-red-500 mt-1" size={24} />
@@ -387,7 +611,7 @@ const CustomerDetail = () => {
               </button>
             </div>
           </div>
-        )}
+        )} */}
       </div>
     </div>
   );
