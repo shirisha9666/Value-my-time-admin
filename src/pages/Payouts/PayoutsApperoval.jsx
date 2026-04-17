@@ -30,6 +30,7 @@ const ExpertWallet = () => {
     setPage,
     handleAllPayouts,
     handleAdminApproval,
+    rowhandle,
   } = useContext(PayoutContext);
   // Mock data for expert wallet withdrawal requests
   const [requests, setRequests] = useState([
@@ -319,7 +320,8 @@ const ExpertWallet = () => {
                             className="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors tooltip-trigger"
                             title="Approve Request"
                           >
-                            {loading === "Approved" ? (
+                            {rowhandle === "Approved" &&
+                            loading === request?.expertId?._id ? (
                               <SimpleSpinner />
                             ) : (
                               <svg
@@ -348,7 +350,8 @@ const ExpertWallet = () => {
                             className="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg transition-colors tooltip-trigger"
                             title="Reject Request"
                           >
-                            {loading === "Rejected" ? (
+                            {rowhandle === "Rejected" &&
+                            loading === request?.expertId?._id ? (
                               <SimpleSpinner />
                             ) : (
                               <svg
@@ -368,58 +371,6 @@ const ExpertWallet = () => {
                             )}
                           </button>
                         </div>
-                        {/* {request.status === "WithDrewRequest" ? (
-                          <div className="flex items-center justify-end gap-2">
-                            <button
-                              onClick={() =>
-                                handleAdminApproval(request?.expertId?._id, "Approved")
-                              }
-                              className="p-1.5 bg-emerald-50 text-emerald-600 hover:bg-emerald-100 rounded-lg transition-colors tooltip-trigger"
-                              title="Approve Request"
-                            >
-                              <svg
-                                className="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M5 13l4 4L19 7"
-                                />
-                              </svg>
-                            </button>
-                            <button
-                              onClick={() =>
-                                handleAdminApproval(request?.expertId?._id, "Rejected")
-                              }
-                              className="p-1.5 bg-rose-50 text-rose-600 hover:bg-rose-100 rounded-lg transition-colors tooltip-trigger"
-                              title="Reject Request"
-                            >
-                              <svg
-                                className="w-5 h-5"
-                                fill="none"
-                                stroke="currentColor"
-                                viewBox="0 0 24 24"
-                                xmlns="http://www.w3.org/2000/svg"
-                              >
-                                <path
-                                  strokeLinecap="round"
-                                  strokeLinejoin="round"
-                                  strokeWidth={2}
-                                  d="M6 18L18 6M6 6l12 12"
-                                />
-                              </svg>
-                            </button>
-                          </div>
-                        ) : (
-                          <span className="text-sm text-gray-400 font-medium">
-                            Processed
-                          </span>
-                        )} */}
                       </td>
                     </tr>
                   ))

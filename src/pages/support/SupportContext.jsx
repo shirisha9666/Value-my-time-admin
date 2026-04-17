@@ -84,9 +84,11 @@ const SupportComponent = ({ children }) => {
     try {
       setCloseRequestLoading(true);
       const resp = await axiosInstance.patch(`/support/close/${id}`);
-      console.log("resp.handleCloseRequest",resp)
-       await handleTicket(id);
-       toast.success(resp?.data?.message || "Ticket Request Closed Successfully")
+      console.log("resp.handleCloseRequest", resp);
+      await handleTicket(id);
+      toast.success(
+        resp?.data?.message || "Ticket Request Closed Successfully",
+      );
     } catch (error) {
       console.log("handleCloseRequest.error", error);
     } finally {
@@ -118,7 +120,7 @@ const SupportComponent = ({ children }) => {
         setMessage,
         chatLoading,
         handleCloseRequest,
-        closerequestLoading
+        closerequestLoading,
       }}
     >
       {children}

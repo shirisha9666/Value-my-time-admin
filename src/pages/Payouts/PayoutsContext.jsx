@@ -12,6 +12,7 @@ const PayoutComponent = ({ children }) => {
   const [totalPages, setTotalPages] = useState(null);
   const [status, setStatus] = useState("");
   const [walletRequest, setWalletRequest] = useState("");
+  const [rowhandle,setRowHandle]=useState("")
 
   const handleAllPayouts = async (page, totalPages, status) => {
     try {
@@ -35,7 +36,8 @@ const PayoutComponent = ({ children }) => {
   const handleAdminApproval = async (id, status) => {
 
     try {
-      setLoading(status);
+      setLoading(id);
+      setRowHandle(status)
 
       const resp = await axiosInstance.patch(`/expert/wallet/status/${id}`, {
         status,
@@ -69,6 +71,7 @@ const PayoutComponent = ({ children }) => {
         setWalletRequest,
         walletRequest,
         setPage,
+        rowhandle,
         handleAllPayouts,
         handleAdminApproval,
       }}

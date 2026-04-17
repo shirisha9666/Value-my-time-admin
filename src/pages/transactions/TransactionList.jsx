@@ -248,7 +248,7 @@ const DUMMY_TRANSACTIONS = [
     }
 ];
 
-const TransactionList = () => {
+const TransactionListHello = () => {
     const navigate = useNavigate();
     const [transactions, setTransactions] = useState([]);
     const [loading, setLoading] = useState(true);

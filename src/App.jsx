@@ -22,7 +22,7 @@ import CustomerList from "./pages/customers/CustomerList";
 import CustomerDetail from "./pages/customers/CustomerDetail";
 import BookingList from "./pages/bookings/BookingList";
 import BookingDetail from "./pages/bookings/BookingDetail";
-import TransactionList from "./pages/transactions/TransactionList";
+
 import SupportTicketList from "./pages/support/SupportTicketList";
 import SupportTicketDetail from "./pages/support/SupportTicketDetail";
 import Settings from "./pages/settings/Settings";
@@ -42,6 +42,8 @@ import AddExpert from "./pages/experts/AddExpert";
 import BookingView from "./pages/bookings/BookingView";
 import ExpertWallet from "./pages/Payouts/PayoutsApperoval";
 import ExpertView from "./pages/experts/ExpertProfileView";
+import Refund from "./pages/Refund/Refund";
+
 
 function App() {
   return (
@@ -108,7 +110,7 @@ function App() {
             <Route path="bookings" element={<BookingList />} />
              <Route path="bookings/view/:id" element={<BookingView />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />
-            <Route path="transactions" element={<TransactionList />} />
+            <Route path="transactions" element={<Refund />} />
             <Route path="support" element={<SupportTicketList />} />
             <Route path="support/:id" element={<SupportTicketDetail />} />
             <Route path="payments" element={<Payments />} />

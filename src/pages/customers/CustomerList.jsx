@@ -87,34 +87,21 @@ const CustomerList = () => {
     handleAllCustomers(page, limit, searchName, accountStatus);
   }, [page, limit, searchName, accountStatus]);
 
-const handleDownload =async()=>{
-  const res=await  handleAllCustomers(
-      null,
-      null,
-      searchName,
-      accountStatus
-    );
-     const allCustomers = res || [];
+  const handleDownload = async () => {
+    const res = await handleAllCustomers(null, null, searchName, accountStatus);
+    const allCustomers = res || [];
 
- 
-  const formattedData =allCustomers?.map((c)=>({
-    _id:c._id,
-     Name: c.name,
-    RegDate: c.createdAt,
-    Phone: c.phoneNumber,
-    Status: c.accountStatus,
-  }))
+    const formattedData = allCustomers?.map((c) => ({
+      _id: c._id,
+      Name: c.name,
+      RegDate: c.createdAt,
+      Phone: c.phoneNumber,
+      Status: c.accountStatus,
+    }));
 
-  handleAllCustomers(
-      page,
-      limit,
-      searchName,
-      accountStatus
-    );
-}
+    handleAllCustomers(page, limit, searchName, accountStatus);
+  };
 
-
- 
   return (
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -221,7 +208,12 @@ const handleDownload =async()=>{
                 </tr>
               ) : customerErrors ? (
                 <tr key="error">
-                  <td colSpan="5" className="text-center py-6 text-red-600 font-medium">{customerErrors}</td>
+                  <td
+                    colSpan="5"
+                    className="text-center py-6 text-red-600 font-medium"
+                  >
+                    {customerErrors}
+                  </td>
                 </tr>
               ) : (
                 customers?.map((customer) => (
