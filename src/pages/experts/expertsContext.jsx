@@ -20,6 +20,7 @@ const ExpertComponet = ({ children }) => {
   const [expetbookingsError, setExpertBookingsError] = useState("");
   const [expertBookingLoading, setExpertBookingLoading] = useState(null);
   const [expertView, setExpertView] = useState([]);
+  const [ratingData,setRatingData]=useState([])
 
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
@@ -104,6 +105,7 @@ const ExpertComponet = ({ children }) => {
       const response = await axiosInstance.get(`/user/dashboard/get/${id}`);
       console.log("response.data", response.data);
       setExpertView(response.data.result);
+      setRatingData(response?.data.rating)
     } catch (error) {
       let message = error?.response?.data?.message;
 
@@ -138,6 +140,7 @@ const ExpertComponet = ({ children }) => {
         expertBookingLoading,
         expertView,
         handleAllExpertview,
+        ratingData
       }}
     >
       {children}

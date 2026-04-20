@@ -19,7 +19,8 @@ export default function ExpertView() {
   const [expert, setExpert] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { expertView, handleAllExpertview } = useContext(ExpertContext);
+  const { expertView, handleAllExpertview, ratingData } =
+    useContext(ExpertContext);
   const { id } = useParams();
 
   useEffect(() => {
@@ -34,6 +35,7 @@ export default function ExpertView() {
           id: "exp_123",
           name: "Meera Deshmukh",
           title: "Senior Gemologist & Master Valuer",
+          Rank: "1",
           experience: "15+ Years",
           rating: 4.9,
           reviewsCount: 342,
@@ -100,12 +102,8 @@ export default function ExpertView() {
   }
 
   let details = expertView?.expertProfileId;
-  console.log("expertView", expertView);
-  console.log("details", details);
-  console.log(
-    "expertView?.expertProfileId?.experience?.designation",
-    expertView?.expertProfileId?.experience?.designation,
-  );
+  console.log("expertView", details);
+  console.log("ratingData", ratingData);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
@@ -146,11 +144,11 @@ export default function ExpertView() {
                     {details?.experience[0]?.designation}
                   </p>
 
-                   <p className="text-amber-700 font-medium mt-1">
+                  <p className="text-amber-700 font-medium mt-1">
                     {expertView?.phoneNumber}
                   </p>
 
-                   <p className="text-amber-700 font-medium mt-1">
+                  <p className="text-amber-700 font-medium mt-1">
                     {expertView?.createdAt}
                   </p>
                 </div>
@@ -160,7 +158,7 @@ export default function ExpertView() {
                     <Star className="w-5 h-5 text-amber-500 fill-amber-500" />
                     <div>
                       <span className="font-bold text-slate-900">
-                        {expert.rating}
+                        {ratingData.avgRating}
                       </span>
                       <span className="text-sm ml-1">
                         ({expert.reviewsCount} reviews)
@@ -169,11 +167,19 @@ export default function ExpertView() {
                   </div>
 
                   <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
+                    <div>
+                      <span className="font-bold text-slate-900">Rank:</span>
+                      <span className="text-sm ml-5">
+                        {expertView.rank || 0}
+                      </span>
+                    </div>
+                  </div>
+                  {/* <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
                     <Award className="w-5 h-5 text-amber-600" />
                     <span className="font-medium text-slate-900">
                       {expert.experience} Experience
                     </span>
-                  </div>
+                  </div> */}
 
                   <div className="flex items-center gap-3 text-slate-600 bg-slate-50 p-3 rounded-xl">
                     <MapPin className="w-5 h-5 text-slate-400" />
@@ -182,7 +188,6 @@ export default function ExpertView() {
                 </div>
 
                 {/* Quick Actions */}
-             
               </div>
             </div>
           </div>
@@ -190,7 +195,7 @@ export default function ExpertView() {
           {/* Right Column: Details */}
           <div className="lg:col-span-2 space-y-8">
             {/* Next Available Banner */}
-            <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
+            {/* <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
               <div className="flex items-center gap-3 text-emerald-800">
                 <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
                   <Clock className="w-5 h-5" />
@@ -200,6 +205,44 @@ export default function ExpertView() {
                     Status
                   </p>
                   <p className="font-semibold">{details?.status}</p>
+                </div>
+              </div>
+            </div> */}
+            <div
+              className={`border rounded-2xl p-4 flex items-center justify-between ${
+                details?.status === "Verified"
+                  ? "bg-emerald-50 border-emerald-100"
+                  : "bg-red-50 border-red-100"
+              }`}
+            >
+              <div
+                className={`flex items-center gap-3 ${
+                  details?.status === "Verified"
+                    ? "text-emerald-800"
+                    : "text-red-800"
+                }`}
+              >
+                <div
+                  className={`w-10 h-10 rounded-full flex items-center justify-center ${
+                    details?.status === "Verified"
+                      ? "bg-emerald-100"
+                      : "bg-red-100"
+                  }`}
+                >
+                  <Clock className="w-5 h-5" />
+                </div>
+
+                <div>
+                  <p
+                    className={`text-sm font-medium uppercase tracking-wider ${
+                      details?.status === "Verified"
+                        ? "text-emerald-600"
+                        : "text-red-600"
+                    }`}
+                  >
+                    Status
+                  </p>
+                  <p className="font-semibold">{details?.status || "Not Verified"}</p>
                 </div>
               </div>
             </div>
@@ -316,62 +359,60 @@ export default function ExpertView() {
               </section>
 
               <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-  <h3 className="text-lg font-bold text-slate-900 mb-4">
-    Information
-  </h3>
+                <h3 className="text-lg font-bold text-slate-900 mb-4">
+                  Information
+                </h3>
 
-  <ul className="space-y-4">
+                <ul className="space-y-4">
+                  {/* Languages */}
+                  <li>
+                    <span className="block text-sm text-slate-500 mb-2">
+                      Languages
+                    </span>
 
-    {/* Languages */}
-    <li>
-      <span className="block text-sm text-slate-500 mb-2">
-        Languages
-      </span>
+                    <div className="flex flex-wrap gap-2">
+                      {details?.Languages?.length > 0 ? (
+                        details.Languages.map((lang, index) => (
+                          <span
+                            key={index}
+                            className="bg-blue-50 text-blue-800 border border-blue-100 text-sm font-medium px-3 py-1.5 rounded-lg"
+                          >
+                            {lang}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-slate-500 text-sm">
+                          No languages available
+                        </span>
+                      )}
+                    </div>
+                  </li>
 
-      <div className="flex flex-wrap gap-2">
-        {details?.Languages?.length > 0 ? (
-          details.Languages.map((lang, index) => (
-            <span
-              key={index}
-              className="bg-blue-50 text-blue-800 border border-blue-100 text-sm font-medium px-3 py-1.5 rounded-lg"
-            >
-              {lang}
-            </span>
-          ))
-        ) : (
-          <span className="text-slate-500 text-sm">
-            No languages available
-          </span>
-        )}
-      </div>
-    </li>
+                  {/* Locations */}
+                  <li>
+                    <span className="block text-sm text-slate-500 mb-2">
+                      Locations
+                    </span>
 
-    {/* Locations */}
-    <li>
-      <span className="block text-sm text-slate-500 mb-2">
-        Locations
-      </span>
-
-      <div className="flex flex-wrap gap-2">
-        {details?.Location?.length > 0 ? (
-          details.Location.map((loc, index) => (
-            <span
-              key={index}
-              className="bg-green-50 text-green-800 border border-green-100 text-sm font-medium px-3 py-1.5 rounded-lg"
-            >
-              {loc}
-            </span>
-          ))
-        ) : (
-          <span className="text-slate-500 text-sm">
-            No locations available
-          </span>
-        )}
-      </div>
-    </li>
-
-  </ul>
-</section>
+                    <div className="flex flex-wrap gap-2">
+                      {details?.Location?.length > 0 ? (
+                        details.Location.map((loc, index) => (
+                          <span
+                            key={index}
+                            className="bg-green-50 text-green-800 border border-green-100 text-sm font-medium px-3 py-1.5 rounded-lg"
+                          >
+                            {loc}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-slate-500 text-sm">
+                          No locations available
+                        </span>
+                      )}
+                    </div>
+                  </li>
+                </ul>
+              </section>
             </div>
           </div>
         </div>
