@@ -161,7 +161,7 @@ export default function ExpertView() {
                         {ratingData.avgRating}
                       </span>
                       <span className="text-sm ml-1">
-                        ({expert.reviewsCount} reviews)
+                        ({ratingData.totalMessages} reviews)
                       </span>
                     </div>
                   </div>
