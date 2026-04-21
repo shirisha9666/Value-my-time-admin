@@ -99,10 +99,10 @@ const ExpertComponet = ({ children }) => {
     }
   };
 
-  const handlegetExpertProfileCompletion = async () => {
+  const handlegetExpertProfileCompletion = async (id) => {
     try {
       const resp = await axiosInstance.get(
-        "/users/mobile/expert/profile/varification",
+        `/users/mobile/expert/profile/varification/${id}`,
       );
       console.log("handlegetExpertProfileCompletion.resp", resp);
       setScore(resp.data);
@@ -115,10 +115,11 @@ const ExpertComponet = ({ children }) => {
       setLoading(true);
       setExpertError("");
       const response = await axiosInstance.get(`/user/dashboard/get/${id}`);
+         await  handlegetExpertProfileCompletion(id);
 
       setExpertView(response.data.result);
       setRatingData(response?.data.rating);
-      handlegetExpertProfileCompletion();
+ 
     } catch (error) {
       let message = error?.response?.data?.message;
 

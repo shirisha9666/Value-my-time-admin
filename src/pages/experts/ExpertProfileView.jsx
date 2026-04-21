@@ -175,20 +175,22 @@ export default function ExpertView() {
               className="bg-gradient-to-r from-amber-400 to-amber-600 h-4 rounded-full transition-all duration-1000 ease-in-out relative flex items-center justify-end"
               style={{ width: `${score?.percentage}` }}
             >
-              {completionPercentage > 5 && (
+              {score?.percentage > 0 && (
                 <div className="w-3 h-3 bg-white/30 rounded-full mr-1"></div>
               )}
             </div>
           </div>
 
-          {score?.missingFieldsList.length > 5 && (
+          {score?.missingFieldsList
+.length >0 && (
             <div className="bg-amber-50 rounded-2xl p-5 border border-amber-100">
               <h3 className="font-semibold text-amber-900 mb-3 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-amber-600" />
                 Fields missing to complete your profile:
               </h3>
               <div className="flex flex-wrap gap-2">
-                {score?.missingFieldsList.map((field, index) => (
+                {score?.missingFieldsList
+.map((field, index) => (
                   <span
                     key={index}
                     className="px-3 py-1.5 bg-white border border-amber-200 text-amber-800 text-sm font-medium rounded-lg shadow-sm"

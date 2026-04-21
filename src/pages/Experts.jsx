@@ -30,6 +30,7 @@ const Experts = () => {
     setSearchBookingId,
     expertBookingLoading,
     handleAllExpertsBooking,
+    handleAllExpertview,
   } = useContext(ExpertContext);
   const navigator = useNavigate();
   const [experts, setExperts] = useState([
@@ -117,7 +118,7 @@ const Experts = () => {
     "Rating",
     "Actions",
   ];
-  console.log("allExpertsData",allExpertsData)
+  console.log("allExpertsData", allExpertsData);
 
   return (
     <div className="space-y-6">
@@ -190,14 +191,19 @@ const Experts = () => {
                     <td className="px-6 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div
-                          onClick={() =>
-                            navigator(`/experts/view/${expert._id}`)
-                          }
+                          onClick={async () => {
+                             handleAllExpertview(expert._id);
+                            navigator(`/experts/view/${expert._id}`);
+                          }}
                           className="h-10 w-10
                          flex-shrink-0 rounded-full bg-indigo-100 cursor-pointer flex items-center justify-center text-indigo-600 font-bold"
                         >
                           {expert?.name?.charAt(0)}
                         </div>
+
+
+
+
                         <div className="ml-4">
                           <div className="text-sm font-medium text-slate-900">
                             {expert?.name}
@@ -208,7 +214,9 @@ const Experts = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">{expert?.rank || 0}</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      {expert?.rank || 0}
+                    </td>
 
                     <td className="px-6 py-4 whitespace-nowrap">
                       <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
@@ -222,7 +230,9 @@ const Experts = () => {
                         {expert?.expertProfileId?.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">{expert?.rating?.avgRating || 0}</td>
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      {expert?.rating?.avgRating || 0}
+                    </td>
                     <td
                       className="px-6 py-4 whitespace-nowrap  text-sm font-medium  gap-1
                     center"
