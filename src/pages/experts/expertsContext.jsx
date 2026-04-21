@@ -20,7 +20,8 @@ const ExpertComponet = ({ children }) => {
   const [expetbookingsError, setExpertBookingsError] = useState("");
   const [expertBookingLoading, setExpertBookingLoading] = useState(null);
   const [expertView, setExpertView] = useState([]);
-  const [ratingData,setRatingData]=useState([])
+  const [ratingData, setRatingData] = useState([]);
+  const [score, setScore] = useState();
 
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
@@ -98,14 +99,26 @@ const ExpertComponet = ({ children }) => {
     }
   };
 
+  const handlegetExpertProfileCompletion = async () => {
+    try {
+      const resp = await axiosInstance.get(
+        "/users/mobile/expert/profile/varification",
+      );
+      console.log("handlegetExpertProfileCompletion.resp", resp);
+      setScore(resp.data);
+    } catch (error) {
+      console.log("handlegetExpertProfileCompletion.error", error);
+    }
+  };
   const handleAllExpertview = async (id) => {
     try {
       setLoading(true);
       setExpertError("");
       const response = await axiosInstance.get(`/user/dashboard/get/${id}`);
-      console.log("response.data", response.data);
+
       setExpertView(response.data.result);
-      setRatingData(response?.data.rating)
+      setRatingData(response?.data.rating);
+      handlegetExpertProfileCompletion();
     } catch (error) {
       let message = error?.response?.data?.message;
 
@@ -114,6 +127,7 @@ const ExpertComponet = ({ children }) => {
       setLoading(false);
     }
   };
+
   useEffect(() => {
     handleAllExperts(page, limit, tagname);
   }, []);
@@ -140,7 +154,8 @@ const ExpertComponet = ({ children }) => {
         expertBookingLoading,
         expertView,
         handleAllExpertview,
-        ratingData
+        ratingData,
+        score
       }}
     >
       {children}

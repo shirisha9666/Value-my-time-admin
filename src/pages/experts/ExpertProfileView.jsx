@@ -19,7 +19,7 @@ export default function ExpertView() {
   const [expert, setExpert] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const { expertView, handleAllExpertview, ratingData } =
+  const { expertView, handleAllExpertview, ratingData, score } =
     useContext(ExpertContext);
   const { id } = useParams();
 
@@ -105,6 +105,38 @@ export default function ExpertView() {
   console.log("expertView", details);
   console.log("ratingData", ratingData);
 
+  const getProfileCompletion = () => {
+    let completed = 0;
+    let total = 8;
+    const missingFields = [];
+
+    if (expertView?.name) completed++;
+    else missingFields.push("Name");
+    if (expertView?.profilePicture?.url) completed++;
+    else missingFields.push("Profile Picture");
+    if (details?.bio) completed++;
+    else missingFields.push("Bio");
+    if (details?.experience?.length > 0) completed++;
+    else missingFields.push("Experience");
+    if (details?.Location?.length > 0) completed++;
+    else missingFields.push("Locations");
+    if (details?.Languages?.length > 0) completed++;
+    else missingFields.push("Languages");
+    if (details?.consultationType) completed++;
+    else missingFields.push("Consultation Type");
+    if (details?.consultationFee) completed++;
+    else missingFields.push("Consultation Fees");
+
+    const percentage = Math.round((completed / total) * 100);
+    return {
+      percentage: isNaN(percentage) ? 0 : percentage,
+      missingFields,
+    };
+  };
+  console.log("score", score);
+  const { percentage: completionPercentage, missingFields } =
+    getProfileCompletion();
+
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Header/Nav */}
@@ -122,6 +154,53 @@ export default function ExpertView() {
       </header>
 
       <main className="max-w-5xl mx-auto px-4 py-8">
+        {/* Profile Completion Banner */}
+        <div className="bg-white rounded-3xl shadow-sm border border-slate-200 p-6 mb-8">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">
+                Profile Completeness
+              </h2>
+              <p className="text-slate-600 mt-1">
+                Complete the missing fields to hit 100% and attract more
+                clients.
+              </p>
+            </div>
+            <div className="text-4xl font-black text-amber-600 drop-shadow-sm">
+              {score?.percentage}
+            </div>
+          </div>
+          <div className="w-full bg-slate-100 rounded-full h-4 mb-6 shadow-inner">
+            <div
+              className="bg-gradient-to-r from-amber-400 to-amber-600 h-4 rounded-full transition-all duration-1000 ease-in-out relative flex items-center justify-end"
+              style={{ width: `${score?.percentage}` }}
+            >
+              {completionPercentage > 5 && (
+                <div className="w-3 h-3 bg-white/30 rounded-full mr-1"></div>
+              )}
+            </div>
+          </div>
+
+          {score?.missingFieldsList.length > 5 && (
+            <div className="bg-amber-50 rounded-2xl p-5 border border-amber-100">
+              <h3 className="font-semibold text-amber-900 mb-3 flex items-center gap-2">
+                <Shield className="w-5 h-5 text-amber-600" />
+                Fields missing to complete your profile:
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {score?.missingFieldsList.map((field, index) => (
+                  <span
+                    key={index}
+                    className="px-3 py-1.5 bg-white border border-amber-200 text-amber-800 text-sm font-medium rounded-lg shadow-sm"
+                  >
+                    {field}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column: Profile Card */}
           <div className="lg:col-span-1">
@@ -242,7 +321,9 @@ export default function ExpertView() {
                   >
                     Status
                   </p>
-                  <p className="font-semibold">{details?.status || "Not Verified"}</p>
+                  <p className="font-semibold">
+                    {details?.status || "Not Verified"}
+                  </p>
                 </div>
               </div>
             </div>
