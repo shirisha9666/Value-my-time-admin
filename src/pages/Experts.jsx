@@ -113,12 +113,25 @@ const Experts = () => {
   const tableHeading = [
     "Expert Name",
     "Rank",
+    "ConsultationType",
     "Expertise",
     "Status",
     "Rating",
     "Actions",
   ];
-  console.log("allExpertsData", allExpertsData);
+  console.log("consultationType", allExpertsData?.data);
+  const getConsultationStyle = (type) => {
+    switch (type?.toLowerCase()) {
+      case "charity":
+        return "bg-purple-100 text-purple-600";
+      case "free":
+        return "bg-green-100 text-green-600";
+      case "paid":
+        return "bg-blue-100 text-blue-600";
+      default:
+        return "bg-gray-100 text-gray-500";
+    }
+  };
 
   return (
     <div className="space-y-6">
@@ -192,7 +205,7 @@ const Experts = () => {
                       <div className="flex items-center">
                         <div
                           onClick={async () => {
-                             handleAllExpertview(expert._id);
+                            handleAllExpertview(expert._id);
                             navigator(`/experts/view/${expert._id}`);
                           }}
                           className="h-10 w-10
@@ -200,9 +213,6 @@ const Experts = () => {
                         >
                           {expert?.name?.charAt(0)}
                         </div>
-
-
-
 
                         <div className="ml-4">
                           <div className="text-sm font-medium text-slate-900">
@@ -216,6 +226,16 @@ const Experts = () => {
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap">
                       {expert?.rank || 0}
+                    </td>
+
+                    <td className="px-6 py-4 whitespace-nowrap">
+                      <span
+                        className={`px-2  py-1 rounded text-xs font-medium ${getConsultationStyle(expert?.expertProfileId?.consultationType)}`}
+                      >
+                        {" "}
+                        {expert?.expertProfileId?.consultationType ||
+                          "Not Mentioned"}
+                      </span>
                     </td>
 
                     <td className="px-6 py-4 whitespace-nowrap">
