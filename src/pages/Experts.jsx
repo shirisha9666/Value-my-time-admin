@@ -7,13 +7,14 @@ import {
   Filter,
   Ban,
   MoreHorizontal,
+  CircleUser,
 } from "lucide-react";
 import Modal from "../components/Modal";
 import AdharPopUp from "./experts/AdharPopUp";
 import { ExpertContext } from "./experts/expertsContext";
 import ReactPaginate from "react-paginate";
 import { useNavigate } from "react-router-dom";
-import { SimpleSpinner } from "./Loading";
+import { ModernDotsLoader, SimpleSpinner } from "./Loading";
 
 const Experts = () => {
   const {
@@ -25,6 +26,7 @@ const Experts = () => {
     limit,
     loading,
     expertsError,
+    setLoading,
     handleAllExpertById,
     searchBookinid,
     setSearchBookingId,
@@ -33,6 +35,8 @@ const Experts = () => {
     handleAllExpertview,
   } = useContext(ExpertContext);
   const navigator = useNavigate();
+
+  const [expertviewLoading, setExpertViewLoading] = useState(null);
   const [experts, setExperts] = useState([
     {
       id: 1,
@@ -133,6 +137,19 @@ const Experts = () => {
     }
   };
 
+  const handleExpertClick = async (expertId) => {
+    try {
+      setExpertViewLoading(expertId);
+      setLoading(false);
+      await handleAllExpertview(expertId);
+    } catch (error) {
+      console.log("error", error);
+    } finally {
+      setExpertViewLoading(null);
+   
+    }
+  };
+
   return (
     <div className="space-y-6">
       <div className="text-right">
@@ -192,7 +209,11 @@ const Experts = () => {
             </thead>
             <tbody className="bg-white divide-y divide-slate-200">
               {loading ? (
-                <span>Loading...</span>
+                <tr>
+                  <td colSpan={8} className="py-5">
+                    <ModernDotsLoader />
+                  </td>
+                </tr>
               ) : expertsError ? (
                 <span>{expertsError}</span>
               ) : (
@@ -257,6 +278,20 @@ const Experts = () => {
                       className="px-6 py-4 whitespace-nowrap  text-sm font-medium  gap-1
                     center"
                     >
+                      <button
+                        onClick={async () => {
+                          await handleExpertClick(expert._id);
+                          navigator(`/experts/view/${expert._id}`);
+                        }}
+                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
+                      >
+                   
+                        {expertviewLoading === expert._id ? (
+                          <SimpleSpinner />
+                        ) : (
+                          <CircleUser size={18} />
+                        )}
+                      </button>
                       <button
                         onClick={async () => {
                           await handleAllExpertsBooking(

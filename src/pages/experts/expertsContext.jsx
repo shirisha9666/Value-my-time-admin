@@ -23,6 +23,7 @@ const ExpertComponet = ({ children }) => {
   const [ratingData, setRatingData] = useState([]);
   const [score, setScore] = useState();
 
+
   const handleAllExperts = async (page = 1, limit = 5, tagname) => {
     try {
       setLoading(true);
@@ -86,13 +87,13 @@ const ExpertComponet = ({ children }) => {
       const response = await axiosInstance.get(
         `/experts/get/experts/admin/${id}`,
       );
-      console.log("response.data", response.data);
+  
       setExpertDetails(response.data.data);
     } catch (error) {
       let message = error?.response?.data?.message;
       toast.error(message);
       setExpertError(message);
-      // toast.error(message || "handleAllExperts error");
+  
       console.log("handleAllExperts.error", error);
     } finally {
       setLoading(false);
@@ -104,7 +105,7 @@ const ExpertComponet = ({ children }) => {
       const resp = await axiosInstance.get(
         `/users/mobile/expert/profile/varification/${id}`,
       );
-      console.log("handlegetExpertProfileCompletion.resp", resp);
+
       setScore(resp.data);
     } catch (error) {
       console.log("handlegetExpertProfileCompletion.error", error);
@@ -123,8 +124,8 @@ const ExpertComponet = ({ children }) => {
     } catch (error) {
       let message = error?.response?.data?.message;
 
-      console.log("handleAllExpertview.error", error, message);
     } finally {
+     
       setLoading(false);
     }
   };
@@ -156,7 +157,8 @@ const ExpertComponet = ({ children }) => {
         expertView,
         handleAllExpertview,
         ratingData,
-        score
+        score,
+       
       }}
     >
       {children}
