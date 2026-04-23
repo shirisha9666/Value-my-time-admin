@@ -284,24 +284,21 @@ const Refund = () => {
                         </p>
                       </td>
                       <td className="py-4 px-6  cursor-pointer">
-                        {request?.userId?.name || "null"}
+                          {request?.createdAt}
+                      
                       </td>
 
                       <td className="py-4 px-6">
                         <p className="text-sm text-gray-600 max-w-[200px] truncate">
-                          {request?.createdAt}
+                          {request?.userId?.phoneNumber || "null"}
                         </p>
                       </td>
                       <td className="py-4 px-6">
                         <p className="text-sm text-gray-600 max-w-[200px] truncate">
-                          {request?.userId.phoneNumber || "null"}
+                              ₹{request.bookingId.amount || 0}
                         </p>
                       </td>
-                      <td className="py-4 px-6">
-                        <p className="text-sm font-bold text-gray-900">
-                          ₹{request.bookingId.amount}
-                        </p>
-                      </td>
+                     
                       <td className="py-4 px-6">
                         {getStatusBadge(request.status)}
                       </td>

@@ -102,9 +102,7 @@ export default function ExpertView() {
   }
 
   let details = expertView?.expertProfileId;
-  console.log("expertView", details);
-  console.log("ratingData", ratingData);
-
+ 
   const getProfileCompletion = () => {
     let completed = 0;
     let total = 8;
