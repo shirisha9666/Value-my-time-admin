@@ -171,6 +171,18 @@ const BookingList = () => {
       fillterDateEnd,
     );
   };
+  useEffect(()=>{
+      handleAllBookings(
+      1,
+      5,
+      searchInput,
+      status,
+      typeOfConversation,
+      typeOfPayment,
+      fillterDateStart,
+      fillterDateEnd,
+    );
+  },[])
 
   return (
     <div className="p-2 bg-gray-50 min-h-screen">
