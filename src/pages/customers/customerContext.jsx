@@ -69,6 +69,7 @@ const CustomerComponent = ({ children }) => {
     try {
       setToggleLoading(true);
       const resp = await axiosInstance.patch(`/customers/status/${id}`);
+      console.log("const",resp)
       const message = resp?.data?.message;
       console.log("resp?.data?.handleUserstatus", resp?.data);
       handleAllCustomers(page, limit, searchName, accountStatus);
