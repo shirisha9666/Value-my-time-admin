@@ -19,6 +19,7 @@ import { useNavigate } from "react-router-dom";
 import { CustomerContext } from "./customerContext";
 import ReactPaginate from "react-paginate";
 import { exportToExcel } from "../../config/ExcelDownload";
+import { SimpleSpinner } from "../Loading";
 
 // Dummy customer data
 
@@ -35,6 +36,7 @@ const CustomerList = () => {
     setAccountStatus,
     handleUserstatus,
     customerErrors,
+    toggleLoading,
   } = useContext(CustomerContext);
   let customers = allCustomers?.data;
   const navigate = useNavigate();
@@ -54,18 +56,6 @@ const CustomerList = () => {
     e.preventDefault();
     setPagination({ ...pagination, page: 1 });
     handleAllCustomers(page, limit, searchName, accountStatus);
-  };
-
-  const handleBlockUser = async (userId) => {
-    if (!window.confirm("Are you sure you want to block this user?")) return;
-    try {
-      await axiosInstance.put(`/admin/users/${userId}/block`);
-      toast.success("User blocked successfully");
-      handleAllCustomers(page, limit, searchName, accountStatus);
-    } catch (error) {
-      console.error(error);
-      toast.error("Failed to block user");
-    }
   };
 
   const getStatusBadge = (status) => {
@@ -280,7 +270,11 @@ const CustomerList = () => {
                             className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-all"
                             title="Block User"
                           >
-                            <Ban size={18} />
+                            {toggleLoading === customer._id ? (
+                              <SimpleSpinner />
+                            ) : (
+                              <Ban size={18} />
+                            )}
                           </button>
                         )}
                       </div>

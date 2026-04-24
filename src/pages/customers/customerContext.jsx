@@ -12,7 +12,7 @@ const CustomerComponent = ({ children }) => {
   const [allCustomers, setAllCustomers] = useState([]);
   const [accountStatus, setAccountStatus] = useState("");
   const [customer, setCustomer] = useState([]);
-  const [toggleLoading, setToggleLoading] = useState(false);
+  const [toggleLoading, setToggleLoading] = useState(null);
   const [customerErrors,setCustomererror]=useState("")
   const [status,setStatus]=useState("")
 
@@ -67,7 +67,7 @@ const CustomerComponent = ({ children }) => {
   };
   const handleUserstatus = async (id) => {
     try {
-      setToggleLoading(true);
+      setToggleLoading(id);
       const resp = await axiosInstance.patch(`/customers/status/${id}`);
       console.log("const",resp)
       const message = resp?.data?.message;
@@ -78,7 +78,7 @@ const CustomerComponent = ({ children }) => {
     } catch (error) {
       console.log("handleUserstatus.error", error);
     } finally {
-      setToggleLoading(false);
+      setToggleLoading(null);
     }
   };
 
@@ -103,7 +103,8 @@ const CustomerComponent = ({ children }) => {
         handleCustomer,
         handleUserstatus,
         status,setStatus,
-        customerErrors
+        customerErrors,
+        toggleLoading
       }}
     >
       {children}
