@@ -43,6 +43,7 @@ import BookingView from "./pages/bookings/BookingView";
 import ExpertWallet from "./pages/Payouts/PayoutsApperoval";
 import ExpertView from "./pages/experts/ExpertProfileView";
 import Refund from "./pages/Refund/Refund";
+import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
 
 
 function App() {
@@ -98,6 +99,7 @@ function App() {
             <Route path="customers" element={<CustomerList />} />
             <Route path="customers/:id" element={<CustomerDetail />} />
             <Route path="experts" element={<Experts />} />
+               <Route path="experts/update/:id" element={<ExpertProfileUpdate />} />
             <Route path="experts" element={<ExpertList />} />
             <Route path="payouts" element={<ExpertWallet />} />
                <Route path="payouts/:id" element={<ExpertWallet />} />

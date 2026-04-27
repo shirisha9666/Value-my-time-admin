@@ -145,20 +145,20 @@ const BookingComponent = ({ children }) => {
       setStatusLoading(false);
     }
   };
-  useEffect(() => {
-    let fillterDateEnd = filterDate.fillterDateEnd;
-    let fillterDateStart = filterDate.fillterDateStart;
-    handleAllBookings(
-      page,
-      limit,
-      searchInput,
-      status,
-      typeOfConversation,
-      typeOfPayment,
-      fillterDateStart,
-      fillterDateEnd,
-    );
-  }, []);
+  // useEffect(() => {
+  //   let fillterDateEnd = filterDate.fillterDateEnd;
+  //   let fillterDateStart = filterDate.fillterDateStart;
+  //   handleAllBookings(
+  //     page,
+  //     limit,
+  //     searchInput,
+  //     status,
+  //     typeOfConversation,
+  //     typeOfPayment,
+  //     fillterDateStart,
+  //     fillterDateEnd,
+  //   );
+  // }, []);
 
   return (
     <BookingContext.Provider

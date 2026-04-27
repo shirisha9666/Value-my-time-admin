@@ -8,6 +8,7 @@ import {
   Ban,
   MoreHorizontal,
   CircleUser,
+  UserPen,
 } from "lucide-react";
 import Modal from "../components/Modal";
 import AdharPopUp from "./experts/AdharPopUp";
@@ -309,6 +310,13 @@ const Experts = () => {
                         ) : (
                           <Eye size={18} />
                         )}
+                      </button>
+
+                        <button
+                       onClick={() => navigator(`/experts/update/${expert._id}`)}
+                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
+                      >
+                        <UserPen size={18}/>
                       </button>
                       <button
                         onClick={() => {
