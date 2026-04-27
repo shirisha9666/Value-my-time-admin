@@ -1,11 +1,23 @@
 import React, { useState } from "react";
 import {
-  Upload, Plus, Trash2, Mic, Save, ChevronLeft, Building, Link as LinkIcon, DollarSign, Clock, BadgeCheck,
-  Eye
+  Upload,
+  Plus,
+  Trash2,
+  Mic,
+  Save,
+  ChevronLeft,
+  Building,
+  Link as LinkIcon,
+  DollarSign,
+  Clock,
+  BadgeCheck,
+  Eye,
 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import axiosInstance from "../../axios";
 
- function ExpertProfileUpdate() {
+function ExpertProfileUpdate() {
+    const {id}=useParams()
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
@@ -88,7 +100,7 @@ import { useNavigate } from "react-router-dom";
   };
 
   const handleSubmit = async (e) => {
-    console.log("formData",formData)
+    console.log("formData", formData);
     e.preventDefault();
     setLoading(true);
 
@@ -103,13 +115,22 @@ import { useNavigate } from "react-router-dom";
       submission.append("websiteReferalLink", formData.websiteReferalLink);
 
       // Append Nested JSON structures
-      submission.append("consultationFee", JSON.stringify(formData.consultationFee));
+      submission.append(
+        "consultationFee",
+        JSON.stringify(formData.consultationFee),
+      );
       submission.append("experience", JSON.stringify(formData.experience));
       submission.append("myFaqs", JSON.stringify(formData.myFaqs));
 
       // Append flat arrays (some backends accept multiple appends, or JSON)
-      submission.append("Languages", JSON.stringify(formData.Languages.filter((l) => l.trim())));
-      submission.append("HashTags", JSON.stringify(formData.HashTags.filter((h) => h.trim())));
+      submission.append(
+        "Languages",
+        JSON.stringify(formData.Languages.filter((l) => l.trim())),
+      );
+      submission.append(
+        "HashTags",
+        JSON.stringify(formData.HashTags.filter((h) => h.trim())),
+      );
 
       // Append Networks and corresponding profilePics
       const networksPayload = formData.KnowNetworks.map((net) => ({
@@ -125,7 +146,11 @@ import { useNavigate } from "react-router-dom";
         } else {
           // If the backend strictly iterates based on array length and expects elements to line up:
           // it might be necessary to append an empty blob, but we'll try appending naturally.
-          submission.append("profilePic", new Blob([], { type: "application/octet-stream" }), "empty.bin");
+          submission.append(
+            "profilePic",
+            new Blob([], { type: "application/octet-stream" }),
+            "empty.bin",
+          );
         }
       });
 
@@ -133,9 +158,18 @@ import { useNavigate } from "react-router-dom";
         submission.append("voiceIntro", voiceIntro);
       }
 
+      const res = await axiosInstance.patch(
+        `/experts/mobile/expert/profile/update/${id}`,
+        {
+          submission,
+        },
+      );
       // TODO: Use actual API Client
       // const response = await axios.post("/api/expert/updateExpertBio", submission, { headers: { "Content-Type": "multipart/form-data" } });
-      console.log("Submitting form data", Object.fromEntries(submission.entries()));
+      console.log(
+        "Submitting form data",
+        Object.fromEntries(submission.entries()),
+      );
       alert("Profile data prepared for submission. Check console for output.");
     } catch (error) {
       console.error(error);
@@ -145,8 +179,10 @@ import { useNavigate } from "react-router-dom";
     }
   };
 
-  const sectionClasses = "bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6";
-  const inputClasses = "w-full bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-amber-500 focus:border-amber-500 block p-3 transition-colors";
+  const sectionClasses =
+    "bg-white rounded-3xl shadow-sm border border-slate-200 p-6 sm:p-8 space-y-6";
+  const inputClasses =
+    "w-full bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-amber-500 focus:border-amber-500 block p-3 transition-colors";
   const labelClasses = "block mb-2 text-sm font-medium text-slate-700";
 
   return (
@@ -177,14 +213,15 @@ import { useNavigate } from "react-router-dom";
 
       <main className="max-w-4xl mx-auto px-4 py-8 space-y-8">
         <form onSubmit={handleSubmit} className="space-y-8">
-          
           {/* General Bio Section */}
           <section className={sectionClasses}>
             <div className="flex items-center gap-3 border-b border-slate-100 pb-4">
               <BadgeCheck className="w-6 h-6 text-amber-600" />
-              <h2 className="text-xl font-bold text-slate-900">Basic Information</h2>
+              <h2 className="text-xl font-bold text-slate-900">
+                Basic Information
+              </h2>
             </div>
-            
+
             <div className="grid grid-cols-1 gap-6">
               <div>
                 <label className={labelClasses}>Bio</label>
@@ -233,15 +270,24 @@ import { useNavigate } from "react-router-dom";
                   placeholder="https://example.com"
                 />
               </div>
-              
+
               <div>
                 <label className={labelClasses}>Voice Intro</label>
                 <label className="flex items-center justify-center w-full min-h-[8rem] border-2 border-slate-300 border-dashed rounded-2xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
                     <Mic className="w-8 h-8 text-amber-500 mb-3" />
-                    <p className="mb-2 text-sm text-slate-600"><span className="font-semibold text-amber-600">Click to upload</span> an audio intro</p>
+                    <p className="mb-2 text-sm text-slate-600">
+                      <span className="font-semibold text-amber-600">
+                        Click to upload
+                      </span>{" "}
+                      an audio intro
+                    </p>
                     <p className="text-xs text-slate-500">MP3, WAV</p>
-                    {voiceIntro && <p className="mt-3 text-sm font-medium text-amber-700 bg-amber-100 px-3 py-1 rounded-full">{voiceIntro.name}</p>}
+                    {voiceIntro && (
+                      <p className="mt-3 text-sm font-medium text-amber-700 bg-amber-100 px-3 py-1 rounded-full">
+                        {voiceIntro.name}
+                      </p>
+                    )}
                   </div>
                   <input
                     type="file"
@@ -259,7 +305,9 @@ import { useNavigate } from "react-router-dom";
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
               <div className="flex items-center gap-3">
                 <DollarSign className="w-6 h-6 text-amber-600" />
-                <h2 className="text-xl font-bold text-slate-900">Consultation Fees</h2>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Consultation Fees
+                </h2>
               </div>
               <div className="w-48">
                 <select
@@ -276,33 +324,61 @@ import { useNavigate } from "react-router-dom";
             </div>
 
             <div className="space-y-6">
-              {['personMeetPrice', 'videoCallPrice', 'voiceCallPrice'].map((type, idx) => (
-                <div key={type} className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
-                  <h3 className="font-semibold text-slate-800 mb-4 capitalize">{type.replace(/Price/, '').replace(/([A-Z])/g, ' $1').trim()}</h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Price ($/₹)</label>
-                      <input
-                        type="number"
-                        placeholder="e.g. 1500"
-                        value={formData.consultationFee[type].price}
-                        onChange={(e) => handleNestedChange("consultationFee", type, "price", e.target.value)}
-                        className={inputClasses}
-                      />
-                    </div>
-                    <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Duration (Mins)</label>
-                      <input
-                        type="text"
-                        placeholder="e.g. 30 mins"
-                        value={formData.consultationFee[type].duration}
-                        onChange={(e) => handleNestedChange("consultationFee", type, "duration", e.target.value)}
-                        className={inputClasses}
-                      />
+              {["personMeetPrice", "videoCallPrice", "voiceCallPrice"].map(
+                (type, idx) => (
+                  <div
+                    key={type}
+                    className="bg-slate-50 p-5 rounded-2xl border border-slate-200"
+                  >
+                    <h3 className="font-semibold text-slate-800 mb-4 capitalize">
+                      {type
+                        .replace(/Price/, "")
+                        .replace(/([A-Z])/g, " $1")
+                        .trim()}
+                    </h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Price ($/₹)
+                        </label>
+                        <input
+                          type="number"
+                          placeholder="e.g. 1500"
+                          value={formData.consultationFee[type].price}
+                          onChange={(e) =>
+                            handleNestedChange(
+                              "consultationFee",
+                              type,
+                              "price",
+                              e.target.value,
+                            )
+                          }
+                          className={inputClasses}
+                        />
+                      </div>
+                      <div>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Duration (Mins)
+                        </label>
+                        <input
+                          type="text"
+                          placeholder="e.g. 30 mins"
+                          value={formData.consultationFee[type].duration}
+                          onChange={(e) =>
+                            handleNestedChange(
+                              "consultationFee",
+                              type,
+                              "duration",
+                              e.target.value,
+                            )
+                          }
+                          className={inputClasses}
+                        />
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ),
+              )}
             </div>
           </section>
 
@@ -312,7 +388,11 @@ import { useNavigate } from "react-router-dom";
             <section className={sectionClasses}>
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <h2 className="text-xl font-bold text-slate-900">Languages</h2>
-                <button type="button" onClick={() => handleArrayAdd("Languages", "")} className="p-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition">
+                <button
+                  type="button"
+                  onClick={() => handleArrayAdd("Languages", "")}
+                  className="p-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition"
+                >
                   <Plus className="w-5 h-5" />
                 </button>
               </div>
@@ -323,15 +403,23 @@ import { useNavigate } from "react-router-dom";
                       type="text"
                       className={inputClasses}
                       value={lang}
-                      onChange={(e) => handleArrayChange("Languages", idx, e.target.value)}
+                      onChange={(e) =>
+                        handleArrayChange("Languages", idx, e.target.value)
+                      }
                       placeholder="e.g. English"
                     />
-                    <button type="button" onClick={() => handleArrayRemove("Languages", idx)} className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition">
+                    <button
+                      type="button"
+                      onClick={() => handleArrayRemove("Languages", idx)}
+                      className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition"
+                    >
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
                 ))}
-                {formData.Languages.length === 0 && <p className="text-sm text-slate-500">No languages added.</p>}
+                {formData.Languages.length === 0 && (
+                  <p className="text-sm text-slate-500">No languages added.</p>
+                )}
               </div>
             </section>
 
@@ -339,7 +427,11 @@ import { useNavigate } from "react-router-dom";
             <section className={sectionClasses}>
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
                 <h2 className="text-xl font-bold text-slate-900">Hashtags</h2>
-                <button type="button" onClick={() => handleArrayAdd("HashTags", "")} className="p-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition">
+                <button
+                  type="button"
+                  onClick={() => handleArrayAdd("HashTags", "")}
+                  className="p-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition"
+                >
                   <Plus className="w-5 h-5" />
                 </button>
               </div>
@@ -350,15 +442,23 @@ import { useNavigate } from "react-router-dom";
                       type="text"
                       className={inputClasses}
                       value={tag}
-                      onChange={(e) => handleArrayChange("HashTags", idx, e.target.value)}
+                      onChange={(e) =>
+                        handleArrayChange("HashTags", idx, e.target.value)
+                      }
                       placeholder="e.g. #diamondgrading"
                     />
-                    <button type="button" onClick={() => handleArrayRemove("HashTags", idx)} className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition">
+                    <button
+                      type="button"
+                      onClick={() => handleArrayRemove("HashTags", idx)}
+                      className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition"
+                    >
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
                 ))}
-                {formData.HashTags.length === 0 && <p className="text-sm text-slate-500">No hashtags added.</p>}
+                {formData.HashTags.length === 0 && (
+                  <p className="text-sm text-slate-500">No hashtags added.</p>
+                )}
               </div>
             </section>
           </div>
@@ -370,49 +470,97 @@ import { useNavigate } from "react-router-dom";
                 <Building className="w-6 h-6 text-amber-600" />
                 <h2 className="text-xl font-bold text-slate-900">Experience</h2>
               </div>
-              <button type="button" onClick={() => handleArrayAdd("experience", { company: "", designation: "", description: "" })} className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800">
+              <button
+                type="button"
+                onClick={() =>
+                  handleArrayAdd("experience", {
+                    company: "",
+                    designation: "",
+                    description: "",
+                  })
+                }
+                className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800"
+              >
                 <Plus className="w-4 h-4" /> Add Experience
               </button>
             </div>
 
             <div className="space-y-6">
               {formData.experience.map((exp, idx) => (
-                <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200 relative">
-                  <button type="button" onClick={() => handleArrayRemove("experience", idx)} className="absolute top-4 right-4 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition">
+                <div
+                  key={idx}
+                  className="bg-slate-50 p-5 rounded-2xl border border-slate-200 relative"
+                >
+                  <button
+                    type="button"
+                    onClick={() => handleArrayRemove("experience", idx)}
+                    className="absolute top-4 right-4 p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition"
+                  >
                     <Trash2 className="w-4 h-4" />
                   </button>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-2">
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Company Name</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                        Company Name
+                      </label>
                       <input
                         type="text"
                         value={exp.company}
-                        onChange={(e) => handleObjectArrayChange("experience", idx, "company", e.target.value)}
+                        onChange={(e) =>
+                          handleObjectArrayChange(
+                            "experience",
+                            idx,
+                            "company",
+                            e.target.value,
+                          )
+                        }
                         className={inputClasses}
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Designation</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                        Designation
+                      </label>
                       <input
                         type="text"
                         value={exp.designation}
-                        onChange={(e) => handleObjectArrayChange("experience", idx, "designation", e.target.value)}
+                        onChange={(e) =>
+                          handleObjectArrayChange(
+                            "experience",
+                            idx,
+                            "designation",
+                            e.target.value,
+                          )
+                        }
                         className={inputClasses}
                       />
                     </div>
                     <div className="md:col-span-2">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Description</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                        Description
+                      </label>
                       <textarea
                         rows={2}
                         value={exp.description}
-                        onChange={(e) => handleObjectArrayChange("experience", idx, "description", e.target.value)}
+                        onChange={(e) =>
+                          handleObjectArrayChange(
+                            "experience",
+                            idx,
+                            "description",
+                            e.target.value,
+                          )
+                        }
                         className={inputClasses}
                       />
                     </div>
                   </div>
                 </div>
               ))}
-              {formData.experience.length === 0 && <p className="text-sm text-slate-500 text-center py-4">No working experience provided.</p>}
+              {formData.experience.length === 0 && (
+                <p className="text-sm text-slate-500 text-center py-4">
+                  No working experience provided.
+                </p>
+              )}
             </div>
           </section>
 
@@ -420,44 +568,79 @@ import { useNavigate } from "react-router-dom";
           <section className={sectionClasses}>
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
               <h2 className="text-xl font-bold text-slate-900">Custom FAQs</h2>
-              <button type="button" onClick={() => handleArrayAdd("myFaqs", { question: "", answer: "" })} className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800">
+              <button
+                type="button"
+                onClick={() =>
+                  handleArrayAdd("myFaqs", { question: "", answer: "" })
+                }
+                className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800"
+              >
                 <Plus className="w-4 h-4" /> Add FAQ
               </button>
             </div>
 
             <div className="space-y-4">
               {formData.myFaqs.map((faq, idx) => (
-                <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <div
+                  key={idx}
+                  className="bg-slate-50 p-5 rounded-2xl border border-slate-200"
+                >
                   <div className="flex justify-between items-start gap-4 mb-4">
                     <div className="flex-1 space-y-4">
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Question</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Question
+                        </label>
                         <input
                           type="text"
                           value={faq.question}
-                          onChange={(e) => handleObjectArrayChange("myFaqs", idx, "question", e.target.value)}
+                          onChange={(e) =>
+                            handleObjectArrayChange(
+                              "myFaqs",
+                              idx,
+                              "question",
+                              e.target.value,
+                            )
+                          }
                           className={inputClasses}
                           placeholder="e.g. What is included in diamond grading?"
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Answer</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Answer
+                        </label>
                         <textarea
                           rows={2}
                           value={faq.answer}
-                          onChange={(e) => handleObjectArrayChange("myFaqs", idx, "answer", e.target.value)}
+                          onChange={(e) =>
+                            handleObjectArrayChange(
+                              "myFaqs",
+                              idx,
+                              "answer",
+                              e.target.value,
+                            )
+                          }
                           className={inputClasses}
                           placeholder="Provide the answer here..."
                         />
                       </div>
                     </div>
-                    <button type="button" onClick={() => handleArrayRemove("myFaqs", idx)} className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition mt-5">
+                    <button
+                      type="button"
+                      onClick={() => handleArrayRemove("myFaqs", idx)}
+                      className="p-2 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition mt-5"
+                    >
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
                 </div>
               ))}
-              {formData.myFaqs.length === 0 && <p className="text-sm text-slate-500 text-center py-4">No FAQs added.</p>}
+              {formData.myFaqs.length === 0 && (
+                <p className="text-sm text-slate-500 text-center py-4">
+                  No FAQs added.
+                </p>
+              )}
             </div>
           </section>
 
@@ -466,35 +649,68 @@ import { useNavigate } from "react-router-dom";
             <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
               <div className="flex items-center gap-3">
                 <Eye className="w-6 h-6 text-amber-600" />
-                <h2 className="text-xl font-bold text-slate-900">Social & Known Networks</h2>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Social & Known Networks
+                </h2>
               </div>
-              <button type="button" onClick={() => handleArrayAdd("KnowNetworks", { platform: "", link: "", _rawFile: null })} className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800">
+              <button
+                type="button"
+                onClick={() =>
+                  handleArrayAdd("KnowNetworks", {
+                    platform: "",
+                    link: "",
+                    _rawFile: null,
+                  })
+                }
+                className="flex items-center gap-1 text-sm font-medium text-amber-600 hover:text-amber-800"
+              >
                 <Plus className="w-4 h-4" /> Add Network
               </button>
             </div>
 
             <div className="space-y-6">
               {formData.KnowNetworks.map((net, idx) => (
-                <div key={idx} className="bg-slate-50 p-5 rounded-2xl border border-slate-200">
+                <div
+                  key={idx}
+                  className="bg-slate-50 p-5 rounded-2xl border border-slate-200"
+                >
                   <div className="flex flex-col md:flex-row gap-6">
                     {/* Left: Fields */}
                     <div className="flex-1 space-y-4">
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Platform Name</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Platform Name
+                        </label>
                         <input
                           type="text"
                           value={net.platform}
-                          onChange={(e) => handleObjectArrayChange("KnowNetworks", idx, "platform", e.target.value)}
+                          onChange={(e) =>
+                            handleObjectArrayChange(
+                              "KnowNetworks",
+                              idx,
+                              "platform",
+                              e.target.value,
+                            )
+                          }
                           className={inputClasses}
                           placeholder="e.g. LinkedIn, Instagram"
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Profile Link</label>
+                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                          Profile Link
+                        </label>
                         <input
                           type="url"
                           value={net.link}
-                          onChange={(e) => handleObjectArrayChange("KnowNetworks", idx, "link", e.target.value)}
+                          onChange={(e) =>
+                            handleObjectArrayChange(
+                              "KnowNetworks",
+                              idx,
+                              "link",
+                              e.target.value,
+                            )
+                          }
                           className={inputClasses}
                           placeholder="https://"
                         />
@@ -503,37 +719,56 @@ import { useNavigate } from "react-router-dom";
 
                     {/* Right: Picture Upload */}
                     <div className="w-full md:w-48">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">Profile Picture</label>
+                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+                        Profile Picture
+                      </label>
                       <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-slate-300 border-dashed rounded-2xl cursor-pointer hover:bg-slate-100 transition overflow-hidden bg-white">
                         {net._rawFile ? (
                           <div className="flex flex-col items-center w-full p-2 text-center h-full justify-center">
-                             <img src={URL.createObjectURL(net._rawFile)} className="h-12 w-12 rounded-full object-cover mb-2" alt="Preview"/>
-                             <p className="text-xs truncate w-full px-2">{net._rawFile.name}</p>
+                            <img
+                              src={URL.createObjectURL(net._rawFile)}
+                              className="h-12 w-12 rounded-full object-cover mb-2"
+                              alt="Preview"
+                            />
+                            <p className="text-xs truncate w-full px-2">
+                              {net._rawFile.name}
+                            </p>
                           </div>
                         ) : (
                           <div className="flex flex-col items-center justify-center space-y-2">
-                             <Upload className="w-6 h-6 text-slate-400" />
-                             <span className="text-xs font-medium text-slate-500">Upload Pic</span>
+                            <Upload className="w-6 h-6 text-slate-400" />
+                            <span className="text-xs font-medium text-slate-500">
+                              Upload Pic
+                            </span>
                           </div>
                         )}
                         <input
                           type="file"
                           className="hidden"
                           accept="image/*"
-                          onChange={(e) => handleNetworkFileChange(idx, e.target.files[0])}
+                          onChange={(e) =>
+                            handleNetworkFileChange(idx, e.target.files[0])
+                          }
                         />
                       </label>
                     </div>
-                    
-                    <button type="button" onClick={() => handleArrayRemove("KnowNetworks", idx)} className="mt-8 p-3 text-slate-400 h-fit hover:text-red-500 hover:bg-red-50 rounded-xl transition">
+
+                    <button
+                      type="button"
+                      onClick={() => handleArrayRemove("KnowNetworks", idx)}
+                      className="mt-8 p-3 text-slate-400 h-fit hover:text-red-500 hover:bg-red-50 rounded-xl transition"
+                    >
                       <Trash2 className="w-5 h-5" />
                     </button>
                   </div>
                 </div>
               ))}
-              {formData.KnowNetworks.length === 0 && <p className="text-sm text-slate-500 text-center py-4">No networks added.</p>}
+              {formData.KnowNetworks.length === 0 && (
+                <p className="text-sm text-slate-500 text-center py-4">
+                  No networks added.
+                </p>
+              )}
             </div>
-            
           </section>
 
           {/* Submit Action */}
@@ -553,5 +788,4 @@ import { useNavigate } from "react-router-dom";
   );
 }
 
-
-export default ExpertProfileUpdate
+export default ExpertProfileUpdate;
