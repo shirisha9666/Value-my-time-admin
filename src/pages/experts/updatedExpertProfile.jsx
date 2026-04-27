@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import {
   Upload,
   Plus,
@@ -15,16 +15,19 @@ import {
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import axiosInstance from "../../axios";
+import { ExpertContext } from "./expertsContext";
 
 function ExpertProfileUpdate() {
-    const {id}=useParams()
+  const { id } = useParams();
+  const { expertView, handleAllExpertview, ratingData, score } =
+    useContext(ExpertContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
   // Form State
   const [formData, setFormData] = useState({
     bio: "",
-    consultationType: "Both", // Virtual, In-Person, Both
+    consultationType: "", // Virtual, In-Person, Both
     consultationFee: {
       personMeetPrice: { price: "", duration: "" },
       videoCallPrice: { price: "", duration: "" },
@@ -160,9 +163,7 @@ function ExpertProfileUpdate() {
 
       const res = await axiosInstance.patch(
         `/experts/mobile/expert/profile/update/${id}`,
-        {
-          submission,
-        },
+        submission, // ✅ CORRECT
       );
       // TODO: Use actual API Client
       // const response = await axios.post("/api/expert/updateExpertBio", submission, { headers: { "Content-Type": "multipart/form-data" } });
@@ -185,6 +186,37 @@ function ExpertProfileUpdate() {
     "w-full bg-slate-50 border border-slate-200 text-slate-900 text-sm rounded-xl focus:ring-amber-500 focus:border-amber-500 block p-3 transition-colors";
   const labelClasses = "block mb-2 text-sm font-medium text-slate-700";
 
+  useEffect(() => {
+    handleAllExpertview(id);
+  }, []);
+
+  useEffect(() => {
+    const details = expertView?.expertProfileId;
+    if (details) {
+      setFormData({
+        bio: details.bio || "",
+        consultationType: details.consultationType || "",
+        consultationFee: details.consultationFee || {
+          personMeetPrice: { price: "", duration: "" },
+          videoCallPrice: { price: "", duration: "" },
+          voiceCallPrice: { price: "", duration: "" },
+        },
+        KnowNetworks: (details.KnowNetworks || []).map((net) => ({
+          ...net,
+          _rawFile: null,
+        })),
+        experience: details.experience || [],
+        Languages: details.Languages?.length ? details.Languages : [""],
+        myFaqs: details.myFaqs || [],
+        HashTags: details.HashTags?.length ? details.HashTags : [""],
+        foundationName: details.foundationName || "",
+        description: details.description || "",
+        websiteReferalLink: details.websiteReferalLink || "",
+      });
+    }
+  }, [expertView]);
+
+  console.log("expertView", expertView);
   return (
     <div className="min-h-screen bg-slate-50 pb-20 font-sans">
       {/* Header */}
@@ -316,9 +348,11 @@ function ExpertProfileUpdate() {
                   onChange={handleChange}
                   className={inputClasses}
                 >
-                  <option value="Both">Both (Virtual & In-Person)</option>
-                  <option value="Virtual">Virtual Only</option>
-                  <option value="In-Person">In-Person Only</option>
+                  <option value="" disabled>Select Type</option>
+                  <option value="Paid">Paid</option>
+                  <option value="Free">Free</option>
+                  <option value="Charity">Charity</option>
+                  <option value="NGO">NGO</option>
                 </select>
               </div>
             </div>
