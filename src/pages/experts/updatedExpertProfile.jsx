@@ -151,8 +151,10 @@ function ExpertProfileUpdate() {
 
       // Append Networks and corresponding profilePics
       const networksPayload = formData.KnowNetworks.map((net) => ({
-        platform: net.platform,
-        link: net.link,
+        name: net.name,
+        url: net.url,
+        Designation: net.Designation,
+        profilePic: net.profilePic,
       }));
       submission.append("KnowNetworks", JSON.stringify(networksPayload));
 
