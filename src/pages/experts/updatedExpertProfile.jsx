@@ -108,7 +108,7 @@ function ExpertProfileUpdate() {
   const handleNetworkFileChange = (index, file) => {
     setFormData((prev) => {
       const newArray = [...prev.KnowNetworks];
-      newArray[index] = { ...newArray[index], _rawFile: file };
+      newArray[index] = {...newArray[index], _rawFile: file };
       return { ...prev, KnowNetworks: newArray };
     });
   };
@@ -156,6 +156,7 @@ function ExpertProfileUpdate() {
         Designation: net.Designation,
         profilePic: net.profilePic,
       }));
+      console.log("networksPayload",networksPayload)
       submission.append("KnowNetworks", JSON.stringify(networksPayload));
 
       // Append files matching network indices
