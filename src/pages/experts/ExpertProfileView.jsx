@@ -16,6 +16,7 @@ import {
   Pencil,
   Check,
   X,
+  Camera,
 } from "lucide-react";
 import { ExpertContext } from "./expertsContext";
 import { useNavigate, useParams } from "react-router-dom";
@@ -29,7 +30,27 @@ export default function ExpertView() {
   const [editingName, setEditingName] = useState(false);
   const [nameValue, setNameValue] = useState("");
   const [nameLoading, setNameLoading] = useState(false);
+  const [profilePicLoading, setProfilePicLoading] = useState(false);
   let navigation=useNavigate()
+
+  const handleProfilePicUpdate = async (file) => {
+    if (!file) return;
+    setProfilePicLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("profilePicture", file);
+      await axiosInstance.patch(
+        `/experts/mobile/expert/profilepic/update/${id}`,
+        formData,
+      );
+      await handleAllExpertview(id);
+      toast.success("Profile picture updated successfully");
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to update profile picture");
+    } finally {
+      setProfilePicLoading(false);
+    }
+  };
 
   const handleNameUpdate = async () => {
     if (!nameValue.trim()) return;
@@ -255,13 +276,27 @@ export default function ExpertView() {
             <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden sticky top-24">
               <div className="h-32 bg-gradient-to-r from-amber-700 to-amber-500"></div>
               <div className="px-6 pb-6 relative">
-                <div className="w-32 h-32 rounded-full border-4 border-white bg-slate-200 mx-auto -mt-16 overflow-hidden relative z-1 shadow-md">
+                <label className="w-32 h-32 rounded-full border-4 border-white bg-slate-200 mx-auto -mt-16 overflow-hidden relative z-1 shadow-md block cursor-pointer group">
                   <img
                     src={expertView?.profilePicture?.url}
                     alt={expertView?.name}
                     className="w-full h-full object-cover"
                   />
-                </div>
+                  <div className="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity rounded-full">
+                    {profilePicLoading ? (
+                      <div className="w-6 h-6 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                    ) : (
+                      <Camera className="w-6 h-6 text-white" />
+                    )}
+                  </div>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    disabled={profilePicLoading}
+                    onChange={(e) => handleProfilePicUpdate(e.target.files[0])}
+                  />
+                </label>
 
                 <div className="text-center mt-4 mb-6">
                   {editingName ? (
