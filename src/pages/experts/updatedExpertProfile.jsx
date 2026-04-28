@@ -159,18 +159,10 @@ function ExpertProfileUpdate() {
       console.log("networksPayload",networksPayload)
       submission.append("KnowNetworks", JSON.stringify(networksPayload));
 
-      // Append files matching network indices
+      // Append only real profile pic files
       formData.KnowNetworks.forEach((net) => {
         if (net._rawFile) {
           submission.append("profilePic", net._rawFile);
-        } else {
-          // If the backend strictly iterates based on array length and expects elements to line up:
-          // it might be necessary to append an empty blob, but we'll try appending naturally.
-          submission.append(
-            "profilePic",
-            new Blob([], { type: "application/octet-stream" }),
-            "empty.bin",
-          );
         }
       });
 
@@ -182,7 +174,7 @@ function ExpertProfileUpdate() {
         `/experts/mobile/expert/profile/update/${id}`,
         submission, // ✅ CORRECT
       );
-      await handleAllExpertview(id);
+      // await handleAllExpertview(id);
       await handleAllExperts(selectedPage, limit, tagname);
       toast.success("Profile Updated Successfully");
       navigate(`/experts/view/${id}`);
@@ -753,7 +745,8 @@ function ExpertProfileUpdate() {
                     url: "",
                     name: "",
                     Designation: "",
-                    profilePic: { url: "", public_id: "" },
+                    profilePic:"",
+                    // profilePic: { url: "", public_id: "" },
                     _rawFile: null,
                   })
                 }

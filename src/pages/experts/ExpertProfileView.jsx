@@ -11,14 +11,16 @@ import {
   Video,
   Shield,
   Clock,
+  UserPen,
 } from "lucide-react";
 import { ExpertContext } from "./expertsContext";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 
 export default function ExpertView() {
   const [expert, setExpert] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  let navigation=useNavigate()
   const { expertView, handleAllExpertview, ratingData, score } =
     useContext(ExpertContext);
   const { id } = useParams();
@@ -102,6 +104,7 @@ export default function ExpertView() {
   }
 
   let details = expertView?.expertProfileId;
+  console.log("expertView",expertView)
  
   const getProfileCompletion = () => {
     let completed = 0;
@@ -138,18 +141,34 @@ export default function ExpertView() {
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Header/Nav */}
-      <header className="bg-white sticky top-0 z-10 border-b border-slate-200">
-        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-          <button className="p-2 -ml-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors flex items-center gap-2">
-            <ChevronLeft className="w-5 h-5" />
-            <span className="font-medium hidden sm:inline">Back</span>
-          </button>
-          <div className="font-semibold text-slate-900 absolute left-1/2 -translate-x-1/2">
-            Expert Profile
-          </div>
-          <div className="w-10"></div> {/* Spacer for centering */}
-        </div>
-      </header>
+     <header className="bg-white sticky top-0 z-10 border-b border-slate-200">
+  <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+    
+    {/* Left: Back button */}
+    <button
+      onClick={() => navigation("/experts")}
+      className="p-2 -ml-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors flex items-center gap-2"
+    >
+      <ChevronLeft className="w-5 h-5" />
+      <span className="font-medium hidden sm:inline">Back</span>
+    </button>
+
+    {/* Center: Title */}
+    <div className="font-semibold text-slate-900 absolute left-1/2 -translate-x-1/2">
+      Expert Profile
+    </div>
+
+    {/* Right: Edit button */}
+    <button
+      onClick={() => navigation(`/experts/update/${details.userId}`)}
+      className="flex items-center gap-2 text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-2 rounded-lg transition-colors text-sm font-medium"
+    >
+      <UserPen size={16} />
+      <span className="hidden sm:inline">Edit Profile</span>
+    </button>
+
+  </div>
+</header>
 
       <main className="max-w-5xl mx-auto px-4 py-8">
         {/* Profile Completion Banner */}
