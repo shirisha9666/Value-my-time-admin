@@ -21,7 +21,7 @@ import toast from "react-hot-toast";
 
 function ExpertProfileUpdate() {
   const { id } = useParams();
-  const { expertView, handleAllExpertview, ratingData, score } =
+  const { expertView, handleAllExpertview, ratingData, score,selectedPage, limit, tagname,handleAllExperts  } =
     useContext(ExpertContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
@@ -173,6 +173,7 @@ function ExpertProfileUpdate() {
         submission, // ✅ CORRECT
       );
       await handleAllExpertview(id);
+       await handleAllExperts(selectedPage, limit, tagname);
       toast.success("Profile Updated Successfully");
       navigate(`/experts/view/${id}`);
     } catch (error) {
