@@ -540,24 +540,7 @@ export default function ExpertView() {
               </section>
             </div>
 
-            {/* HashTags */}
-            {/* {details?.HashTags?.length > 0 && (
-              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
-                <h3 className="text-lg font-bold text-slate-900 mb-4">
-                  HashTags
-                </h3>
-                <div className="flex flex-wrap gap-2">
-                  {details.HashTags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="bg-amber-50 text-amber-800 border border-amber-100 text-sm font-medium px-3 py-1.5 rounded-lg"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
-              </section>
-            )} */}
+        
 
             {/* Known Networks */}
             {details?.KnowNetworks?.length > 0 && (
