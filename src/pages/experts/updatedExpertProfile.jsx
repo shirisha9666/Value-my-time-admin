@@ -12,10 +12,12 @@ import {
   Clock,
   BadgeCheck,
   Eye,
+  MapPin,
 } from "lucide-react";
 import { useNavigate, useParams } from "react-router-dom";
 import axiosInstance from "../../axios";
 import { ExpertContext } from "./expertsContext";
+import toast from "react-hot-toast";
 
 function ExpertProfileUpdate() {
   const { id } = useParams();
@@ -38,6 +40,7 @@ function ExpertProfileUpdate() {
     Languages: [""],
     myFaqs: [],
     HashTags: [""],
+    Location: [""],
     foundationName: "",
     description: "",
     websiteReferalLink: "",
@@ -103,7 +106,7 @@ function ExpertProfileUpdate() {
   };
 
   const handleSubmit = async (e) => {
-    console.log("formData", formData);
+  
     e.preventDefault();
     setLoading(true);
 
@@ -115,6 +118,10 @@ function ExpertProfileUpdate() {
       submission.append("consultationType", formData.consultationType);
       submission.append("foundationName", formData.foundationName);
       submission.append("description", formData.description);
+      submission.append(
+        "Location",
+        JSON.stringify(formData.Location.filter((l) => l.trim())),
+      );
       submission.append("websiteReferalLink", formData.websiteReferalLink);
 
       // Append Nested JSON structures
@@ -165,13 +172,9 @@ function ExpertProfileUpdate() {
         `/experts/mobile/expert/profile/update/${id}`,
         submission, // ✅ CORRECT
       );
-      // TODO: Use actual API Client
-      // const response = await axios.post("/api/expert/updateExpertBio", submission, { headers: { "Content-Type": "multipart/form-data" } });
-      console.log(
-        "Submitting form data",
-        Object.fromEntries(submission.entries()),
-      );
-      alert("Profile data prepared for submission. Check console for output.");
+      await handleAllExpertview(id);
+      toast.success("Profile Updated Successfully");
+      navigate(`/experts/view/${id}`);
     } catch (error) {
       console.error(error);
       alert("Failed to submit");
@@ -209,6 +212,7 @@ function ExpertProfileUpdate() {
         Languages: details.Languages?.length ? details.Languages : [""],
         myFaqs: details.myFaqs || [],
         HashTags: details.HashTags?.length ? details.HashTags : [""],
+        Location: details.Location?.length ? details.Location : [""],
         foundationName: details.foundationName || "",
         description: details.description || "",
         websiteReferalLink: details.websiteReferalLink || "",
@@ -348,7 +352,9 @@ function ExpertProfileUpdate() {
                   onChange={handleChange}
                   className={inputClasses}
                 >
-                  <option value="" disabled>Select Type</option>
+                  <option value="" disabled>
+                    Select Type
+                  </option>
                   <option value="Paid">Paid</option>
                   <option value="Free">Free</option>
                   <option value="Charity">Charity</option>
@@ -417,7 +423,7 @@ function ExpertProfileUpdate() {
           </section>
 
           {/* Arrays Data Section */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Languages */}
             <section className={sectionClasses}>
               <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
@@ -492,6 +498,48 @@ function ExpertProfileUpdate() {
                 ))}
                 {formData.HashTags.length === 0 && (
                   <p className="text-sm text-slate-500">No hashtags added.</p>
+                )}
+              </div>
+            </section>
+
+            {/* Location */}
+            <section className={sectionClasses}>
+              <div className="flex items-center justify-between border-b border-slate-100 pb-4 mb-4">
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-amber-600" />
+                  <h2 className="text-xl font-bold text-slate-900">Location</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleArrayAdd("Location", "")}
+                  className="p-2 bg-amber-50 text-amber-600 rounded-full hover:bg-amber-100 transition"
+                >
+                  <Plus className="w-5 h-5" />
+                </button>
+              </div>
+              <div className="space-y-3">
+                {formData.Location.map((loc, idx) => (
+                  <div key={idx} className="flex gap-2">
+                    <input
+                      type="text"
+                      className={inputClasses}
+                      value={loc}
+                      onChange={(e) =>
+                        handleArrayChange("Location", idx, e.target.value)
+                      }
+                      placeholder="e.g. New York, USA"
+                    />
+                    <button
+                      type="button"
+                      onClick={() => handleArrayRemove("Location", idx)}
+                      className="p-3 text-red-500 hover:bg-red-50 rounded-xl transition"
+                    >
+                      <Trash2 className="w-5 h-5" />
+                    </button>
+                  </div>
+                ))}
+                {formData.Location.length === 0 && (
+                  <p className="text-sm text-slate-500">No locations added.</p>
                 )}
               </div>
             </section>
