@@ -21,8 +21,16 @@ import toast from "react-hot-toast";
 
 function ExpertProfileUpdate() {
   const { id } = useParams();
-  const { expertView, handleAllExpertview, ratingData, score,selectedPage, limit, tagname,handleAllExperts  } =
-    useContext(ExpertContext);
+  const {
+    expertView,
+    handleAllExpertview,
+    ratingData,
+    score,
+    selectedPage,
+    limit,
+    tagname,
+    handleAllExperts,
+  } = useContext(ExpertContext);
   const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
 
@@ -106,7 +114,6 @@ function ExpertProfileUpdate() {
   };
 
   const handleSubmit = async (e) => {
-  
     e.preventDefault();
     setLoading(true);
 
@@ -173,7 +180,7 @@ function ExpertProfileUpdate() {
         submission, // ✅ CORRECT
       );
       await handleAllExpertview(id);
-       await handleAllExperts(selectedPage, limit, tagname);
+      await handleAllExperts(selectedPage, limit, tagname);
       toast.success("Profile Updated Successfully");
       navigate(`/experts/view/${id}`);
     } catch (error) {
@@ -308,7 +315,7 @@ function ExpertProfileUpdate() {
                 />
               </div>
 
-              <div>
+              {/* <div>
                 <label className={labelClasses}>Voice Intro</label>
                 <label className="flex items-center justify-center w-full min-h-[8rem] border-2 border-slate-300 border-dashed rounded-2xl cursor-pointer bg-slate-50 hover:bg-slate-100 transition-colors">
                   <div className="flex flex-col items-center justify-center pt-5 pb-6">
@@ -333,7 +340,7 @@ function ExpertProfileUpdate() {
                     onChange={(e) => setVoiceIntro(e.target.files[0])}
                   />
                 </label>
-              </div>
+              </div> */}
             </div>
           </section>
 
@@ -740,8 +747,10 @@ function ExpertProfileUpdate() {
                 type="button"
                 onClick={() =>
                   handleArrayAdd("KnowNetworks", {
-                    platform: "",
-                    link: "",
+                    url: "",
+                    name: "",
+                    Designation: "",
+                    profilePic: { url: "", public_id: "" },
                     _rawFile: null,
                   })
                 }
@@ -751,107 +760,137 @@ function ExpertProfileUpdate() {
               </button>
             </div>
 
-            <div className="space-y-6">
-              {formData.KnowNetworks.map((net, idx) => (
-                <div
-                  key={idx}
-                  className="bg-slate-50 p-5 rounded-2xl border border-slate-200"
-                >
-                  <div className="flex flex-col md:flex-row gap-6">
-                    {/* Left: Fields */}
-                    <div className="flex-1 space-y-4">
-                      <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
-                          Platform Name
-                        </label>
-                        <input
-                          type="text"
-                          value={net.platform}
-                          onChange={(e) =>
-                            handleObjectArrayChange(
-                              "KnowNetworks",
-                              idx,
-                              "platform",
-                              e.target.value,
-                            )
-                          }
-                          className={inputClasses}
-                          placeholder="e.g. LinkedIn, Instagram"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
-                          Profile Link
-                        </label>
-                        <input
-                          type="url"
-                          value={net.link}
-                          onChange={(e) =>
-                            handleObjectArrayChange(
-                              "KnowNetworks",
-                              idx,
-                              "link",
-                              e.target.value,
-                            )
-                          }
-                          className={inputClasses}
-                          placeholder="https://"
-                        />
-                      </div>
-                    </div>
+      <div className="space-y-6">
+  {formData.KnowNetworks.map((net, idx) => (
+    <div
+      key={idx}
+      className="bg-slate-50 p-5 rounded-2xl border border-slate-200"
+    >
+      <div className="flex flex-col md:flex-row gap-6">
+        {/* Left: Fields */}
+        <div className="flex-1 space-y-4">
+          <div>
+            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+              Platform Name
+            </label>
+            <input
+              type="text"
+              value={net.name}
+              onChange={(e) =>
+                handleObjectArrayChange(
+                  "KnowNetworks",
+                  idx,
+                  "name",           // ✅ was "platform"
+                  e.target.value,
+                )
+              }
+              className={inputClasses}
+              placeholder="e.g. LinkedIn, Instagram"
+            />
+          </div>
 
-                    {/* Right: Picture Upload */}
-                    <div className="w-full md:w-48">
-                      <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
-                        Profile Picture
-                      </label>
-                      <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-slate-300 border-dashed rounded-2xl cursor-pointer hover:bg-slate-100 transition overflow-hidden bg-white">
-                        {net._rawFile ? (
-                          <div className="flex flex-col items-center w-full p-2 text-center h-full justify-center">
-                            <img
-                              src={URL.createObjectURL(net._rawFile)}
-                              className="h-12 w-12 rounded-full object-cover mb-2"
-                              alt="Preview"
-                            />
-                            <p className="text-xs truncate w-full px-2">
-                              {net._rawFile.name}
-                            </p>
-                          </div>
-                        ) : (
-                          <div className="flex flex-col items-center justify-center space-y-2">
-                            <Upload className="w-6 h-6 text-slate-400" />
-                            <span className="text-xs font-medium text-slate-500">
-                              Upload Pic
-                            </span>
-                          </div>
-                        )}
-                        <input
-                          type="file"
-                          className="hidden"
-                          accept="image/*"
-                          onChange={(e) =>
-                            handleNetworkFileChange(idx, e.target.files[0])
-                          }
-                        />
-                      </label>
-                    </div>
+          <div>
+            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+              Profile Link
+            </label>
+            <input
+              type="url"
+              value={net.url}
+              onChange={(e) =>
+                handleObjectArrayChange(
+                  "KnowNetworks",
+                  idx,
+                  "url",            // ✅ was "link"
+                  e.target.value,
+                )
+              }
+              className={inputClasses}
+              placeholder="https://"
+            />
+          </div>
 
-                    <button
-                      type="button"
-                      onClick={() => handleArrayRemove("KnowNetworks", idx)}
-                      className="mt-8 p-3 text-slate-400 h-fit hover:text-red-500 hover:bg-red-50 rounded-xl transition"
-                    >
-                      <Trash2 className="w-5 h-5" />
-                    </button>
-                  </div>
-                </div>
-              ))}
-              {formData.KnowNetworks.length === 0 && (
-                <p className="text-sm text-slate-500 text-center py-4">
-                  No networks added.
+          <div>
+            <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+              Designation
+            </label>
+            <input
+              type="text"
+              value={net.Designation}
+              onChange={(e) =>
+                handleObjectArrayChange(
+                  "KnowNetworks",
+                  idx,
+                  "Designation",    // ✅ new field added
+                  e.target.value,
+                )
+              }
+              className={inputClasses}
+              placeholder="e.g. CEO, Software Engineer"
+            />
+          </div>
+        </div>
+
+        {/* Right: Picture Upload */}
+        <div className="w-full md:w-48">
+          <label className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1 block">
+            Profile Picture
+          </label>
+          <label className="flex flex-col items-center justify-center w-full h-28 border-2 border-slate-300 border-dashed rounded-2xl cursor-pointer hover:bg-slate-100 transition overflow-hidden bg-white">
+            {net._rawFile ? (
+              <div className="flex flex-col items-center w-full p-2 text-center h-full justify-center">
+                <img
+                  src={URL.createObjectURL(net._rawFile)}
+                  className="h-12 w-12 rounded-full object-cover mb-2"
+                  alt="Preview"
+                />
+                <p className="text-xs truncate w-full px-2">
+                  {net._rawFile.name}
                 </p>
-              )}
-            </div>
+              </div>
+            ) : net.profilePic?.url ? (   // ✅ show existing image from backend
+              <div className="flex flex-col items-center w-full p-2 text-center h-full justify-center">
+                <img
+                  src={net.profilePic.url}
+                  className="h-12 w-12 rounded-full object-cover mb-2"
+                  alt="Profile"
+                />
+              </div>
+            ) : (
+              <div className="flex flex-col items-center justify-center space-y-2">
+                <Upload className="w-6 h-6 text-slate-400" />
+                <span className="text-xs font-medium text-slate-500">
+                  Upload Pic
+                </span>
+              </div>
+            )}
+            <input
+              type="file"
+              className="hidden"
+              accept="image/*"
+              onChange={(e) =>
+                handleNetworkFileChange(idx, e.target.files[0])
+              }
+            />
+          </label>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => handleArrayRemove("KnowNetworks", idx)}
+          className="mt-8 p-3 text-slate-400 h-fit hover:text-red-500 hover:bg-red-50 rounded-xl transition"
+        >
+          <Trash2 className="w-5 h-5" />
+        </button>
+      </div>
+    </div>
+  ))}
+
+  {formData.KnowNetworks.length === 0 && (
+    <p className="text-sm text-slate-500 text-center py-4">
+      No networks added.
+    </p>
+  )}
+</div>
           </section>
 
           {/* Submit Action */}
