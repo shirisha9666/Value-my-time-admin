@@ -32,6 +32,7 @@ export default function ExpertView() {
   const [nameLoading, setNameLoading] = useState(false);
   const [profilePicLoading, setProfilePicLoading] = useState(false);
   let navigation=useNavigate()
+  const {selectedPage, limit, tagname,handleAllExperts}=useContext(ExpertContext)
 
   const handleProfilePicUpdate = async (file) => {
     if (!file) return;
@@ -65,6 +66,7 @@ export default function ExpertView() {
       await handleAllExpertview(id);
       toast.success("Name updated successfully");
       setEditingName(false);
+            await handleAllExperts(selectedPage, limit, tagname);
     } catch (error) {
       toast.error(error?.response?.data?.message || "Failed to update name");
     } finally {
