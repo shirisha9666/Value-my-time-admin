@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import api from '../../api/axiosInstance';
 import toast from 'react-hot-toast';
+import axiosInstance from '../../api/axiosInstance';
 
 // Dummy Settings Data for Testing
 const DUMMY_SETTINGS = {
@@ -73,7 +74,7 @@ const Settings = () => {
                     setLoading(false);
                 }, 500);
             } else {
-                const response = await api.get('/admin/settings');
+                const response = await axiosInstance.get('/api/admin/settings');
                 if (response.data.success) {
                     setSettings(response.data.data);
                 }

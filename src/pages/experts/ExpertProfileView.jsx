@@ -644,6 +644,32 @@ export default function ExpertView() {
 
         
 
+            {/* FAQs */}
+            {details?.myFaqs?.length > 0 && (
+              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">
+                  Frequently Asked Questions
+                </h3>
+                <div className="space-y-3">
+                  {details.myFaqs.map((faq, index) => (
+                    <div
+                      key={faq._id || index}
+                      className="bg-slate-50 rounded-2xl p-4 border border-slate-100"
+                    >
+                      <p className="font-semibold text-slate-800">
+                        Q: {faq.question}
+                      </p>
+                      {faq.answer && (
+                        <p className="text-slate-600 text-sm mt-2">
+                          A: {faq.answer}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Known Networks */}
             {details?.KnowNetworks?.length > 0 && (
               <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
