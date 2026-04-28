@@ -12,6 +12,7 @@ import {
   Shield,
   Clock,
   UserPen,
+  ExternalLink,
 } from "lucide-react";
 import { ExpertContext } from "./expertsContext";
 import { useNavigate, useParams } from "react-router-dom";
@@ -511,9 +512,96 @@ export default function ExpertView() {
                       )}
                     </div>
                   </li>
+
+                  {/* HashTags */}
+                  <li>
+                    <span className="block text-sm text-slate-500 mb-2">
+                      HashTags
+                    </span>
+
+                    <div className="flex flex-wrap gap-2">
+                      {details?.HashTags?.length > 0 ? (
+                        details.HashTags.map((tag, index) => (
+                          <span
+                            key={index}
+                            className="bg-amber-50 text-amber-800 border border-amber-100 text-sm font-medium px-3 py-1.5 rounded-lg"
+                          >
+                            #{tag}
+                          </span>
+                        ))
+                      ) : (
+                        <span className="text-slate-500 text-sm">
+                          No hashtags available
+                        </span>
+                      )}
+                    </div>
+                  </li>
                 </ul>
               </section>
             </div>
+
+            {/* HashTags */}
+            {/* {details?.HashTags?.length > 0 && (
+              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">
+                  HashTags
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {details.HashTags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="bg-amber-50 text-amber-800 border border-amber-100 text-sm font-medium px-3 py-1.5 rounded-lg"
+                    >
+                      #{tag}
+                    </span>
+                  ))}
+                </div>
+              </section>
+            )} */}
+
+            {/* Known Networks */}
+            {details?.KnowNetworks?.length > 0 && (
+              <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <h3 className="text-lg font-bold text-slate-900 mb-4">
+                  Known Networks
+                </h3>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {details.KnowNetworks.map((network) => (
+                    <a
+                      key={network._id}
+                      href={network.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50 transition-colors"
+                    >
+                      <div className="w-12 h-12 rounded-full overflow-hidden bg-slate-200 flex-shrink-0">
+                        {network.profilePic?.url ? (
+                          <img
+                            src={network.profilePic.url}
+                            alt={network.name}
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex items-center justify-center bg-amber-100 text-amber-700 font-bold text-lg">
+                            {network.name?.charAt(0)?.toUpperCase()}
+                          </div>
+                        )}
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold text-slate-900 truncate">
+                          {network.name}
+                        </p>
+                        <p className="text-sm text-slate-500 truncate">
+                          {network.Designation}
+                        </p>
+                      </div>
+                      <ExternalLink className="w-4 h-4 text-amber-500 flex-shrink-0" />
+                    </a>
+                  ))}
+                </div>
+              </section>
+            )}
+
           </div>
         </div>
       </main>
