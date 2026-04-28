@@ -13,15 +13,43 @@ import {
   Clock,
   UserPen,
   ExternalLink,
+  Pencil,
+  Check,
+  X,
 } from "lucide-react";
 import { ExpertContext } from "./expertsContext";
 import { useNavigate, useParams } from "react-router-dom";
+import axiosInstance from "../../axios";
+import toast from "react-hot-toast";
 
 export default function ExpertView() {
   const [expert, setExpert] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [editingName, setEditingName] = useState(false);
+  const [nameValue, setNameValue] = useState("");
+  const [nameLoading, setNameLoading] = useState(false);
   let navigation=useNavigate()
+
+  const handleNameUpdate = async () => {
+    if (!nameValue.trim()) return;
+    setNameLoading(true);
+    try {
+      const formData = new FormData();
+      formData.append("name", nameValue.trim());
+      await axiosInstance.patch(
+        `/experts/mobile/expert/profilepic/update/${id}`,
+        formData,
+      );
+      await handleAllExpertview(id);
+      toast.success("Name updated successfully");
+      setEditingName(false);
+    } catch (error) {
+      toast.error(error?.response?.data?.message || "Failed to update name");
+    } finally {
+      setNameLoading(false);
+    }
+  };
   const { expertView, handleAllExpertview, ratingData, score } =
     useContext(ExpertContext);
   const { id } = useParams();
@@ -236,9 +264,46 @@ export default function ExpertView() {
                 </div>
 
                 <div className="text-center mt-4 mb-6">
-                  <h1 className="text-2xl font-bold text-slate-900">
-                    {expertView?.name}
-                  </h1>
+                  {editingName ? (
+                    <div className="flex items-center justify-center gap-2 mb-1">
+                      <input
+                        type="text"
+                        value={nameValue}
+                        onChange={(e) => setNameValue(e.target.value)}
+                        onKeyDown={(e) => e.key === "Enter" && handleNameUpdate()}
+                        autoFocus
+                        className="text-center text-lg font-bold border border-slate-300 rounded-lg px-3 py-1 w-44 focus:outline-none focus:border-amber-500"
+                      />
+                      <button
+                        onClick={handleNameUpdate}
+                        disabled={nameLoading}
+                        className="p-1.5 bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition disabled:opacity-60"
+                      >
+                        <Check className="w-4 h-4" />
+                      </button>
+                      <button
+                        onClick={() => setEditingName(false)}
+                        className="p-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg transition"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  ) : (
+                    <div className="flex items-center justify-center gap-2">
+                      <h1 className="text-2xl font-bold text-slate-900">
+                        {expertView?.name}
+                      </h1>
+                      <button
+                        onClick={() => {
+                          setNameValue(expertView?.name || "");
+                          setEditingName(true);
+                        }}
+                        className="p-1 text-slate-400 hover:text-amber-600 transition"
+                      >
+                        <Pencil className="w-4 h-4" />
+                      </button>
+                    </div>
+                  )}
                   <p className="text-amber-700 font-medium mt-1">
                     {details?.experience[0]?.designation}
                   </p>
