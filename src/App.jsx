@@ -89,6 +89,9 @@ function App() {
             }
           />
 
+          {/* Public share view — no auth, no layout */}
+          <Route path="/experts/app/view/:id" element={<ShareView />} />
+
           {/* Protected Dashboard Routes (Redirect to Login if not logged in) */}
           <Route
             path="/"
@@ -112,8 +115,6 @@ function App() {
             <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />
              <Route path="experts/add" element={<AddExpert />} />
                   <Route path="experts/view/:id" element={<ExpertView />} />
-                   <Route path="experts/app/view/:id" element={<ShareView />} />
-                  
             <Route path="bookings" element={<BookingList />} />
              <Route path="bookings/view/:id" element={<BookingView />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />
