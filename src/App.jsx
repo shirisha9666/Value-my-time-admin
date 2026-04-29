@@ -45,6 +45,7 @@ import ExpertWallet from "./pages/Payouts/PayoutsApperoval";
 import ExpertView from "./pages/experts/ExpertProfileView";
 import Refund from "./pages/Refund/Refund";
 import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
+import ShareView from "./pages/experts/ShareExpertProfile";
 
 
 function App() {
@@ -111,6 +112,8 @@ function App() {
             <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />
              <Route path="experts/add" element={<AddExpert />} />
                   <Route path="experts/view/:id" element={<ExpertView />} />
+                   <Route path="experts/app/view/:id" element={<ShareView />} />
+                  
             <Route path="bookings" element={<BookingList />} />
              <Route path="bookings/view/:id" element={<BookingView />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />
