@@ -33,6 +33,7 @@ import AdminUserDetail from "./pages/admin/AdminUserDetail";
 import ProtectedRoute from "./components/ProtectedRoute";
 import PublicRoute from "./components/PublicRoute";
 import { AuthProvider } from "./context/AuthContext";
+import { BrandingProvider } from "./context/BrandingContext";
 import BookingChatUI from "./pages/bookings/BookingChat";
 import Payouts from "./pages/Payouts/Payouts";
 import Reports from "./pages/Reports/Reports";
@@ -49,6 +50,7 @@ import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
 function App() {
   return (
     <AuthProvider>
+      <BrandingProvider>
       <Router>
         <Toaster position="top-right" />
         <Routes>
@@ -128,6 +130,7 @@ function App() {
           </Route>
         </Routes>
       </Router>
+      </BrandingProvider>
     </AuthProvider>
   );
 }

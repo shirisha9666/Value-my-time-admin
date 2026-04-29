@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { Upload, X, Image as ImageIcon, CheckCircle2, Loader2, RefreshCw } from "lucide-react";
 import axiosInstance from "../../axios";
 import toast from "react-hot-toast";
+import { useBranding } from "../../context/BrandingContext";
 
 const LogoUploadCard = ({ title, description, fieldName, existingUrl, onSaved }) => {
   const [dragActive, setDragActive] = useState(false);
@@ -179,27 +180,10 @@ const LogoUploadCard = ({ title, description, fieldName, existingUrl, onSaved })
 };
 
 export default function SettingsForm() {
-  const [settings, setSettings] = useState(null);
-  const [fetchLoading, setFetchLoading] = useState(true);
-
-  useEffect(() => {
-    const fetchSettings = async () => {
-      try {
-        const res = await axiosInstance.get("/admin/settings/app");
-        // handle both { data: { ... } } and { ... } response shapes
-        const data = res.data?.data || res.data;
-        setSettings(data);
-      } catch {
-        // no settings exist yet — cards will show the upload zone
-      } finally {
-        setFetchLoading(false);
-      }
-    };
-    fetchSettings();
-  }, []);
+  const { branding, loading: fetchLoading, updateBranding } = useBranding();
 
   const handleSaved = (updatedData) => {
-    setSettings(updatedData);
+    updateBranding(updatedData);
   };
 
   return (
@@ -235,14 +219,14 @@ export default function SettingsForm() {
               title="Application Logo"
               description="Used for app icon, splash screen, and main identity. Square format recommended."
               fieldName="applogo"
-              existingUrl={settings?.AppLogo?.url}
+              existingUrl={branding?.AppLogo?.url}
               onSaved={handleSaved}
             />
             <LogoUploadCard
               title="Header Logo"
               description="Displayed on the top navigation bar. Horizontal format recommended."
               fieldName="headerLogo"
-              existingUrl={settings?.headerLogo?.url}
+              existingUrl={branding?.headerLogo?.url}
               onSaved={handleSaved}
             />
           </div>

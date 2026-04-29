@@ -19,10 +19,13 @@ import {
   ClipboardMinus,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import { useBranding } from "../context/BrandingContext";
 import logo from "../assets/logo-valuemytime.png";
 
 const Sidebar = ({ isOpen, toggleSidebar }) => {
   const { user } = useAuth();
+  const { appLogoUrl, loading: brandingLoading } = useBranding();
+  const displayLogo = appLogoUrl || logo;
   const menuItems = [
     { name: "Dashboard", icon: LayoutDashboard, path: "/" },
     { name: "Customers", icon: Users, path: "/customers" },
@@ -58,8 +61,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       >
         <div className="flex h-20 items-center justify-between px-8 border-b border-slate-200/60">
           <div className="flex items-center gap-3">
-            {logo ? (
-              <img src={logo} alt="Value My Time" className=" " width={500} />
+            {brandingLoading ? (
+              <div className="h-8 w-32 rounded-lg bg-slate-200 animate-pulse" />
+            ) : displayLogo ? (
+              <img src={displayLogo} alt="Value My Time" className=" " width={500} />
             ) : (
               <>
                 <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-indigo-500 to-purple-600 flex items-center justify-center">
