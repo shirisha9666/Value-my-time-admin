@@ -12,6 +12,7 @@ import {
   Mail,
   Phone,
   MapPin,
+  ChartBar,
 } from "lucide-react";
 import axiosInstance from "../../api/axiosInstance";
 import toast from "react-hot-toast";
@@ -20,6 +21,7 @@ import { CustomerContext } from "./customerContext";
 import ReactPaginate from "react-paginate";
 import { exportToExcel } from "../../config/ExcelDownload";
 import { SimpleSpinner } from "../Loading";
+import { IndivusualChatContext } from "../IndivusualChat/IndivusualChatContext";
 
 // Dummy customer data
 
@@ -38,6 +40,9 @@ const CustomerList = () => {
     customerErrors,
     toggleLoading,
   } = useContext(CustomerContext);
+  const { chatloading, handleBookingChat, userChat, chatError } = useContext(
+    IndivusualChatContext,
+  );
   let customers = allCustomers?.data;
   const navigate = useNavigate();
 
@@ -247,6 +252,16 @@ const CustomerList = () => {
                     </td>
                     <td className="px-6 py-4">
                       <div className="flex items-center gap-2">
+                        <button
+                          onClick={async () => {
+                            await handleBookingChat(customer?._id);
+                            navigate(`/chat/user/${customer?._id}`);
+                          }}
+                          className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
+                          title="View Details"
+                        >
+                          <ChartBar size={18} />
+                        </button>
                         <button
                           onClick={() =>
                             navigate(`/customers/${customer?._id}`)

@@ -46,6 +46,8 @@ import ExpertView from "./pages/experts/ExpertProfileView";
 import Refund from "./pages/Refund/Refund";
 import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
 import ShareView from "./pages/experts/ShareExpertProfile";
+import Notifications from "./pages/Notifications/Notifications";
+import IndivusualChat from "./pages/IndivusualChat/IndivusualChat";
 
 
 function App() {
@@ -110,6 +112,7 @@ function App() {
             <Route path="payouts" element={<ExpertWallet />} />
                <Route path="payouts/:id" element={<ExpertWallet />} />
             <Route path="reports" element={<Reports />} />
+            <Route path="notifications" element={<Notifications />} />
 
             <Route path="experts/:id" element={<ExpertDetail />} />
             <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />
@@ -129,6 +132,7 @@ function App() {
             <Route path="admins/:id" element={<AdminUserDetail />} />
             <Route path="profile" element={<Profile />} />
             <Route path="change-password" element={<ChangePassword />} />
+                <Route path="chat/user/:id" element={<IndivusualChat />} />
             {/* Redirect unknown routes to dashboard */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

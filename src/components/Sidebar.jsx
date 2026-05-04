@@ -17,6 +17,7 @@ import {
   Link,
   BanknoteArrowDown,
   ClipboardMinus,
+  Bell,
 } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { useBranding } from "../context/BrandingContext";
@@ -38,6 +39,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { name: "Payouts", icon: BanknoteArrowDown, path: "/payouts" },
 
     { name: "Reports", icon: ClipboardMinus, path: "/reports" },
+    { name: "Notifications", icon: Bell, path: "/notifications" },
 
     // { name: 'Admin Users', icon: UserCheck, path: '/admins' },
     { name: "Settings", icon: Settings, path: "/settings" },

@@ -297,9 +297,9 @@ const BookingList = () => {
             className="px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
           >
             <option value="">All Types</option>
-            <option value="Audio">Audio</option>
-            <option value="Video">Video</option>
-            <option value="In_Person">Personal</option>
+            <option value="Audio">Audio Call</option>
+            <option value="Video">Video Call</option>
+            <option value="In_Person">In-Person Meeting</option>
           </select>
 
           {/* Payment Status Filter */}

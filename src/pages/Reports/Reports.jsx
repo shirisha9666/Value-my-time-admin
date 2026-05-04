@@ -10,7 +10,18 @@ import {
   ArrowDownRight,
   XCircle,
   Star,
+  Building2,
+  Mic,
 } from "lucide-react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+} from "recharts";
 import axiosInstance from "../../axios";
 import { LargerSpinner, SimpleSpinner } from "../Loading";
 import { useNavigate } from "react-router-dom";
@@ -60,6 +71,39 @@ const getStatusStyle = (status) => {
     default:
       return "bg-gray-100   text-gray-700   ring-gray-600/20";
   }
+};
+
+const formatDateLabel = (raw) => {
+  if (!raw) return "";
+  const d = new Date(raw);
+  if (isNaN(d.getTime())) return String(raw);
+  return d.toLocaleDateString("en-US", { month: "short", day: "numeric" });
+};
+
+const VolumeTooltip = ({ active, payload, label }) => {
+  if (!active || !payload?.length) return null;
+  return (
+    <div className="bg-gray-900 text-white text-xs px-3 py-2.5 rounded-xl shadow-xl min-w-[150px] border border-white/10">
+      <p className="font-semibold text-white/60 mb-2 text-[11px] uppercase tracking-wide">
+        {label}
+      </p>
+      {payload.map((p) => (
+        <div
+          key={p.dataKey}
+          className="flex items-center justify-between gap-4 py-0.5"
+        >
+          <div className="flex items-center gap-1.5">
+            <span
+              className="w-2 h-2 rounded-full shrink-0"
+              style={{ background: p.color }}
+            />
+            <span className="text-white/80">{p.name}</span>
+          </div>
+          <span className="font-bold">{p.value}</span>
+        </div>
+      ))}
+    </div>
+  );
 };
 
 // ── Component ─────────────────────────────────────────────────────────────────
@@ -221,17 +265,16 @@ export default function Reports() {
   ];
 
   // ── Chart helpers ─────────────────────────────────────────────
-  const maxVal = Math.max(
-    1,
-    ...volumeData.map(
-      (d) =>
-        safeNum(d.video ?? d.videoCall ?? d.Video ?? 0) +
-        safeNum(d.store ?? d.inStore ?? d.Store ?? d.InStore ?? 0),
-    ),
-  );
-  // clamp 0–100 so bars never overflow their container
-  const pct = (v) =>
-    Math.min(100, Math.max(0, Math.round((safeNum(v) / maxVal) * 100)));
+  const chartData = volumeData.map((d) => ({
+    date: formatDateLabel(d.label ?? d.date ?? d._id ?? ""),
+    audio: safeNum(d.audio ?? d.audioCall ?? d.Audio ?? d.voice ?? d.voiceCall ?? d.Voice ?? 0),
+    video: safeNum(d.video ?? d.videoCall ?? d.Video ?? 0),
+    inPerson: safeNum(d.store ?? d.inStore ?? d.Store ?? d.InStore ?? d.person ?? d.inPerson ?? d.InPerson ?? 0),
+  }));
+  const totalAudio = chartData.reduce((s, d) => s + d.audio, 0);
+  const totalVideo = chartData.reduce((s, d) => s + d.video, 0);
+  const totalInPerson = chartData.reduce((s, d) => s + d.inPerson, 0);
+  const totalAll = totalAudio + totalVideo + totalInPerson;
 
   // ── Render ────────────────────────────────────────────────────
   return (
@@ -327,153 +370,159 @@ export default function Reports() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.4, duration: 0.5 }}
-            className="lg:col-span-2 rounded-2xl bg-white border border-gray-100 shadow-sm p-6"
+            className="lg:col-span-2 rounded-2xl bg-white border border-gray-100 shadow-sm overflow-hidden"
           >
-            <div className="flex items-center justify-between mb-6">
+            {/* Card header */}
+            <div className="px-6 pt-6 pb-5 flex items-start justify-between flex-wrap gap-3 border-b border-gray-50">
               <div>
                 <h2 className="text-lg font-bold text-gray-900">
                   Consultation Volume
                 </h2>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-gray-500 mt-0.5">
                   Daily bookings over the selected period
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className="flex items-center gap-1.5 text-xs text-gray-600 font-medium">
-                  <div className="w-3 h-3 rounded-full bg-indigo-500"></div>{" "}
+              <div className="flex items-center gap-3 shrink-0 flex-wrap justify-end">
+                <span className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                  <span className="w-2.5 h-2.5 rounded-full bg-amber-400 inline-block" />
+                  Audio Call
+                </span>
+                <span className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                  <span className="w-2.5 h-2.5 rounded-full bg-indigo-500 inline-block" />
                   Video Call
                 </span>
-                <span className="flex items-center gap-1.5 text-xs text-gray-600 font-medium ml-3">
-                  <div className="w-3 h-3 rounded-full bg-blue-300"></div>{" "}
-                  In-Store
+                <span className="flex items-center gap-1.5 text-xs font-medium text-gray-500">
+                  <span className="w-2.5 h-2.5 rounded-full bg-violet-400 inline-block" />
+                  In-Person
                 </span>
               </div>
             </div>
 
-            {volumeLoading ? (
-              <div className="h-72 flex items-center justify-center">
-                <LargerSpinner />
+            {/* Summary stat cards */}
+            {!volumeLoading && totalAll > 0 && (
+              <div className="px-6 py-4 grid grid-cols-3 gap-3 border-b border-gray-50 bg-gray-50/40">
+                {/* Audio Call */}
+                <div className="rounded-xl bg-white border border-amber-100 px-3 py-3 flex items-center gap-2.5 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-amber-400 flex items-center justify-center shrink-0 shadow-sm shadow-amber-100">
+                    <Mic className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-amber-500 font-semibold uppercase tracking-wider">
+                      Audio Call
+                    </p>
+                    <p className="text-xl font-bold text-gray-900 leading-tight">
+                      {totalAudio}
+                    </p>
+                  </div>
+                  <span className="ml-auto text-xs font-bold text-amber-500 bg-amber-50 border border-amber-100 px-2 py-0.5 rounded-full shrink-0">
+                    {totalAll ? Math.round((totalAudio / totalAll) * 100) : 0}%
+                  </span>
+                </div>
+                {/* Video Call */}
+                <div className="rounded-xl bg-white border border-indigo-100 px-3 py-3 flex items-center gap-2.5 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-indigo-500 flex items-center justify-center shrink-0 shadow-sm shadow-indigo-200">
+                    <Video className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-indigo-400 font-semibold uppercase tracking-wider">
+                      Video Call
+                    </p>
+                    <p className="text-xl font-bold text-gray-900 leading-tight">
+                      {totalVideo}
+                    </p>
+                  </div>
+                  <span className="ml-auto text-xs font-bold text-indigo-500 bg-indigo-50 border border-indigo-100 px-2 py-0.5 rounded-full shrink-0">
+                    {totalAll ? Math.round((totalVideo / totalAll) * 100) : 0}%
+                  </span>
+                </div>
+                {/* In-Person Meeting */}
+                <div className="rounded-xl bg-white border border-violet-100 px-3 py-3 flex items-center gap-2.5 shadow-sm">
+                  <div className="w-9 h-9 rounded-xl bg-violet-400 flex items-center justify-center shrink-0 shadow-sm shadow-violet-200">
+                    <Building2 className="w-4 h-4 text-white" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[10px] text-violet-400 font-semibold uppercase tracking-wider">
+                      In-Person
+                    </p>
+                    <p className="text-xl font-bold text-gray-900 leading-tight">
+                      {totalInPerson}
+                    </p>
+                  </div>
+                  <span className="ml-auto text-xs font-bold text-violet-500 bg-violet-50 border border-violet-100 px-2 py-0.5 rounded-full shrink-0">
+                    {totalAll ? Math.round((totalInPerson / totalAll) * 100) : 0}%
+                  </span>
+                </div>
               </div>
-            ) : (
-              <>
-                {/* Chart area — overflow-hidden keeps bars inside the box */}
-                <div className="h-72 w-full flex items-end gap-2 px-2 pb-4 border-b border-gray-100 relative overflow-hidden">
-                  {/* Y-axis */}
-                  <div className="absolute left-0 top-0 bottom-4 w-8 flex flex-col justify-between text-[10px] text-gray-400 font-medium py-2">
-                    <span>{maxVal}</span>
-                    <span>{Math.round(maxVal * 0.75)}</span>
-                    <span>{Math.round(maxVal * 0.5)}</span>
-                    <span>{Math.round(maxVal * 0.25)}</span>
-                    <span>0</span>
-                  </div>
-                  {/* Grid lines */}
-                  <div className="absolute left-8 right-0 top-0 bottom-4 flex flex-col justify-between py-2 pointer-events-none">
-                    {[0, 1, 2, 3].map((i) => (
-                      <div
-                        key={i}
-                        className="w-full border-t border-gray-100 border-dashed"
-                      />
-                    ))}
-                  </div>
-                  {/* Bars */}
-                  <div className="ml-8 w-full h-full flex items-end justify-between gap-1 sm:gap-3 pt-4 cursor-pointer">
-                    {volumeData.length > 0
-                      ? volumeData.map((d, i) => {
-                          const videoVal = safeNum(
-                            d.video ?? d.videoCall ?? d.Video ?? 0,
-                          );
-                          const storeVal = safeNum(
-                            d.store ?? d.inStore ?? d.Store ?? d.InStore ?? 0,
-                          );
-                          return (
-                            <div
-                              key={i}
-                              className="w-full flex items-end justify-center h-full gap-0.5 sm:gap-1 group"
-                            >
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${pct(videoVal)}%` }}
-                                transition={{
-                                  duration: 1,
-                                  delay: 0.5 + i * 0.05,
-                                  type: "spring",
-                                }}
-                                className="w-full bg-indigo-500 rounded-t-sm group-hover:bg-indigo-600 transition-colors relative"
-                              >
-                                <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap shadow-lg pointer-events-none z-50">
-                                  {videoVal} Video
-                                </div>
-                              </motion.div>
-                              <motion.div
-                                initial={{ height: 0 }}
-                                animate={{ height: `${pct(storeVal)}%` }}
-                                transition={{
-                                  duration: 1,
-                                  delay: 0.6 + i * 0.05,
-                                  type: "spring",
-                                }}
-                                className="w-full bg-blue-300 rounded-t-sm group-hover:bg-blue-400 transition-colors relative"
-                              >
-                                <div className="opacity-0 group-hover:opacity-100 transition-opacity absolute -top-8 left-1/2 -translate-x-1/2 bg-gray-900 text-white text-[10px] py-1 px-2 rounded whitespace-nowrap shadow-lg pointer-events-none z-50">
-                                  {storeVal} Store
-                                </div>
-                              </motion.div>
-                            </div>
-                          );
-                        })
-                      : // Fallback skeleton bars while we wait for data shape to be confirmed
-                        [45, 60, 35, 80, 55, 90, 75, 50, 65, 40].map((v, i) => (
-                          <div
-                            key={i}
-                            className="w-full flex items-end justify-center h-full gap-0.5 sm:gap-1"
-                          >
-                            <div
-                              style={{ height: `${v}%` }}
-                              className="w-full bg-indigo-200 rounded-t-sm"
-                            />
-                            <div
-                              style={{ height: `${Math.round(v * 0.5)}%` }}
-                              className="w-full bg-blue-100 rounded-t-sm"
-                            />
-                          </div>
-                        ))}
-                  </div>
-                </div>
-
-                {/* X-axis labels */}
-                <div className="ml-8 w-full flex justify-between pt-3 text-[10px] sm:text-xs text-gray-400 font-medium px-2">
-                  {volumeData.length > 0
-                    ? volumeData
-                        .filter(
-                          (_, i) =>
-                            i %
-                              Math.max(1, Math.floor(volumeData.length / 7)) ===
-                            0,
-                        )
-                        .map((d, i) => (
-                          <span key={i}>
-                            {d.label ?? d.date ?? d._id ?? ""}
-                          </span>
-                        ))
-                    : [
-                        "Mar 1",
-                        "Mar 4",
-                        "Mar 7",
-                        "Mar 10",
-                        "Mar 13",
-                        "Mar 16",
-                        "Mar 19",
-                      ].map((l, i) => (
-                        <span
-                          key={i}
-                          className={i % 2 !== 0 ? "hidden sm:inline" : ""}
-                        >
-                          {l}
-                        </span>
-                      ))}
-                </div>
-              </>
             )}
+
+            {/* Chart area */}
+            <div className="px-4 pb-6 pt-5">
+              {volumeLoading ? (
+                <div className="h-[260px] flex items-center justify-center">
+                  <LargerSpinner />
+                </div>
+              ) : chartData.length === 0 ? (
+                <div className="h-[260px] flex flex-col items-center justify-center gap-3 text-gray-400">
+                  <div className="w-14 h-14 rounded-full bg-gray-100 flex items-center justify-center">
+                    <CalendarDays className="w-7 h-7 text-gray-300" />
+                  </div>
+                  <p className="text-sm font-medium">
+                    No booking data for this period
+                  </p>
+                </div>
+              ) : (
+                <ResponsiveContainer width="100%" height={260}>
+                  <BarChart
+                    data={chartData}
+                    barGap={6}
+                    barCategoryGap="42%"
+                    margin={{ top: 4, right: 8, left: -10, bottom: 0 }}
+                  >
+                    <defs>
+                      <linearGradient id="audioGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#f59e0b" />
+                        <stop offset="100%" stopColor="#fcd34d" stopOpacity={0.85} />
+                      </linearGradient>
+                      <linearGradient id="videoGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#6366f1" />
+                        <stop offset="100%" stopColor="#818cf8" stopOpacity={0.85} />
+                      </linearGradient>
+                      <linearGradient id="inPersonGradient" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stopColor="#a78bfa" />
+                        <stop offset="100%" stopColor="#c4b5fd" stopOpacity={0.85} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid
+                      vertical={false}
+                      stroke="#f1f5f9"
+                      strokeDasharray="4 4"
+                    />
+                    <XAxis
+                      dataKey="date"
+                      tick={{ fontSize: 11, fill: "#94a3b8", fontWeight: 500 }}
+                      axisLine={false}
+                      tickLine={false}
+                      tickMargin={10}
+                    />
+                    <YAxis
+                      allowDecimals={false}
+                      tick={{ fontSize: 11, fill: "#94a3b8", fontWeight: 500 }}
+                      axisLine={false}
+                      tickLine={false}
+                      tickMargin={6}
+                      width={28}
+                    />
+                    <Tooltip
+                      content={<VolumeTooltip />}
+                      cursor={{ fill: "#f8fafc", rx: 6, ry: 6 }}
+                    />
+                    <Bar dataKey="audio" name="Audio Call" fill="url(#audioGradient)" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                    <Bar dataKey="video" name="Video Call" fill="url(#videoGradient)" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                    <Bar dataKey="inPerson" name="In-Person Meeting" fill="url(#inPersonGradient)" radius={[6, 6, 0, 0]} maxBarSize={36} />
+                  </BarChart>
+                </ResponsiveContainer>
+              )}
+            </div>
           </motion.div>
 
           {/* Top Experts */}

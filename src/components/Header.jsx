@@ -1,13 +1,32 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Menu, Search, Bell, User, Loader, LogOut, Settings, ChevronDown, Key } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import axiosInstance from '../axios';
 
 const Header = ({ toggleSidebar }) => {
     const { user, logout } = useAuth();
     const [profileOpen, setProfileOpen] = useState(false);
+    const [unreadCount, setUnreadCount] = useState(0);
     const navigate = useNavigate();
     const dropdownRef = useRef(null);
+
+    const fetchUnreadCount = useCallback(async () => {
+        try {
+            const resp = await axiosInstance.get('/notifications/all');
+            // API response shape: { message: "...", result: [...] }
+            const raw = resp?.data?.result ?? resp?.data?.data ?? resp?.data ?? [];
+            const list = Array.isArray(raw) ? raw : [];
+            const count = list.filter(n => !n.isRead && !n.read).length;
+            setUnreadCount(count);
+        } catch {
+            // silent — bell still shows without badge
+        }
+    }, []);
+
+    useEffect(() => {
+        if (user) fetchUnreadCount();
+    }, [user, fetchUnreadCount]);
 
     const handleLogout = () => {
         logout();
@@ -59,11 +78,22 @@ const Header = ({ toggleSidebar }) => {
                 </div>
 
                 <div className="ml-4 flex items-center gap-2 sm:gap-4">
-                    {/* <button className="p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all relative">
+                    <button
+                        onClick={() => {
+                            setUnreadCount(0); // reset badge immediately on click
+                            navigate('/notifications');
+                        }}
+                        className="p-2.5 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-full transition-all relative"
+                        title="Notifications"
+                    >
                         <span className="sr-only">View notifications</span>
                         <Bell size={20} />
-                        <span className="absolute top-2 right-2.5 h-2 w-2 rounded-full bg-rose-500 ring-2 ring-white animate-pulse"></span>
-                    </button> */}
+                        {unreadCount > 0 && (
+                            <span className="absolute top-1.5 right-1.5 flex h-4 min-w-[16px] px-1 items-center justify-center rounded-full bg-rose-500 ring-2 ring-white text-[9px] font-bold text-white leading-none">
+                                {unreadCount > 9 ? '9+' : unreadCount}
+                            </span>
+                        )}
+                    </button>
 
                     <div className="hidden lg:block lg:h-6 lg:w-px lg:bg-slate-200" aria-hidden="true" />
 
