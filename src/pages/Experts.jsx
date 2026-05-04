@@ -9,6 +9,7 @@ import {
   MoreHorizontal,
   CircleUser,
   UserPen,
+  MessageSquareShare,
 } from "lucide-react";
 import Modal from "../components/Modal";
 import AdharPopUp from "./experts/AdharPopUp";
@@ -147,7 +148,6 @@ const Experts = () => {
       console.log("error", error);
     } finally {
       setExpertViewLoading(null);
-   
     }
   };
 
@@ -280,13 +280,20 @@ const Experts = () => {
                     center"
                     >
                       <button
+                        onClick={() => {
+                          navigator(`/chat/${expert?.name}/${expert?._id}`);
+                        }}
+                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
+                      >
+                        <MessageSquareShare size={18} />
+                      </button>
+                      <button
                         onClick={async () => {
                           await handleExpertClick(expert._id);
                           navigator(`/experts/view/${expert._id}`);
                         }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
-                   
                         {expertviewLoading === expert._id ? (
                           <SimpleSpinner />
                         ) : (
@@ -312,11 +319,13 @@ const Experts = () => {
                         )}
                       </button>
 
-                        <button
-                       onClick={() => navigator(`/experts/update/${expert._id}`)}
+                      <button
+                        onClick={() =>
+                          navigator(`/experts/update/${expert._id}`)
+                        }
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 m-2 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
-                        <UserPen size={18}/>
+                        <UserPen size={18} />
                       </button>
                       <button
                         onClick={() => {

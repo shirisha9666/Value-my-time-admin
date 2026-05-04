@@ -4,6 +4,7 @@ import { useParams } from "react-router-dom";
 import axiosInstance from "../../axios";
 import toast from "react-hot-toast";
 import { useAuth } from "../../context/AuthContext";
+import { LargerSpinner, SimpleSpinner } from "../Loading";
 
 const IndivusualChat = () => {
   const [newMessage, setNewMessage] = useState("");
@@ -12,7 +13,7 @@ const IndivusualChat = () => {
   const { chatloading, handleBookingChat, userChat, chatError } = useContext(
     IndivusualChatContext,
   );
-    const { user } = useAuth();
+  const { user } = useAuth();
   const { id, name } = useParams();
   const [messages, setMessages] = useState([
     {
@@ -71,8 +72,6 @@ const IndivusualChat = () => {
     }
   };
 
-  console.log("user",user?.profilePicture?.url)
-
   return (
     <div className="flex h-[calc(100vh-4rem)] bg-gray-50 antialiased text-gray-800">
       <div className="flex flex-row h-full w-full overflow-x-hidden">
@@ -98,118 +97,81 @@ const IndivusualChat = () => {
             </div>
 
             {/* Chat Messages */}
-            {/* <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
+
+            <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
               <div className="flex flex-col gap-y-4">
-                {userChat.map((message) => (
-                  <div
-                    key={message.id}
-                    className={`flex items-end ${
-                      message?.senderId?.role === "admin"
-                        ? "justify-end"
-                        : "justify-start"
-                    }`}
-                  >
-                    {["user", "expert"].includes(message?.receiverId?.role) && (
-                      <div className="flex-shrink-0 mr-3">
-                        <img
-                          src={message?.receiverId?.profilePicture?.url}
-                          alt="Avatar"
-                          className="w-8 h-8 rounded-full"
-                        />
-                      </div>
-                    )}
+                {chatloading ? (
+                  <div className="text-center text-gray-500">
+                    <LargerSpinner />
+                  </div>
+                ) : userChat.length === 0 ? (
+                  <div className="text-center text-gray-400">
+                    No messages found
+                  </div>
+                ) : (
+                  userChat.map((message) => (
                     <div
-                      className={`flex flex-col space-y-1 text-sm max-w-md mx-2 ${
+                      key={message.id}
+                      className={`flex items-end ${
                         message?.senderId?.role === "admin"
-                          ? "items-end"
-                          : "items-start"
+                          ? "justify-end"
+                          : "justify-start"
                       }`}
                     >
+                      {/* LEFT SIDE */}
+                      {message?.senderId?.role !== "admin" && (
+                        <div className="flex-shrink-0 mr-3">
+                          <img
+                            src={
+                              message?.senderId?.profilePicture?.url ||
+                              "/default-avatar.png"
+                            }
+                            alt="Avatar"
+                            className="w-8 h-8 rounded-full"
+                          />
+                        </div>
+                      )}
+
+                      {/* MESSAGE */}
                       <div
-                        className={`px-4 py-3 rounded-2xl shadow-sm ${
+                        className={`flex flex-col space-y-1 text-sm max-w-md mx-2 ${
                           message?.senderId?.role === "admin"
-                            ? "bg-blue-600 text-white rounded-br-none"
-                            : "bg-white text-gray-800 border border-gray-200 rounded-bl-none"
+                            ? "items-end"
+                            : "items-start"
                         }`}
                       >
-                        <p>{message.message}</p>
+                        <div
+                          className={`px-4 py-3 rounded-2xl shadow-sm ${
+                            message?.senderId?.role === "admin"
+                              ? "bg-blue-600 text-white rounded-br-none"
+                              : "bg-white text-gray-800 border border-gray-200 rounded-bl-none"
+                          }`}
+                        >
+                          <p>{message.message}</p>
+                        </div>
+                        <span className="text-xs text-gray-400 px-1">
+                          {message.createdAt}
+                        </span>
                       </div>
-                      <span className="text-xs text-gray-400 px-1">
-                        {message.createdAt}
-                      </span>
+
+                      {/* RIGHT SIDE */}
+                      {message?.senderId?.role === "admin" && (
+                        <div className="flex-shrink-0 ml-3">
+                          <img
+                            src={
+                              message?.senderId?.profilePicture?.url ||
+                              "/default-avatar.png"
+                            }
+                            alt="Avatar"
+                            className="w-8 h-8 rounded-full"
+                          />
+                        </div>
+                      )}
                     </div>
-
-                    {message?.senderId?.role === "admin" && (
-                      <div className="flex-shrink-0 ml-3">
-                        <img
-                          src={message?.senderId?.profilePicture?.url}
-                          alt="Avatar"
-                          className="w-8 h-8 rounded-full"
-                        />
-                      </div>
-                    )}
-                  </div>
-                ))}
+                  ))
+                )}
               </div>
-            </div> */}
-            <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
-  <div className="flex flex-col gap-y-4">
-    {userChat.map((message) => (
-      <div
-        key={message.id}
-        className={`flex items-end ${
-          message?.senderId?.role === "admin"
-            ? "justify-end"
-            : "justify-start"
-        }`}
-      >
-        {/* LEFT SIDE (user / expert) */}
-        {message?.senderId?.role !== "admin" && (
-          <div className="flex-shrink-0 mr-3">
-            <img
-              src={message?.senderId?.profilePicture?.url}
-              alt="Avatar"
-              className="w-8 h-8 rounded-full"
-            />
-          </div>
-        )}
-
-        {/* MESSAGE */}
-        <div
-          className={`flex flex-col space-y-1 text-sm max-w-md mx-2 ${
-            message?.senderId?.role === "admin"
-              ? "items-end"
-              : "items-start"
-          }`}
-        >
-          <div
-            className={`px-4 py-3 rounded-2xl shadow-sm ${
-              message?.senderId?.role === "admin"
-                ? "bg-blue-600 text-white rounded-br-none"
-                : "bg-white text-gray-800 border border-gray-200 rounded-bl-none"
-            }`}
-          >
-            <p>{message.message}</p>
-          </div>
-          <span className="text-xs text-gray-400 px-1">
-            {message.createdAt}
-          </span>
-        </div>
-
-        {/* RIGHT SIDE (admin) */}
-        {message?.senderId?.role === "admin" && (
-          <div className="flex-shrink-0 ml-3">
-            <img
-              src={message?.senderId?.profilePicture?.url}
-              alt="Avatar"
-              className="w-8 h-8 rounded-full"
-            />
-          </div>
-        )}
-      </div>
-    ))}
-  </div>
-</div>
+            </div>
 
             {/* Message Input */}
             <div className="p-4 bg-white border-t border-gray-200">
@@ -237,14 +199,18 @@ const IndivusualChat = () => {
                       : "bg-blue-300 cursor-not-allowed"
                   }`}
                 >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="h-5 w-5 transform translate-x-px translate-y-px"
-                    viewBox="0 0 20 20"
-                    fill="currentColor"
-                  >
-                    <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
-                  </svg>
+                  {loading ? (
+                    <SimpleSpinner />
+                  ) : (
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      className="h-5 w-5 transform translate-x-px translate-y-px"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                    >
+                      <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+                    </svg>
+                  )}
                 </button>
               </form>
             </div>
