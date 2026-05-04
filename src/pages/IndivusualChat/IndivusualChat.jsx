@@ -3,6 +3,7 @@ import { IndivusualChatContext } from "./IndivusualChatContext";
 import { useParams } from "react-router-dom";
 import axiosInstance from "../../axios";
 import toast from "react-hot-toast";
+import { useAuth } from "../../context/AuthContext";
 
 const IndivusualChat = () => {
   const [newMessage, setNewMessage] = useState("");
@@ -11,6 +12,7 @@ const IndivusualChat = () => {
   const { chatloading, handleBookingChat, userChat, chatError } = useContext(
     IndivusualChatContext,
   );
+    const { user } = useAuth();
   const { id, name } = useParams();
   const [messages, setMessages] = useState([
     {
@@ -69,6 +71,8 @@ const IndivusualChat = () => {
     }
   };
 
+  console.log("user",user?.profilePicture?.url)
+
   return (
     <div className="flex h-[calc(100vh-4rem)] bg-gray-50 antialiased text-gray-800">
       <div className="flex flex-row h-full w-full overflow-x-hidden">
@@ -80,7 +84,7 @@ const IndivusualChat = () => {
               <div className="flex items-center gap-4">
                 <div className="relative">
                   <img
-                    src="https://i.pravatar.cc/150?u=a042581f4e29026024d"
+                    src={user?.profilePicture?.url}
                     alt="User Avatar"
                     className="w-12 h-12 rounded-full object-cover border-2 border-white shadow-sm"
                   />
