@@ -132,7 +132,7 @@ function App() {
             <Route path="admins/:id" element={<AdminUserDetail />} />
             <Route path="profile" element={<Profile />} />
             <Route path="change-password" element={<ChangePassword />} />
-                <Route path="chat/user/:id" element={<IndivusualChat />} />
+                <Route path="chat/:name/:id" element={<IndivusualChat />} />
             {/* Redirect unknown routes to dashboard */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>

@@ -255,7 +255,7 @@ const CustomerList = () => {
                         <button
                           onClick={async () => {
                             await handleBookingChat(customer?._id);
-                            navigate(`/chat/user/${customer?._id}`);
+                            navigate(`/chat/${customer?.name}/${customer?._id}`);
                           }}
                           className="p-2 text-slate-400 hover:text-indigo-600 hover:bg-indigo-50 rounded-lg transition-all"
                           title="View Details"
