@@ -1,12 +1,17 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { IndivusualChatContext } from "./IndivusualChatContext";
 import { useParams } from "react-router-dom";
+import axiosInstance from "../../axios";
+import toast from "react-hot-toast";
 
 const IndivusualChat = () => {
+  const [newMessage, setNewMessage] = useState("");
+  const [loading, setLoading] = useState(false);
+  const messagesEndRef = useRef(null);
   const { chatloading, handleBookingChat, userChat, chatError } = useContext(
     IndivusualChatContext,
   );
-  const { id,name } = useParams();
+  const { id, name } = useParams();
   const [messages, setMessages] = useState([
     {
       id: 1,
@@ -40,27 +45,28 @@ const IndivusualChat = () => {
   useEffect(() => {
     handleBookingChat(id);
   }, []);
-  console.log("userChat", userChat);
 
-  const [newMessage, setNewMessage] = useState("");
+  useEffect(() => {
+    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [userChat]);
 
-  const handleSendMessage = (e) => {
-    e.preventDefault();
-    if (!newMessage.trim()) return;
+  const handleSendMessage = async (e) => {
+    try {
+      e.preventDefault();
+      setLoading(true);
 
-    const newMsg = {
-      id: messages.length + 1,
-      sender: "admin",
-      text: newMessage,
-      timestamp: new Date().toLocaleTimeString([], {
-        hour: "2-digit",
-        minute: "2-digit",
-      }),
-      avatar: "https://i.pravatar.cc/150?u=a042581f4e29026704d",
-    };
-
-    setMessages([...messages, newMsg]);
-    setNewMessage("");
+      const resp = await axiosInstance.post(`/indivusual/chat/post/${id}`, {
+        message: newMessage,
+      });
+      const result = resp?.data?.message;
+      await handleBookingChat(id);
+      toast.success(result || "message sent successfully");
+      setNewMessage("");
+    } catch (error) {
+      console.log("error.handleSendMessage", error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -81,17 +87,14 @@ const IndivusualChat = () => {
                   <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
                 </div>
                 <div>
-                  <h2 className="text-lg font-bold text-gray-800">
-                    {name}
-                  </h2>
+                  <h2 className="text-lg font-bold text-gray-800">{name}</h2>
                   {/* <p className="text-sm text-green-600 font-medium">Online</p> */}
                 </div>
               </div>
-         
             </div>
 
             {/* Chat Messages */}
-            <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
+            {/* <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
               <div className="flex flex-col gap-y-4">
                 {userChat.map((message) => (
                   <div
@@ -102,17 +105,15 @@ const IndivusualChat = () => {
                         : "justify-start"
                     }`}
                   >
-                    {message.receiverId.role === "user" ||
-                      (message.receiverId.role === "expert" && (
-                        <div className="flex-shrink-0 mr-3">
-                          <img
-                            src={message?.receiverId?.profilePicture?.url}
-                            alt="Avatar"
-                            className="w-8 h-8 rounded-full"
-                          />
-                        </div>
-                      ))}
-
+                    {["user", "expert"].includes(message?.receiverId?.role) && (
+                      <div className="flex-shrink-0 mr-3">
+                        <img
+                          src={message?.receiverId?.profilePicture?.url}
+                          alt="Avatar"
+                          className="w-8 h-8 rounded-full"
+                        />
+                      </div>
+                    )}
                     <div
                       className={`flex flex-col space-y-1 text-sm max-w-md mx-2 ${
                         message?.senderId?.role === "admin"
@@ -146,7 +147,65 @@ const IndivusualChat = () => {
                   </div>
                 ))}
               </div>
-            </div>
+            </div> */}
+            <div className="flex flex-col h-full overflow-x-auto mb-4 bg-gray-50/50 p-6">
+  <div className="flex flex-col gap-y-4">
+    {userChat.map((message) => (
+      <div
+        key={message.id}
+        className={`flex items-end ${
+          message?.senderId?.role === "admin"
+            ? "justify-end"
+            : "justify-start"
+        }`}
+      >
+        {/* LEFT SIDE (user / expert) */}
+        {message?.senderId?.role !== "admin" && (
+          <div className="flex-shrink-0 mr-3">
+            <img
+              src={message?.senderId?.profilePicture?.url}
+              alt="Avatar"
+              className="w-8 h-8 rounded-full"
+            />
+          </div>
+        )}
+
+        {/* MESSAGE */}
+        <div
+          className={`flex flex-col space-y-1 text-sm max-w-md mx-2 ${
+            message?.senderId?.role === "admin"
+              ? "items-end"
+              : "items-start"
+          }`}
+        >
+          <div
+            className={`px-4 py-3 rounded-2xl shadow-sm ${
+              message?.senderId?.role === "admin"
+                ? "bg-blue-600 text-white rounded-br-none"
+                : "bg-white text-gray-800 border border-gray-200 rounded-bl-none"
+            }`}
+          >
+            <p>{message.message}</p>
+          </div>
+          <span className="text-xs text-gray-400 px-1">
+            {message.createdAt}
+          </span>
+        </div>
+
+        {/* RIGHT SIDE (admin) */}
+        {message?.senderId?.role === "admin" && (
+          <div className="flex-shrink-0 ml-3">
+            <img
+              src={message?.senderId?.profilePicture?.url}
+              alt="Avatar"
+              className="w-8 h-8 rounded-full"
+            />
+          </div>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
 
             {/* Message Input */}
             <div className="p-4 bg-white border-t border-gray-200">
@@ -154,8 +213,6 @@ const IndivusualChat = () => {
                 onSubmit={handleSendMessage}
                 className="flex flex-row items-center gap-2"
               >
-                
-
                 <div className="flex-grow relative">
                   <input
                     type="text"
@@ -164,25 +221,7 @@ const IndivusualChat = () => {
                     className="w-full flex w-full border border-gray-300 rounded-full focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 pl-4 pr-12 h-12 bg-gray-50 transition-all text-gray-700"
                     placeholder="Type your message here..."
                   />
-                  {/* <button
-                    type="button"
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      className="h-5 w-5"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                      stroke="currentColor"
-                    >
-                      <path
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth={2}
-                        d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                      />
-                    </svg>
-                  </button> */}
+                  <div ref={messagesEndRef} />
                 </div>
 
                 <button
