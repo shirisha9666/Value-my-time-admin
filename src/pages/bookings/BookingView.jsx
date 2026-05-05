@@ -2,6 +2,7 @@ import { MessageCircle, MessageSquare } from "lucide-react";
 import React, { useContext, useEffect } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { BookingContext } from "./bookingContext";
+import { SimpleSpinner } from "../Loading";
 
 const BookingView = () => {
   const navigate = useNavigate();
@@ -17,7 +18,7 @@ const BookingView = () => {
     time: "10:00 AM - 11:00 AM",
     duration: "45 Minutes",
     callType: "Video Call",
-    status: "Completed",
+    status: "Pending",
     paymentStatus: "Paid",
     amount: "$150.00",
     notes:
@@ -27,8 +28,13 @@ const BookingView = () => {
       "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3",
   };
 
-  const { handleBookingAdmin, viewBooking, handleBooking, booking } =
-    useContext(BookingContext);
+  const {
+    handleBookingAdmin,
+    viewBooking,
+    handleBooking,
+    booking,
+    bookingLoading,
+  } = useContext(BookingContext);
 
   const { id } = useParams();
   console.log("view booking id", id);
@@ -94,16 +100,24 @@ const BookingView = () => {
                     Name
                   </label>
                   <p className="text-gray-900  font-medium mt-1">
-                    {viewBooking?.userId?.name}
+                    {bookingLoading ? (
+                      <SimpleSpinner />
+                    ) : (
+                      viewBooking?.userId?.name
+                    )}
                   </p>
                 </div>
-            
+
                 <div>
                   <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
                     Phone
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {viewBooking?.userId?.phoneNumber}
+                    {bookingLoading ? (
+                      <SimpleSpinner />
+                    ) : (
+                      viewBooking?.userId?.phoneNumber
+                    )}
                   </p>
                 </div>
               </div>
@@ -134,7 +148,12 @@ const BookingView = () => {
                     Expert/Service
                   </label>
                   <p className="text-gray-900 font-medium mt-1">
-                    {viewBooking?.expertId?.name} - {bookingData.serviceType}
+                    {bookingLoading ? (
+                      <SimpleSpinner />
+                    ) : (
+                      viewBooking?.expertId?.name
+                    )}
+                    - {bookingData.serviceType}
                   </p>
                 </div>
                 <div>
@@ -223,8 +242,6 @@ const BookingView = () => {
                   </p>
                 </div>
               </div>
-
-             
             </div>
 
             {/* Call Recording Section */}
@@ -274,13 +291,29 @@ const BookingView = () => {
                       </svg>
                     </div>
                   </div>
-                  <audio
+                  {viewBooking?.audioRecord?.audioFileRecord?.url ? (
+                    <audio
+                      controls
+                      className="w-full h-12 outline-none rounded-full"
+                      src={viewBooking?.audioRecord?.audioFileRecord?.url}
+                    >
+                      Your browser does not support the audio element.
+                    </audio>
+                  ) : (
+                    <p className="text-gray-500 text-sm">
+                      Audio file not uploaded
+                    </p>
+                  )}
+                  {/* <audio
                     controls
                     className="w-full h-12 outline-none rounded-full"
-                    src={viewBooking?.audioRecord?.audioFileRecord?.url || bookingData.callRecordUrl}
+                    src={
+                      viewBooking?.audioRecord?.audioFileRecord?.url ||
+                      bookingData.callRecordUrl
+                    }
                   >
                     Your browser does not support the audio element.
-                  </audio>
+                  </audio> */}
                 </div>
               </div>
             </div>

@@ -8,13 +8,13 @@ const DashboardComponent = ({ children }) => {
   const [dashboardErrors, setDashboardErrors] = useState([]);
   const [revenue, setRevenue] = useState([]);
   const [typeSeason, setTypeSeason] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [cardLoading, setCardLoading] = useState(false);
   const [revenueLoading, setRevenueLoading] = useState(false);
 
   const handleDashboardRevenue = async () => {
     try {
       setDashboardErrors("");
-      setLoading(true);
+      setCardLoading(true);
 
       const resp = await axiosInstance.get("/dashboard/revenue");
 
@@ -27,7 +27,7 @@ const DashboardComponent = ({ children }) => {
       setDashboardErrors(message);
       setRevenue([]);
     } finally {
-      setLoading(false);
+      setCardLoading(false);
     }
   };
 
@@ -64,7 +64,7 @@ const DashboardComponent = ({ children }) => {
       value={{
         dashboardData,
         dashboardErrors,
-        loading,
+        cardLoading,
         revenue,
         revenueLoading,
         setTypeSeason,

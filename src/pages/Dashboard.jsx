@@ -12,7 +12,7 @@ import {
   FileText,
   Settings,
 } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { DashboardContext } from "./dashboard/dashbordContext";
 import { BookingContext } from "./bookings/bookingContext";
 import { SimpleSpinner } from "./Loading";
@@ -51,20 +51,6 @@ const StatCard = ({
         </span>
       </div>
     </div>
-
-    {/* <div className="mt-4 flex items-center text-sm">
-      <span
-        className={`flex items-center gap-1 font-semibold ${trend === "up" ? "text-emerald-600" : "text-rose-600"}`}
-      >
-        {trend === "up" ? (
-          <ArrowUpRight size={16} />
-        ) : (
-          <ArrowDownRight size={16} />
-        )}
-        {change}
-      </span>
-      <span className="ml-2 text-slate-400">vs last month</span>
-    </div> */}
   </div>
 );
 
@@ -73,7 +59,8 @@ const Dashboard = () => {
     handleDashboardAnalysis,
     dashboardData,
     dashboardErrors,
-    loading,
+    cardLoading,
+    // loading,
     revenue,
     revenueLoading,
     setTypeSeason,
@@ -90,16 +77,15 @@ const Dashboard = () => {
     fillterDateStart,
     fillterDateEnd,
     handleAllBookings,
+    loading,
   } = useContext(BookingContext);
   let bookings = allbookings?.data;
   let bookingData = bookings
     ?.filter((val) => val.status === "Completed")
     .slice(0, 5);
-  console.log("dashboardData", dashboardData);
-  console.log("revenue",revenue)
 
   const totalRevenueData =
-  revenue?.reduce((sum, item) => sum + (item.totalRevenue || 0), 0) || 0;
+    revenue?.reduce((sum, item) => sum + (item.totalRevenue || 0), 0) || 0;
 
   useEffect(() => {
     handleAllBookings(
@@ -113,13 +99,20 @@ const Dashboard = () => {
       fillterDateEnd,
     );
   }, []);
+  const navigate = useNavigate();
 
   return (
     <div className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           title="Total Revenue"
-          value={revenueLoading?<SimpleSpinner/>:`₹${dashboardData.totalRevenue || 0}`}
+          value={
+            revenueLoading ? (
+              <SimpleSpinner />
+            ) : (
+              `₹${dashboardData.totalRevenue || 0}`
+            )
+          }
           // change="20.1%"
           trend="up"
           icon={DollarSign}
@@ -137,8 +130,7 @@ const Dashboard = () => {
         />
         <StatCard
           title="Active Experts"
-          value={`${dashboardData.totalExperts}`}
-          // change={`${dashboardData.expertGrowth}%`}
+          value={`${dashboardData.totalExperts || 0}`}
           trend="down"
           icon={TrendingUp}
           color="text-blue-600"
@@ -146,8 +138,7 @@ const Dashboard = () => {
         />
         <StatCard
           title="Booking Rate"
-          value={`${dashboardData.bookingRate}%`}
-          // change={`${dashboardData.bookingGrowth}%`}
+          value={`${dashboardData.bookingRate !== undefined ? dashboardData.bookingRate : 0}%`}
           trend="up"
           icon={Activity}
           color="text-emerald-600"
@@ -155,13 +146,11 @@ const Dashboard = () => {
         />
       </div>
 
-
-
       {/* Main Content Area */}
-    
+
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Chart Section Placeholder */}
-        <RevenueAnalysis/>
+        <RevenueAnalysis />
         {/* <div className="lg:col-span-2 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200/50">
           <div className="flex items-center justify-between mb-6">
             <h3 className="text-lg font-bold text-slate-900">
@@ -232,11 +221,11 @@ const Dashboard = () => {
             ) : (
               bookingData?.map((i) => (
                 <div
+                  onClick={() => navigate(`/bookings/view/${i?._id}`)}
                   key={i}
                   className="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer group"
                 >
                   <div className="h-10 w-10 rounded-full bg-slate-100 flex items-center justify-center text-slate-500 text-xs font-bold ring-2 ring-white shadow-sm flex-shrink-0">
-                    {/* {["JD", "AS", "MK", "LR", "PT"][i - 1]} */}
                     {i.userId.name}
                   </div>
                   <div className="flex-1 min-w-0">
@@ -245,7 +234,6 @@ const Dashboard = () => {
                     </p>
                     <p className="text-xs text-slate-500">
                       {i.consultation_type} •{" "}
-                 
                       {i.expertProfile?.findexpert?.consultationFee?.duration}{" "}
                       mins ago
                     </p>
