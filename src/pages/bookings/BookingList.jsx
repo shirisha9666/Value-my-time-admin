@@ -490,7 +490,7 @@ const BookingList = () => {
                       <td className="px-6 py-4 flex">
                         <button
                           onClick={async () => {
-                            //                           await handleBooking(booking?._id);
+                         
                             await handleBookingChat(booking?._id);
                             navigate(`/bookings/${booking?._id}`);
                           }}

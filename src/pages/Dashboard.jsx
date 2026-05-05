@@ -78,6 +78,7 @@ const Dashboard = () => {
     fillterDateEnd,
     handleAllBookings,
     loading,
+    handleBooking
   } = useContext(BookingContext);
   let bookings = allbookings?.data;
   let bookingData = bookings
@@ -221,7 +222,9 @@ const Dashboard = () => {
             ) : (
               bookingData?.map((i) => (
                 <div
-                  onClick={() => navigate(`/bookings/view/${i?._id}`)}
+                  onClick={() =>{ 
+                    //  await handleBooking(i?._id);
+                    navigate(`/bookings/view/${i?._id}`, { state: i })}}
                   key={i}
                   className="flex items-center gap-4 p-3 rounded-xl hover:bg-slate-50 transition-colors cursor-pointer group"
                 >

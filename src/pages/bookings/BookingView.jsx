@@ -31,6 +31,7 @@ const BookingView = () => {
   const {
     handleBookingAdmin,
     viewBooking,
+    setViewBooking,
     handleBooking,
     booking,
     bookingLoading,
@@ -40,8 +41,9 @@ const BookingView = () => {
   console.log("view booking id", id);
 
   useEffect(() => {
+    
     handleBookingAdmin(id);
-  }, []);
+  }, [id]);
   console.log("viewBooking", viewBooking);
 
   return (
@@ -396,7 +398,7 @@ const BookingView = () => {
                 </svg>
                 Actions
               </h2>
-              <div className="space-y-3">
+              {/* <div className="space-y-3">
                 <button className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white py-2.5 px-4 rounded-xl text-sm font-medium transition-colors">
                   <svg
                     className="w-4 h-4"
@@ -434,7 +436,7 @@ const BookingView = () => {
                   </svg>
                   Chat Customer
                 </button>
-              </div>
+              </div> */}
             </div>
           </div>
         </div>

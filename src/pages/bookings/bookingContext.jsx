@@ -96,9 +96,9 @@ const BookingComponent = ({ children }) => {
       setViewBooking(resp?.data);
       return resp?.data?.data;
     } catch (error) {
-      console.log("error.handleAllCustomers", error);
+      console.log("error.handleBookingAdmin", error);
       let message = error?.response?.data?.message;
-      console.log("error.handleAllCustomers.message", message);
+      console.log("error.handleBookingAdmin.message", message);
     } finally {
       setBookingLoading(null);
     }
@@ -180,6 +180,7 @@ const BookingComponent = ({ children }) => {
         setFilterDate,
         handleBookingAdmin,
         viewBooking,
+        setViewBooking,
       }}
     >
       {children}
