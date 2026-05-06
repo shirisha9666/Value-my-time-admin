@@ -1,6 +1,7 @@
 import React from "react";
 import { NavLink } from "react-router-dom";
 import {
+
   LayoutDashboard,
   Users,
   Briefcase,
@@ -31,6 +32,8 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { name: "Dashboard", icon: LayoutDashboard, path: "/" },
     { name: "Customers", icon: Users, path: "/customers" },
     { name: "Experts", icon: Briefcase, path: "/experts" },
+
+        { name: "Complete Profile", icon: UserCheck , path: "/Complete-Profile" },
     // { name: 'KYC Verification', icon: Shield, path: '/kyc' },
     { name: "Bookings", icon: Calendar, path: "/bookings" },
     // { name: "Transactions", icon: DollarSign, path: "/transactions" },
