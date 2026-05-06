@@ -48,6 +48,7 @@ import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
 import ShareView from "./pages/experts/ShareExpertProfile";
 import Notifications from "./pages/Notifications/Notifications";
 import IndivusualChat from "./pages/IndivusualChat/IndivusualChat";
+import NotificationsData from "./pages/Notifications/Notification";
 
 
 function App() {
@@ -112,7 +113,8 @@ function App() {
             <Route path="payouts" element={<ExpertWallet />} />
                <Route path="payouts/:id" element={<ExpertWallet />} />
             <Route path="reports" element={<Reports />} />
-            <Route path="notifications" element={<Notifications />} />
+            {/* <Route path="notifications" element={<Notifications />} /> */}
+                 <Route path="notifications" element={<NotificationsData />} />
 
             <Route path="experts/:id" element={<ExpertDetail />} />
             <Route path="experts/bookings/:id" element={<ExpertBookingAdmin />} />

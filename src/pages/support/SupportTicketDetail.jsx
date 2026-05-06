@@ -85,15 +85,25 @@ const SupportTicketDetail = () => {
           >
             {useDummyData ? "🧪 Dummy Data" : "🔌 Live API"}
           </button>
-          {/* {ticketData?.status !== "closed" && (
-            <button className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors">
-              Close Ticket
-            </button>
-          )} */}
 
-          <button
+          {/* <button
             onClick={() => handleCloseRequest(ticketData._id)}
-            className="px-4 py-2 bg-indigo-600 text-white text-sm font-medium rounded-lg hover:bg-indigo-700 transition-colors"
+            className={`px-4 py-2 bg-indigo-600 text-white text-sm font-medium 
+              rounded-lg hover:bg-indigo-700 transition-colors ${ ticketData?.status==="Open"?"green":"red"} `}
+          >
+            {closerequestLoading ? <SimpleSpinner /> : ticketData?.status}
+          </button> */}
+          <button
+            onClick={() => {
+              handleCloseRequest(ticketData._id);
+           
+            }}
+            disabled={closerequestLoading}
+            className={`px-4 py-2 text-white text-sm font-medium rounded-lg transition-colors ${
+              ticketData?.status === "Open"
+                ? "bg-green-600 hover:bg-green-700"
+                : "bg-red-600 hover:bg-red-700"
+            }`}
           >
             {closerequestLoading ? <SimpleSpinner /> : ticketData?.status}
           </button>
