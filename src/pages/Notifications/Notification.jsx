@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import { NotificationChatContext } from "./NotificationContext";
 import { LargerSpinner, ModernDotsLoader } from "../Loading";
+import ReactPaginate from "react-paginate";
 
 const notificationConfig = {
   BOOKING_STATUS: {
@@ -103,7 +104,7 @@ export default function NotificationsData() {
     page,
     limit,
     notificationread,
-    setNotificationread,
+    setNotificationread,setPage
   } = useContext(NotificationChatContext);
   const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
   const [filter, setFilter] = useState(""); // 'all' or 'unread'
@@ -122,17 +123,25 @@ export default function NotificationsData() {
     setNotifications(notifications.filter((n) => n.id !== id));
   };
 
-  const filteredNotifications = notificationDetails.filter((n) => {
+  const filteredNotifications = notificationDetails?.result?.filter((n) => {
     if (filter === "unread") return !n.isRead;
     return true;
   });
 
-  const unreadCount = notificationDetails.filter((n) => !n.isRead).length;
+  const unreadCount = notificationDetails?.result?.filter((n) => !n.isRead).length;
+
+   const handlePageClick = (data) => {
+    const selectedPage = data.selected + 1;
+    console.log("Clicked page:", selectedPage);
+    setPage(selectedPage);
+
+    handleAllNotifications(selectedPage, limit, "");
+  };
   useEffect(() => {
     handleAllNotifications(page, limit, "");
   }, []);
 
-  console.log("notificationDetails.............", notificationDetails);
+
 
   return (
     <div className="min-h-screen bg-gray-50/50 p-6 md:p-8">
@@ -161,7 +170,6 @@ export default function NotificationsData() {
               <CheckCheck className="w-4 h-4" />
               Mark all as read
             </button>
-           
           </div>
         </div>
 
@@ -215,8 +223,8 @@ export default function NotificationsData() {
                 <div className="p-6">
                   <ModernDotsLoader />
                 </div>
-              ) : notificationDetails.length > 0 ? (
-                notificationDetails.map((notification) => {
+              ) : notificationDetails?.result?.length > 0 ? (
+                notificationDetails?.result?.map((notification) => {
                   const IconComponent =
                     notificationConfig[notification.type]?.icon || Package;
                   const color =
@@ -272,7 +280,7 @@ export default function NotificationsData() {
                           <button className="text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors">
                             View details
                           </button>
-                        </div> 
+                        </div>
                       </div>
 
                       {/* Right side Actions */}
@@ -312,6 +320,29 @@ export default function NotificationsData() {
               )}
             </AnimatePresence>
           </div>
+
+             <div>
+              <ReactPaginate
+                previousLabel={"←"}
+                nextLabel={"→"}
+                breakLabel={"..."}
+                pageCount={notificationDetails?.totalPages || 1}
+                marginPagesDisplayed={1}
+                pageRangeDisplayed={3}
+                onPageChange={handlePageClick}
+                forcePage={(notificationDetails?.currentPage || 1) - 1}
+                containerClassName="flex gap-2 justify-center mt-4"
+                pageClassName="border rounded-md overflow-hidden"
+                pageLinkClassName="px-3 py-1 block text-gray-700"
+                activeClassName="bg-blue-600"
+                activeLinkClassName="text-white"
+                previousClassName="border rounded-md overflow-hidden"
+                previousLinkClassName="px-3 py-1 block"
+                nextClassName="border rounded-md overflow-hidden"
+                nextLinkClassName="px-3 py-1 block"
+                disabledClassName="opacity-40 cursor-not-allowed"
+              />
+            </div>
         </div>
       </div>
     </div>

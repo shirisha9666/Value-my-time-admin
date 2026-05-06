@@ -29,7 +29,7 @@ const NotificationComponent = ({ children }) => {
         },
       });
       const result = resp.data.message;
-      setNotificationsDetails(resp.data.result);
+      setNotificationsDetails(resp.data);
       console.log("resp.data.setNotificationsDetails", resp.data);
     } catch (error) {
       let msg = error.response.data.message;
@@ -86,6 +86,7 @@ const NotificationComponent = ({ children }) => {
         markOneLoadingId,
         page,
         limit,
+        setPage,
         notificationread,
         setNotificationread,
       }}
