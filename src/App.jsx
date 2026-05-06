@@ -123,7 +123,7 @@ function App() {
             <Route path="bookings" element={<BookingList />} />
              <Route path="bookings/view/:id" element={<BookingView />} />
             <Route path="bookings/:id" element={<BookingChatUI />} />
-            <Route path="transactions" element={<Refund />} />
+            <Route path="refunds" element={<Refund />} />
             <Route path="support" element={<SupportTicketList />} />
             <Route path="support/:id" element={<SupportTicketDetail />} />
             <Route path="payments" element={<Payments />} />

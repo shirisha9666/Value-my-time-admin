@@ -35,7 +35,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { name: "Bookings", icon: Calendar, path: "/bookings" },
     // { name: "Transactions", icon: DollarSign, path: "/transactions" },
     { name: "Support Chat", icon: MessageCircle, path: "/support" },
-    { name: "Payments & Refunds", icon: CreditCard, path: "/transactions" },
+    { name: "Payments & Refunds", icon: CreditCard, path: "/refunds" },
     { name: "Payouts", icon: BanknoteArrowDown, path: "/payouts" },
 
     { name: "Reports", icon: ClipboardMinus, path: "/reports" },

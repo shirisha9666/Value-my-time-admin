@@ -17,6 +17,7 @@ import {
 import { NotificationChatContext } from "./NotificationContext";
 import { LargerSpinner, ModernDotsLoader } from "../Loading";
 import ReactPaginate from "react-paginate";
+import { useNavigate } from "react-router-dom";
 
 const notificationConfig = {
   BOOKING_STATUS: {
@@ -104,10 +105,13 @@ export default function NotificationsData() {
     page,
     limit,
     notificationread,
-    setNotificationread,setPage
+    setNotificationread,
+    setPage,
   } = useContext(NotificationChatContext);
   const [notifications, setNotifications] = useState(MOCK_NOTIFICATIONS);
   const [filter, setFilter] = useState(""); // 'all' or 'unread'
+
+  const navigate = useNavigate();
 
   const handleMarkAllRead = () => {
     setNotifications(notifications.map((n) => ({ ...n, isRead: true })));
@@ -128,9 +132,11 @@ export default function NotificationsData() {
     return true;
   });
 
-  const unreadCount = notificationDetails?.result?.filter((n) => !n.isRead).length;
+  const unreadCount = notificationDetails?.result?.filter(
+    (n) => !n.isRead,
+  ).length;
 
-   const handlePageClick = (data) => {
+  const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
     console.log("Clicked page:", selectedPage);
     setPage(selectedPage);
@@ -141,7 +147,19 @@ export default function NotificationsData() {
     handleAllNotifications(page, limit, "");
   }, []);
 
+  const handleNavigation = (notification) => {
+    if (notification.type === "BOOKING_STATUS") {
+      navigate(`/bookings/view/${notification.BookingId}`);
+    } else if (notification.type === "REFUND_REQUEST") {
+      navigate(`/refund`);
+    } else if (notification.type === "EXPERT_CREATED") {
+      navigate(`/experts/view/${notification.BookingId}`);
+    } else if (notification.type === "BOOKING_REQUEST") {
+      navigate(`/bookings/view/${notification.BookingId}`);
+    }
+  };
 
+  console.log("   notificationDetails?.result?",   notificationDetails?.result)
 
   return (
     <div className="min-h-screen bg-gray-50/50 p-6 md:p-8">
@@ -231,14 +249,14 @@ export default function NotificationsData() {
                     notificationConfig[notification.type]?.color ||
                     "text-gray-500";
                   return (
-                    <motion.div
+                    <motion.div onClick={()=>handleNavigation(notification)}
                       key={notification.id}
                       layout
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className={`p-6 flex items-start gap-4 transition-colors hover:bg-gray-50/80 group ${
+                      className={`p-6 flex items-start gap-4 transition-colors cursor-pointer hover:bg-gray-50/80 group ${
                         !notification.isRead ? "bg-indigo-50/30" : ""
                       }`}
                     >
@@ -321,28 +339,28 @@ export default function NotificationsData() {
             </AnimatePresence>
           </div>
 
-             <div>
-              <ReactPaginate
-                previousLabel={"←"}
-                nextLabel={"→"}
-                breakLabel={"..."}
-                pageCount={notificationDetails?.totalPages || 1}
-                marginPagesDisplayed={1}
-                pageRangeDisplayed={3}
-                onPageChange={handlePageClick}
-                forcePage={(notificationDetails?.currentPage || 1) - 1}
-                containerClassName="flex gap-2 justify-center mt-4"
-                pageClassName="border rounded-md overflow-hidden"
-                pageLinkClassName="px-3 py-1 block text-gray-700"
-                activeClassName="bg-blue-600"
-                activeLinkClassName="text-white"
-                previousClassName="border rounded-md overflow-hidden"
-                previousLinkClassName="px-3 py-1 block"
-                nextClassName="border rounded-md overflow-hidden"
-                nextLinkClassName="px-3 py-1 block"
-                disabledClassName="opacity-40 cursor-not-allowed"
-              />
-            </div>
+          <div>
+            <ReactPaginate
+              previousLabel={"←"}
+              nextLabel={"→"}
+              breakLabel={"..."}
+              pageCount={notificationDetails?.totalPages || 1}
+              marginPagesDisplayed={1}
+              pageRangeDisplayed={3}
+              onPageChange={handlePageClick}
+              forcePage={(notificationDetails?.currentPage || 1) - 1}
+              containerClassName="flex gap-2 justify-center mt-4"
+              pageClassName="border rounded-md overflow-hidden"
+              pageLinkClassName="px-3 py-1 block text-gray-700"
+              activeClassName="bg-blue-600"
+              activeLinkClassName="text-white"
+              previousClassName="border rounded-md overflow-hidden"
+              previousLinkClassName="px-3 py-1 block"
+              nextClassName="border rounded-md overflow-hidden"
+              nextLinkClassName="px-3 py-1 block"
+              disabledClassName="opacity-40 cursor-not-allowed"
+            />
+          </div>
         </div>
       </div>
     </div>
