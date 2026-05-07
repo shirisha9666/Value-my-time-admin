@@ -7,6 +7,8 @@ import toast from "react-hot-toast";
 const AdharPopUp = ({ handleCloseModal }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
 
+ 
+
   const baseURL = "https://buymytime-api.onrender.com/api";
   const {
     allExpertsData,
@@ -18,6 +20,8 @@ const AdharPopUp = ({ handleCloseModal }) => {
     expertDetails,
     showAdharDetails,
     handleAllExpertById,
+    expertView,
+    score
   } = useContext(ExpertContext);
 
   const [loading, setLoading] = useState(false);
@@ -49,7 +53,7 @@ const AdharPopUp = ({ handleCloseModal }) => {
       setStoreStatus("");
     }
   };
-  console.log(" showAdharDetails", showAdharDetails);
+
   return (
     <div className="space-y-6">
       {/* ID Card Placeholder */}

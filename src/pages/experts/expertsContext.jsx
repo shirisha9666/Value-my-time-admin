@@ -77,6 +77,18 @@ const ExpertComponet = ({ children }) => {
     }
   };
 
+    const handlegetExpertProfileCompletion = async (id) => {
+    try {
+      const resp = await axiosInstance.get(
+        `/users/mobile/expert/profile/varification/${id}`,
+      );
+
+      setScore(resp.data);
+    } catch (error) {
+      console.log("handlegetExpertProfileCompletion.error", error);
+    }
+  };
+
   const handleAllExpertById = async (expert) => {
     setAdharDetails(expert);
     const id = expert._id;
@@ -89,6 +101,7 @@ const ExpertComponet = ({ children }) => {
       );
   
       setExpertDetails(response.data.data);
+    await  handlegetExpertProfileCompletion(id)
     } catch (error) {
       let message = error?.response?.data?.message;
       toast.error(message);
@@ -100,17 +113,7 @@ const ExpertComponet = ({ children }) => {
     }
   };
 
-  const handlegetExpertProfileCompletion = async (id) => {
-    try {
-      const resp = await axiosInstance.get(
-        `/users/mobile/expert/profile/varification/${id}`,
-      );
 
-      setScore(resp.data);
-    } catch (error) {
-      console.log("handlegetExpertProfileCompletion.error", error);
-    }
-  };
   const handleAllExpertview = async (id) => {
     try {
       setLoading(true);
@@ -158,6 +161,7 @@ const ExpertComponet = ({ children }) => {
         handleAllExpertview,
         ratingData,
         score,
+        handlegetExpertProfileCompletion
        
       }}
     >

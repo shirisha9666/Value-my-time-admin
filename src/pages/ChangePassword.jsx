@@ -2,13 +2,14 @@ import React, { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Lock, Eye, EyeOff, CheckCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
+import axiosInstance from '../axios';
 
 const ChangePassword = () => {
     const { changePassword } = useAuth();
     const [formData, setFormData] = useState({
         currentPassword: '',
         newPassword: '',
-        confirmPassword: ''
+        ConfirmNewPassword: ''
     });
     const [showPasswords, setShowPasswords] = useState({
         current: false,
@@ -30,34 +31,45 @@ const ChangePassword = () => {
             [field]: !showPasswords[field]
         });
     };
+const handleSubmit = async (e) => {
+    console.log("formData",formData)
+  e.preventDefault();
 
-    const handleSubmit = async (e) => {
-        e.preventDefault();
+  try {
+    // validations
+    if (formData.newPassword.length < 6) {
+      toast.error("New password must be at least 6 characters");
+      return;
+    }
 
-        // Validation
-        if (formData.newPassword.length < 6) {
-            toast.error('New password must be at least 6 characters');
-            return;
-        }
+  
 
-        if (formData.newPassword !== formData.confirmPassword) {
-            toast.error('Passwords do not match');
-            return;
-        }
+    const resp = await axiosInstance.put(
+      `/users/updatepassword`,
+      {
+        currentPassword: formData.currentPassword,
+        newPassword: formData.newPassword,
+        ConfirmNewPassword:formData.ConfirmNewPassword
+      }
+    );
 
-        setLoading(true);
-        const success = await changePassword(formData.currentPassword, formData.newPassword);
-        setLoading(false);
+    toast.success(resp.data.message || "Password updated successfully");
 
-        if (success) {
-            // Reset form
-            setFormData({
-                currentPassword: '',
-                newPassword: '',
-                confirmPassword: ''
-            });
-        }
-    };
+    setFormData({
+      CurrentPassword: "",
+      newPassword: "",
+      confirmPassword: "",
+    });
+
+  } catch (error) {
+    console.log("handleSubmit.error", error);
+
+    toast.error(
+      error?.response?.data?.message ||
+      "Failed to update password"
+    );
+  }
+};
 
     return (
         <div className="space-y-6">
@@ -127,16 +139,16 @@ const ChangePassword = () => {
 
                             {/* Confirm Password */}
                             <div>
-                                <label htmlFor="confirmPassword" className="block text-sm font-medium text-slate-700 mb-2">
+                                <label htmlFor="ConfirmNewPassword" className="block text-sm font-medium text-slate-700 mb-2">
                                     <CheckCircle className="inline h-4 w-4 mr-1" />
                                     Confirm New Password
                                 </label>
                                 <div className="relative">
                                     <input
                                         type={showPasswords.confirm ? "text" : "password"}
-                                        name="confirmPassword"
-                                        id="confirmPassword"
-                                        value={formData.confirmPassword}
+                                        name="ConfirmNewPassword"
+                                        id="ConfirmNewPassword"
+                                        value={formData.ConfirmNewPassword}
                                         onChange={handleChange}
                                         required
                                         className="block w-full px-4 py-3 pr-12 border border-slate-300 rounded-lg shadow-sm placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition-all"
