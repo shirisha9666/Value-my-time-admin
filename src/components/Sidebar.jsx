@@ -33,7 +33,7 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
     { name: "Customers", icon: Users, path: "/customers" },
     { name: "Experts", icon: Briefcase, path: "/experts" },
 
-        { name: "Complete Profile", icon: UserCheck , path: "/Complete-Profile" },
+        { name: "Public Profile", icon: UserCheck , path: "/Publish-Profile" },
     // { name: 'KYC Verification', icon: Shield, path: '/kyc' },
     { name: "Bookings", icon: Calendar, path: "/bookings" },
     // { name: "Transactions", icon: DollarSign, path: "/transactions" },

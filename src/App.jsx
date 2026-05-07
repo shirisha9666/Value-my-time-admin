@@ -46,7 +46,7 @@ import ExpertView from "./pages/experts/ExpertProfileView";
 import Refund from "./pages/Refund/Refund";
 import ExpertProfileUpdate from "./pages/experts/updatedExpertProfile";
 import ShareView from "./pages/experts/ShareExpertProfile";
-import Notifications from "./pages/Notifications/Notifications";
+
 import IndivusualChat from "./pages/IndivusualChat/IndivusualChat";
 import NotificationsData from "./pages/Notifications/Notification";
 import CompleteProfile from "./pages/completeProfile/CompleteProfile";
@@ -126,7 +126,7 @@ function App() {
               />
               <Route path="experts/add" element={<AddExpert />} />
               <Route path="experts/view/:id" element={<ExpertView />} />
-              <Route path="Complete-Profile" element={<CompleteProfile />} />
+              <Route path="Publish-Profile" element={<CompleteProfile />} />
               <Route path="bookings" element={<BookingList />} />
               <Route path="bookings/view/:id" element={<BookingView />} />
               <Route path="bookings/:id" element={<BookingChatUI />} />

@@ -15,10 +15,10 @@ const Header = ({ toggleSidebar }) => {
         try {
             const resp = await axiosInstance.get('/notifications/all');
             // API response shape: { message: "...", result: [...] }
-            const raw = resp?.data?.result ?? resp?.data?.data ?? resp?.data ?? [];
+            const raw = resp?.data
             const list = Array.isArray(raw) ? raw : [];
             const count = list.filter(n => !n.isRead && !n.read).length;
-            setUnreadCount(count);
+            setUnreadCount(raw?.unreadCount);
         } catch {
             // silent — bell still shows without badge
         }

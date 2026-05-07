@@ -12,9 +12,11 @@ import SupportComponent from "./pages/support/SupportContext.jsx";
 import RefundComponet from "./pages/Refund/RefundContext.jsx";
 import IndivusualChatComponent from "./pages/IndivusualChat/IndivusualChatContext.jsx";
 import NotificationComponent from "./pages/Notifications/NotificationContext.jsx";
+import CompleterdProfileComponent from "./pages/completeProfile/CompleteContext.jsx";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
+    <CompleterdProfileComponent>
     <NotificationComponent>
     <IndivusualChatComponent>
       <RefundComponet>
@@ -36,5 +38,6 @@ createRoot(document.getElementById("root")).render(
       </RefundComponet>
     </IndivusualChatComponent>
     </NotificationComponent>
+    </CompleterdProfileComponent>
   </StrictMode>,
 );

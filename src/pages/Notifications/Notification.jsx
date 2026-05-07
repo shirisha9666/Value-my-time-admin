@@ -132,9 +132,6 @@ export default function NotificationsData() {
     return true;
   });
 
-  const unreadCount = notificationDetails?.result?.filter(
-    (n) => !n.isRead,
-  ).length;
 
   const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
@@ -169,9 +166,9 @@ export default function NotificationsData() {
           <div>
             <h1 className="text-3xl font-bold text-gray-900 tracking-tight flex items-center gap-3">
               Notifications
-              {unreadCount > 0 && (
+              {notificationDetails?.unreadCount > 0 && (
                 <span className="bg-indigo-100 text-indigo-700 text-sm font-semibold px-3 py-1 rounded-full">
-                  {unreadCount} new
+                  {notificationDetails?.unreadCount} new
                 </span>
               )}
             </h1>
@@ -198,7 +195,7 @@ export default function NotificationsData() {
             <button
               onClick={async () => {
                 setFilter("");
-                await handleAllNotifications(page, limit, "");
+                await handleAllNotifications(page, limit);
               }}
               className={`py-4 text-sm font-medium transition-colors border-b-2 ${
                 filter === ""
@@ -210,17 +207,17 @@ export default function NotificationsData() {
             </button>
             <button
               onClick={async () => {
-                setFilter(false);
+                setFilter("unread");
                 await handleAllNotifications(page, limit, false);
               }}
               className={`py-4 text-sm font-medium transition-colors border-b-2 flex items-center gap-2 ${
-                filter === false
+              filter === "unread"
                   ? "border-indigo-600 text-indigo-600"
                   : "border-transparent text-gray-500 hover:text-gray-700"
               }`}
             >
               Unread
-              {unreadCount > 0 && (
+              {notificationDetails?.unreadCount > 0 && (
                 <span
                   className={`px-2 py-0.5 rounded-full text-xs font-medium ${
                     filter === "unread"
@@ -228,7 +225,7 @@ export default function NotificationsData() {
                       : "bg-gray-100 text-gray-600"
                   }`}
                 >
-                  {unreadCount}
+                  {notificationDetails?.unreadCount}
                 </span>
               )}
             </button>
@@ -249,14 +246,14 @@ export default function NotificationsData() {
                     notificationConfig[notification.type]?.color ||
                     "text-gray-500";
                   return (
-                    <motion.div onClick={()=>handleNavigation(notification)}
+                    <motion.div 
                       key={notification.id}
                       layout
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, scale: 0.95 }}
                       transition={{ duration: 0.2 }}
-                      className={`p-6 flex items-start gap-4 transition-colors cursor-pointer hover:bg-gray-50/80 group ${
+                      className={`p-6 flex items-start gap-4 transition-colors hover:bg-gray-50/80 group ${
                         !notification.isRead ? "bg-indigo-50/30" : ""
                       }`}
                     >
@@ -268,7 +265,7 @@ export default function NotificationsData() {
                       </div>
 
                       {/* Content */}
-                      <div className="flex-1 min-w-0">
+                      <div className="flex-1 min-w-0" >
                         <div className="flex items-center justify-between gap-4 mb-1">
                           <h3
                             className={`text-sm font-semibold ${!notification.isRead ? "text-gray-900" : "text-gray-700"}`}
@@ -286,7 +283,7 @@ export default function NotificationsData() {
                         </p>
 
                         {/* Actions (visible on hover) */}
-                        <div className="mt-3 flex items-center gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <div className="mt-3 flex items-center  cursor-pointer gap-3 opacity-0 group-hover:opacity-100 transition-opacity">
                           {notification.isRead === false && (
                             <button
                               onClick={() => handleMarkRead(notification._id)}
@@ -295,7 +292,7 @@ export default function NotificationsData() {
                               Mark as read
                             </button>
                           )}
-                          <button className="text-xs font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                          <button onClick={()=>handleNavigation(notification)} className="text-xs  cursor-pointer font-medium text-gray-500 hover:text-gray-700 transition-colors">
                             View details
                           </button>
                         </div>
