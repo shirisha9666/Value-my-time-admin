@@ -53,7 +53,7 @@ const AdharPopUp = ({ handleCloseModal }) => {
   return (
     <div className="space-y-6">
       {/* ID Card Placeholder */}
-      <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
+      {/* <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
         <div className="mx-auto  w-102 text-slate-400 mb-2 ">
           <img
             className=" object-cover rounded-lg border"
@@ -69,7 +69,28 @@ const AdharPopUp = ({ handleCloseModal }) => {
         <p className="text-xs text-slate-500 mt-1">
           Provided by {showAdharDetails?.name}
         </p>
-      </div>
+      </div> */}
+
+      <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
+  <div className="mx-auto w-72 mb-2">
+    <img
+      className="w-full h-52 object-cover rounded-lg border"
+      src={
+        showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||
+        "https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
+      }
+      alt="Aadhaar"
+    />
+  </div>
+
+  <p className="text-sm font-medium text-slate-900">
+    Aadhaar / ID Verification
+  </p>
+
+  <p className="text-xs text-slate-500 mt-1">
+    Provided by {showAdharDetails?.name}
+  </p>
+</div>
 
       <div className="flex items-center gap-3 pt-2">
         <button
