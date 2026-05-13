@@ -158,6 +158,20 @@ const BookingView = () => {
                     - {bookingData.serviceType}
                   </p>
                 </div>
+
+                <div>
+                  <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
+                    Phone Number
+                  </label>
+                  <p className="text-gray-900 font-medium mt-1">
+                    {bookingLoading ? (
+                      <SimpleSpinner />
+                    ) : (
+                      viewBooking?.expertId?.phoneNumber
+                    )}
+                    - {bookingData.serviceType}
+                  </p>
+                </div>
                 <div>
                   <label className="text-xs text-gray-500 uppercase tracking-wider font-semibold">
                     Date & Time
