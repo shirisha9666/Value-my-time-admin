@@ -124,6 +124,7 @@ const BookingComponent = ({ children }) => {
 
   // adminUpdateBookingStatus
   const adminUpdateBookingStatus = async (id, bookingStatus) => {
+
     try {
       setStatusLoading(true);
       const resp = await axiosInstance.patch(

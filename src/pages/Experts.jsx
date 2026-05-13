@@ -341,22 +341,22 @@ const Experts = () => {
                         <Ban size={18} />
                       </button> */}
                       <button
-                        onClick={async () => {
+                        onClick={ () => {
                           // await handleAllExpertview(expert._id);
-                          const scoreData =
-                            await handlegetExpertProfileCompletion(expert._id);
+                          // const scoreData =
+                          //   await handlegetExpertProfileCompletion(expert._id);
 
-                          const percentage = Number(
-                            scoreData?.percentage?.replace("%", ""),
-                          );
-                          // check profile completion
-                          if (percentage < 100) {
-                            const confirmOpen = window.confirm(
-                              `This profile is not completed 100%. Do you still want to continue? ${score?.percentage}`,
-                            );
+                          // const percentage = Number(
+                          //   scoreData?.percentage?.replace("%", ""),
+                          // );
+                          // // check profile completion
+                          // if (percentage < 100) {
+                          //   const confirmOpen = window.confirm(
+                          //     `This profile is not completed 100%. Do you still want to continue? ${score?.percentage}`,
+                          //   );
 
-                            if (!confirmOpen) return;
-                          }
+                          //   if (!confirmOpen) return;
+                          // }
                           // open modal only if confirmed
                           handleOpenModal(expert);
                           handleAllExpertById(expert);

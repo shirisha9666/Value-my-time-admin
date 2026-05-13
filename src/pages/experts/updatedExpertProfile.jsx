@@ -154,17 +154,33 @@ function ExpertProfileUpdate() {
         name: net.name,
         url: net.url,
         Designation: net.Designation,
-        profilePic: net.profilePic,
+        // profilePic: net.profilePic,
       }));
-      console.log("networksPayload",networksPayload)
+     
       submission.append("KnowNetworks", JSON.stringify(networksPayload));
 
-      // Append only real profile pic files
-      formData.KnowNetworks.forEach((net) => {
-        if (net._rawFile) {
-          submission.append("profilePic", net._rawFile);
-        }
-      });
+      // formData.KnowNetworks.forEach((net) => {
+      //   if (net._rawFile) {
+      //     submission.append("profilePic", net._rawFile);
+      //   }
+      // });.
+
+      for (const net of formData.KnowNetworks) {
+  if (!net._rawFile && net.profilePic?.url) {
+    const blob = await fetch(net.profilePic.url).then((r) => r.blob());
+
+    const file = new File(
+      [blob],
+      "existing.jpg",
+      { type: blob.type }
+    );
+
+    submission.append("profilePic", file);
+  } else if (net._rawFile) {
+    submission.append("profilePic", net._rawFile);
+  }
+}
+
 
       if (voiceIntro) {
         submission.append("voiceIntro", voiceIntro);
