@@ -38,7 +38,7 @@ const BookingChatUI = ({ currentUserRole = "admin" }) => {
     "Upcoming",
     "Completed",
     "Cancelled",
-    "Waiting-pay",
+    // "Waiting-pay",
     "Expert-confirm",
   ];
   // State for Chat Tab (Only relevant for Admin)

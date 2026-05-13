@@ -186,7 +186,7 @@ const Experts = () => {
               value={tagname}
               name="tagname
               "
-              placeholder="Search experts..."
+              placeholder="Search experts Name and Phone Number..."
               className="pl-9 pr-4 py-2 border border-slate-200 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/20 w-full sm:w-64"
             />
           </div>
