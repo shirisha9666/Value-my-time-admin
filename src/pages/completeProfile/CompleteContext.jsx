@@ -13,7 +13,7 @@ const CompleterdProfileComponent = ({ children }) => {
   const [status, setStatus] = useState("");
   const [page, setPage] = useState(1);
   const [limit, setLimit] = useState(5);
-  const [kycId, setKycId] = useState("");
+  const [kycId, setKycId] = useState(null);
 
   const handleAllPublickRequest = async (page, limit) => {
     try {
@@ -32,8 +32,7 @@ const CompleterdProfileComponent = ({ children }) => {
       console.log("resp.data.setPublickRequests", resp.data);
     } catch (error) {
       let msg = error.response.data.message;
-      setPublicError(msg)
-
+      setPublicError(msg);
 
       if (msg === "Notifications not found") {
         setPublickRequests([]);
@@ -46,127 +45,74 @@ const CompleterdProfileComponent = ({ children }) => {
     }
   };
 
-
-
   const handleAllKycdetails = async (kycID) => {
-  try {
-
-    const resp = await axiosInstance.get(
-      `/completeProfile/kyc/checking`,
-      {
+    try {
+      const resp = await axiosInstance.get(`/completeProfile/kyc/checking`, {
         params: {
           id: kycID,
         },
+      });
+
+      const data = resp.data;
+
+    
+let windomeMessage;
+      // WARNING FLOW
+      if (data.warning) {
+        const confirmBox = window.confirm(data.message);
+
+        return {
+          success: confirmBox,
+          message: data.message,
+          windomeMessage:confirmBox
+        };
       }
-    );
 
-    const data = resp.data;
+      // NORMAL FLOW
+      return {
+        success: data.continueProcess,
+        message: data.message,
+        windomeMessage
 
-    console.log("resp.data", data);
+      };
+    } catch (error) {
+      console.log("error in handleAllKycdetails", error);
 
-    // WARNING FLOW
-    if (data.warning) {
-
-      const confirmBox = window.confirm(data.message);
-
-      return confirmBox;
+      return {
+        success: false,
+        message: error?.response?.data?.message || "Something went wrong",
+      };
     }
+  };
 
-    // NORMAL FLOW
-    return data.continueProcess;
+  const handleApprovedRequest = async (id, payload) => {
+    try {
+      setPublickLoadingId(id);
+      setStatus(payload);
 
-  } catch (error) {
-
-    console.log("error in handleAllKycdetails", error);
-
-    // DON'T SHOW ERROR HERE
-    return false;
-  }
-};
-
-  // const handleApprovedRequest = async (id, payload, kycId) => {
-  //   try {
-  //     setPublickLoadingId(id);
-  //     setStatus(payload);
-  //     if (payload === "Approve") {
-  //       const shouldContinue = await handleAllKycdetails(kycId);
-  //       if (!shouldContinue) {
-  //         return;
-  //       }
-  //     }
-
-  //     const resp = await axiosInstance.patch(`/completeProfile/update/${id}`, {
-  //       status: payload,
-  //     });
-  //     const result = resp.data.message;
-  //     await handleAllPublickRequest(page, limit);
-  //     toast.success(result || "Successfully updated");
-  //     console.log("result", result);
-  //   } catch (error) {
-  //     const msg = error?.response?.data?.message || "Something went wrong";
-
-  //     toast.error(msg);
-
-  //     console.log("error in handleMarkRead", error);
-  //   } finally {
-  //     setPublickLoadingId(null);
-  //     setStatus("");
-  //   }
-  // };
-const handleApprovedRequest = async (id, payload, kycId) => {
-
-  try {
-
-    setPublickLoadingId(id);
-    setStatus(payload);
-
-    // lowercase check
-    if (payload?.toLowerCase() === "approved") {
-
-      const shouldContinue =
-        await handleAllKycdetails(kycId);
-
-      // STOP PROCESS
-      if (!shouldContinue) {
-
-        toast.info("Process cancelled");
-
-        return;
-      }
-    }
-
-    // MAIN API
-    const resp = await axiosInstance.patch(
-      `/completeProfile/update/${id}`,
-      {
+      // MAIN API
+      const resp = await axiosInstance.patch(`/completeProfile/update/${id}`, {
         status: payload,
-      }
-    );
+      });
 
-    const result = resp.data.message;
+      const result = resp.data.message;
 
-    await handleAllPublickRequest(page, limit);
+      await handleAllPublickRequest(page, limit);
 
-    toast.success(result || "Successfully updated");
+      toast.success(result || "Successfully updated");
 
-    console.log("result", result);
+      console.log("result", result);
+    } catch (error) {
+      console.log("error in handleApprovedRequest", error);
 
-  } catch (error) {
+      const msg = error?.response?.data?.message || "Internal Server Error";
 
-    console.log("error in handleApprovedRequest", error);
-
-    const msg =
-      error?.response?.data?.message ||
-      "Internal Server Error";
-
-    // toast.error(msg);
-
-  } finally {
-
-    setPublickLoadingId(null);
-    setStatus("");
-  }
-};
+      // toast.error(msg);
+    } finally {
+      setPublickLoadingId(null);
+      setStatus("");
+    }
+  };
   return (
     <CompletedContext.Provider
       value={{
@@ -174,14 +120,14 @@ const handleApprovedRequest = async (id, payload, kycId) => {
         handleAllPublickRequest,
         PublickRequests,
         handleApprovedRequest,
-
+        handleAllKycdetails,
         page,
         limit,
         setPage,
         publickLoadingId,
         status,
         kycId,
-        publickError
+        publickError,
       }}
     >
       {children}

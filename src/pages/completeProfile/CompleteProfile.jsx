@@ -2,6 +2,7 @@ import React, { useContext, useEffect, useState } from "react";
 import { CompletedContext } from "./CompleteContext";
 import { ModernDotsLoader, SimpleSpinner } from "../Loading";
 import ReactPaginate from "react-paginate";
+import toast from "react-hot-toast";
 
 const mockRequests = [
   {
@@ -43,8 +44,9 @@ const CompleteProfile = () => {
     page,
     limit,
     setPage,
-    kycId ,
+    kycId,
     publickLoadingId,
+    handleAllKycdetails,
   } = useContext(CompletedContext);
   const [requests, setRequests] = useState(mockRequests);
 
@@ -193,7 +195,6 @@ const CompleteProfile = () => {
                               handleApprovedRequest(
                                 request?.expertProfileId._id,
                                 "rejacted",
-                                kycId,
                               )
                             }
                             className="px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors duration-200 focus:ring-2 focus:ring-offset-2 focus:ring-red-500 outline-none"
@@ -207,13 +208,23 @@ const CompleteProfile = () => {
                             )}
                           </button>
                           <button
-                            onClick={() =>
-                              handleApprovedRequest(
-                                request?.expertProfileId._id,
-                                "Approve",
+                            onClick={async () => {
+                              const response = await handleAllKycdetails(
                                 request?.expertKYCId?._id,
-                              )
-                            }
+                              );
+                             
+
+                              // STOP IF USER CANCELLED
+                              if (response.windomeMessage === false) {
+                                toast.error(response.message || "hellow word");
+                                return;
+                              } else {
+                                handleApprovedRequest(
+                                  request?.expertProfileId._id,
+                                  "Approve",
+                                );
+                              }
+                            }}
                             className="px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors duration-200 shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-green-500 outline-none flex items-center gap-1.5"
                           >
                             <svg
