@@ -43,6 +43,7 @@ const CompleteProfile = () => {
     page,
     limit,
     setPage,
+    kycId ,
     publickLoadingId,
   } = useContext(CompletedContext);
   const [requests, setRequests] = useState(mockRequests);
@@ -60,7 +61,7 @@ const CompleteProfile = () => {
     handleAllPublickRequest(page, limit);
   }, []);
 
-   const handlePageClick = (data) => {
+  const handlePageClick = (data) => {
     const selectedPage = data.selected + 1;
 
     setPage(selectedPage);
@@ -113,7 +114,8 @@ const CompleteProfile = () => {
                       <ModernDotsLoader />
                     </td>
                   </tr>
-                ) : PublickRequests?.result?.length === 0 ? (
+                ) : !PublickRequests?.result ||
+                  PublickRequests?.result?.length === 0 ? (
                   <tr>
                     <td colSpan="5" className="py-12 text-center text-gray-500">
                       <div className="flex flex-col items-center justify-center">
@@ -191,16 +193,17 @@ const CompleteProfile = () => {
                               handleApprovedRequest(
                                 request?.expertProfileId._id,
                                 "rejacted",
+                                kycId,
                               )
                             }
                             className="px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium text-red-600 bg-red-50 rounded-lg hover:bg-red-100 transition-colors duration-200 focus:ring-2 focus:ring-offset-2 focus:ring-red-500 outline-none"
                           >
-                            {status === "Reject" &&
+                            {status === "rejacted" &&
                             publickLoadingId ===
                               request?.expertProfileId._id ? (
                               <SimpleSpinner />
                             ) : (
-                              "Reject"
+                              "Rejacted"
                             )}
                           </button>
                           <button
@@ -208,6 +211,7 @@ const CompleteProfile = () => {
                               handleApprovedRequest(
                                 request?.expertProfileId._id,
                                 "Approve",
+                                request?.expertKYCId?._id,
                               )
                             }
                             className="px-3 py-1.5 sm:px-4 sm:py-2 text-sm font-medium text-white bg-green-600 rounded-lg hover:bg-green-700 transition-colors duration-200 shadow-sm focus:ring-2 focus:ring-offset-2 focus:ring-green-500 outline-none flex items-center gap-1.5"
@@ -243,29 +247,29 @@ const CompleteProfile = () => {
             </table>
           </div>
 
-            <div>
-                {PublickRequests?.result?.length>5?
-                   <ReactPaginate
-              previousLabel={"←"}
-              nextLabel={"→"}
-              breakLabel={"..."}
-              pageCount={PublickRequests?.totalPages || 1}
-              marginPagesDisplayed={1}
-              pageRangeDisplayed={3}
-              onPageChange={handlePageClick}
-              forcePage={(PublickRequests?.currentPage || 1) - 1}
-              containerClassName="flex gap-2 justify-center mt-4"
-              pageClassName="border rounded-md overflow-hidden"
-              pageLinkClassName="px-3 py-1 block text-gray-700"
-              activeClassName="bg-blue-600"
-              activeLinkClassName="text-white"
-              previousClassName="border rounded-md overflow-hidden"
-              previousLinkClassName="px-3 py-1 block"
-              nextClassName="border rounded-md overflow-hidden"
-              nextLinkClassName="px-3 py-1 block"
-              disabledClassName="opacity-40 cursor-not-allowed"
-            />:null}
-         
+          <div>
+            {PublickRequests?.result?.length > 5 ? (
+              <ReactPaginate
+                previousLabel={"←"}
+                nextLabel={"→"}
+                breakLabel={"..."}
+                pageCount={PublickRequests?.totalPages || 1}
+                marginPagesDisplayed={1}
+                pageRangeDisplayed={3}
+                onPageChange={handlePageClick}
+                forcePage={(PublickRequests?.currentPage || 1) - 1}
+                containerClassName="flex gap-2 justify-center mt-4"
+                pageClassName="border rounded-md overflow-hidden"
+                pageLinkClassName="px-3 py-1 block text-gray-700"
+                activeClassName="bg-blue-600"
+                activeLinkClassName="text-white"
+                previousClassName="border rounded-md overflow-hidden"
+                previousLinkClassName="px-3 py-1 block"
+                nextClassName="border rounded-md overflow-hidden"
+                nextLinkClassName="px-3 py-1 block"
+                disabledClassName="opacity-40 cursor-not-allowed"
+              />
+            ) : null}
           </div>
         </div>
       </div>
