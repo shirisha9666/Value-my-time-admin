@@ -212,11 +212,10 @@ const CompleteProfile = () => {
                               const response = await handleAllKycdetails(
                                 request?.expertKYCId?._id,
                               );
-                             
 
                               // STOP IF USER CANCELLED
                               if (response.windomeMessage === false) {
-                                toast.error(response.message || "hellow word");
+                                toast.error("Not processing request forward");
                                 return;
                               } else {
                                 handleApprovedRequest(
