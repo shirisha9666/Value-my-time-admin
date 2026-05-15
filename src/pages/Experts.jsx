@@ -228,7 +228,7 @@ const Experts = () => {
                     key={expert.id}
                     className="hover:bg-slate-50 transition-colors"
                   >
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       <div className="flex items-center">
                         <div
                           onClick={async () => {
