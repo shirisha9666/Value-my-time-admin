@@ -126,6 +126,7 @@ const Experts = () => {
     "Expertise",
     "Status",
     "Rating",
+    "Score",
     "Actions",
   ];
   console.log("consultationType", allExpertsData?.data);
@@ -250,11 +251,11 @@ const Experts = () => {
                         </div>
                       </div>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       {expert?.rank || 0}
                     </td>
 
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       <span
                         className={`px-2  py-1 rounded text-xs font-medium ${getConsultationStyle(expert?.expertProfileId?.consultationType)}`}
                       >
@@ -264,23 +265,26 @@ const Experts = () => {
                       </span>
                     </td>
 
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       <span className="inline-flex items-center rounded-md bg-indigo-50 px-2 py-1 text-xs font-medium text-indigo-700 ring-1 ring-inset ring-indigo-700/10">
                         {expert?.expertProfileId?.experience[0]?.designation}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       <span
                         className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border ${getStatusColor(expert.status)}`}
                       >
                         {expert?.expertProfileId?.status}
                       </span>
                     </td>
-                    <td className="px-6 py-4 whitespace-nowrap">
+                    <td className="px-2 py-4 whitespace-nowrap">
                       {expert?.rating?.avgRating || 0}
                     </td>
+                       <td className="px-2 py-4 whitespace-nowrap">
+                      {`${expert?.score?.completionPercentage}%`|| 0}
+                    </td>
                     <td
-                      className="px-6 py-4 whitespace-nowrap  text-sm font-medium  gap-1
+                      className="px-2 py-4 whitespace-nowrap  text-sm font-medium  gap-1
                     center"
                     >
                       <button
