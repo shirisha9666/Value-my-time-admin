@@ -17,6 +17,7 @@ import { ExpertContext } from "./experts/expertsContext";
 import ReactPaginate from "react-paginate";
 import { useNavigate } from "react-router-dom";
 import { ModernDotsLoader, SimpleSpinner } from "./Loading";
+import toast from "react-hot-toast";
 
 const Experts = () => {
   const {
@@ -330,36 +331,24 @@ const Experts = () => {
                       >
                         <UserPen size={18} />
                       </button>
-                      {/* <button
-                        onClick={async () => {
-                          await handleAllExpertview(expert._id);
-                          handleOpenModal(expert);
-                          handleAllExpertById(expert);
-                        }}
-                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
-                      >
-                        <Ban size={18} />
-                      </button> */}
+               
                       <button
-                        onClick={ () => {
-                          // await handleAllExpertview(expert._id);
-                          // const scoreData =
-                          //   await handlegetExpertProfileCompletion(expert._id);
+                        onClick={async () => {
+                          let score = expert?.score?.completionPercentage;
+                          let response;
 
-                          // const percentage = Number(
-                          //   scoreData?.percentage?.replace("%", ""),
-                          // );
-                          // // check profile completion
-                          // if (percentage < 100) {
-                          //   const confirmOpen = window.confirm(
-                          //     `This profile is not completed 100%. Do you still want to continue? ${score?.percentage}`,
-                          //   );
-
-                          //   if (!confirmOpen) return;
-                          // }
-                          // open modal only if confirmed
-                          handleOpenModal(expert);
-                          handleAllExpertById(expert);
+                          if (score < 100) {
+                            response = window.confirm(
+                            "Profile score is not 100%. Do you still want to continue?",
+                            );
+                          }
+                          if (response === false) {
+                             toast.error("Please complete the 100% profile");
+                             return
+                          } else {
+                            handleOpenModal(expert);
+                            handleAllExpertById(expert);
+                          }
                         }}
                         className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
                       >
