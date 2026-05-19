@@ -186,6 +186,19 @@ function ExpertProfileUpdate() {
         submission.append("voiceIntro", voiceIntro);
       }
 
+
+      // 1. Validation loop before submission ✅
+for (let i = 0; i < formData.KnowNetworks.length; i++) {
+  const net = formData.KnowNetworks[i];
+  const hasNewFile = !!net._rawFile;
+  const hasExisting = net.profilePic?.url && net.profilePic.url.trim() !== "";
+  if (!hasNewFile && !hasExisting) {
+    toast.error(`Profile picture is required for "${net.name || `Network #${i + 1}`}"`);
+    setLoading(false);
+    return;
+  }
+}
+
       const res = await axiosInstance.patch(
         `/experts/mobile/expert/profile/update/${id}`,
         submission, // ✅ CORRECT

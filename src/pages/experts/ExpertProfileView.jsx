@@ -31,8 +31,9 @@ export default function ExpertView() {
   const [nameValue, setNameValue] = useState("");
   const [nameLoading, setNameLoading] = useState(false);
   const [profilePicLoading, setProfilePicLoading] = useState(false);
-  let navigation=useNavigate()
-  const {selectedPage, limit, tagname,handleAllExperts}=useContext(ExpertContext)
+  let navigation = useNavigate();
+  const { selectedPage, limit, tagname, handleAllExperts } =
+    useContext(ExpertContext);
 
   const handleProfilePicUpdate = async (file) => {
     if (!file) return;
@@ -47,7 +48,9 @@ export default function ExpertView() {
       await handleAllExpertview(id);
       toast.success("Profile picture updated successfully");
     } catch (error) {
-      toast.error(error?.response?.data?.message || "Failed to update profile picture");
+      toast.error(
+        error?.response?.data?.message || "Failed to update profile picture",
+      );
     } finally {
       setProfilePicLoading(false);
     }
@@ -66,7 +69,7 @@ export default function ExpertView() {
       await handleAllExpertview(id);
       toast.success("Name updated successfully");
       setEditingName(false);
-            await handleAllExperts(selectedPage, limit, tagname);
+      await handleAllExperts(selectedPage, limit, tagname);
     } catch (error) {
       toast.error(error?.response?.data?.message || "Failed to update name");
     } finally {
@@ -156,8 +159,8 @@ export default function ExpertView() {
   }
 
   let details = expertView?.expertProfileId;
-  console.log("expertView",expertView)
- 
+  console.log("expertView", expertView);
+
   const getProfileCompletion = () => {
     let completed = 0;
     let total = 8;
@@ -193,34 +196,32 @@ export default function ExpertView() {
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
       {/* Header/Nav */}
-     <header className="bg-white sticky top-0 z-10 border-b border-slate-200">
-  <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
-    
-    {/* Left: Back button */}
-    <button
-      onClick={() => navigation("/experts")}
-      className="p-2 -ml-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors flex items-center gap-2"
-    >
-      <ChevronLeft className="w-5 h-5" />
-      <span className="font-medium hidden sm:inline">Back</span>
-    </button>
+      <header className="bg-white sticky top-0 z-10 border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 h-16 flex items-center justify-between">
+          {/* Left: Back button */}
+          <button
+            onClick={() => navigation("/experts")}
+            className="p-2 -ml-2 text-slate-600 hover:bg-slate-50 rounded-full transition-colors flex items-center gap-2"
+          >
+            <ChevronLeft className="w-5 h-5" />
+            <span className="font-medium hidden sm:inline">Back</span>
+          </button>
 
-    {/* Center: Title */}
-    <div className="font-semibold text-slate-900 absolute left-1/2 -translate-x-1/2">
-      Expert Profile
-    </div>
+          {/* Center: Title */}
+          <div className="font-semibold text-slate-900 absolute left-1/2 -translate-x-1/2">
+            Expert Profile
+          </div>
 
-    {/* Right: Edit button */}
-    <button
-      onClick={() => navigation(`/experts/update/${details.userId}`)}
-      className="flex items-center gap-2 text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-2 rounded-lg transition-colors text-sm font-medium"
-    >
-      <UserPen size={16} />
-      <span className="hidden sm:inline">Edit Profile</span>
-    </button>
-
-  </div>
-</header>
+          {/* Right: Edit button */}
+          <button
+            onClick={() => navigation(`/experts/update/${details.userId}`)}
+            className="flex items-center gap-2 text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-2 rounded-lg transition-colors text-sm font-medium"
+          >
+            <UserPen size={16} />
+            <span className="hidden sm:inline">Edit Profile</span>
+          </button>
+        </div>
+      </header>
 
       <main className="max-w-5xl mx-auto px-4 py-8">
         {/* Profile Completion Banner */}
@@ -250,16 +251,14 @@ export default function ExpertView() {
             </div>
           </div>
 
-          {score?.missingFieldsList
-.length >0 && (
+          {score?.missingFieldsList.length > 0 && (
             <div className="bg-amber-50 rounded-2xl p-5 border border-amber-100">
               <h3 className="font-semibold text-amber-900 mb-3 flex items-center gap-2">
                 <Shield className="w-5 h-5 text-amber-600" />
                 Fields missing to complete your profile:
               </h3>
               <div className="flex flex-wrap gap-2">
-                {score?.missingFieldsList
-.map((field, index) => (
+                {score?.missingFieldsList.map((field, index) => (
                   <span
                     key={index}
                     className="px-3 py-1.5 bg-white border border-amber-200 text-amber-800 text-sm font-medium rounded-lg shadow-sm"
@@ -307,7 +306,9 @@ export default function ExpertView() {
                         type="text"
                         value={nameValue}
                         onChange={(e) => setNameValue(e.target.value)}
-                        onKeyDown={(e) => e.key === "Enter" && handleNameUpdate()}
+                        onKeyDown={(e) =>
+                          e.key === "Enter" && handleNameUpdate()
+                        }
                         autoFocus
                         className="text-center text-lg font-bold border border-slate-300 rounded-lg px-3 py-1 w-44 focus:outline-none focus:border-amber-500"
                       />
@@ -642,8 +643,6 @@ export default function ExpertView() {
               </section>
             </div>
 
-        
-
             {/* FAQs */}
             {details?.myFaqs?.length > 0 && (
               <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
@@ -680,7 +679,11 @@ export default function ExpertView() {
                   {details.KnowNetworks.map((network) => (
                     <a
                       key={network._id}
-                      href={network.url}
+                      href={
+                        network.url.startsWith("http")
+                          ? network.url
+                          : `https://${network.url}`
+                      }
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-4 p-4 bg-slate-50 rounded-2xl border border-slate-200 hover:border-amber-300 hover:bg-amber-50 transition-colors"
@@ -712,7 +715,6 @@ export default function ExpertView() {
                 </div>
               </section>
             )}
-
           </div>
         </div>
       </main>
