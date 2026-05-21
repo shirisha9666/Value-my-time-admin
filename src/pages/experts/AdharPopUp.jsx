@@ -3,13 +3,11 @@ import { CheckCircle, XCircle } from "lucide-react";
 import React, { useContext, useState } from "react";
 import { ExpertContext } from "./expertsContext";
 import toast from "react-hot-toast";
+import axiosInstance from "../../axios";
 
 const AdharPopUp = ({ handleCloseModal }) => {
   const [token, setToken] = useState(localStorage.getItem("token"));
 
- 
-
-  const baseURL = "https://buymytime-api.onrender.com/api";
   const {
     allExpertsData,
     tagname,
@@ -21,7 +19,7 @@ const AdharPopUp = ({ handleCloseModal }) => {
     showAdharDetails,
     handleAllExpertById,
     expertView,
-    score
+    score,
   } = useContext(ExpertContext);
 
   const [loading, setLoading] = useState(false);
@@ -32,8 +30,8 @@ const AdharPopUp = ({ handleCloseModal }) => {
     try {
       setLoading(true);
       setStoreStatus(status);
-      const response = await axios.patch(
-        `${baseURL}/experts/varify/experts/${userId}`,
+      const response = await axiosInstance.patch(
+        `/experts/varify/experts/${userId}`,
         { status },
         {
           headers: {
@@ -47,7 +45,9 @@ const AdharPopUp = ({ handleCloseModal }) => {
       toast.success(response.data.message);
       console.log("Verification success", response.data.message);
     } catch (error) {
-      console.log("handleAdharVarification.error", error);
+      let message=error?.response?.data?.message
+      console.log("handleAdharVarification.error", message);
+       toast.error(response.data.message);
     } finally {
       setLoading(false);
       setStoreStatus("");
@@ -76,25 +76,25 @@ const AdharPopUp = ({ handleCloseModal }) => {
       </div> */}
 
       <div className="rounded-xl p-6 border-2 border-dashed border-slate-200 text-center">
-  <div className="mx-auto w-72 mb-2">
-    <img
-      className="w-full h-52 object-cover rounded-lg border"
-      src={
-        showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||
-        "https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
-      }
-      alt="Aadhaar"
-    />
-  </div>
+        <div className="mx-auto w-72 mb-2">
+          <img
+            className="w-full h-52 object-cover rounded-lg border"
+            src={
+              showAdharDetails?.expertKYCId?.aadhaar?.aadhaarFile?.url ||
+              "https://cdn.pixabay.com/photo/2021/12/12/20/00/play-6865967_1280.jpg"
+            }
+            alt="Aadhaar"
+          />
+        </div>
 
-  <p className="text-sm font-medium text-slate-900">
-    Aadhaar / ID Verification
-  </p>
+        <p className="text-sm font-medium text-slate-900">
+          Aadhaar / ID Verification
+        </p>
 
-  <p className="text-xs text-slate-500 mt-1">
-    Provided by {showAdharDetails?.name}
-  </p>
-</div>
+        <p className="text-xs text-slate-500 mt-1">
+          Provided by {showAdharDetails?.name}
+        </p>
+      </div>
 
       <div className="flex items-center gap-3 pt-2">
         <button
