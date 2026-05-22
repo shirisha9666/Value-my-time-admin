@@ -24,6 +24,8 @@ import axiosInstance from "../../axios";
 import toast from "react-hot-toast";
 
 export default function ExpertView() {
+  const { id } = useParams();
+
   const [expert, setExpert] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -32,8 +34,19 @@ export default function ExpertView() {
   const [nameLoading, setNameLoading] = useState(false);
   const [profilePicLoading, setProfilePicLoading] = useState(false);
   let navigation = useNavigate();
-  const { selectedPage, limit, tagname, handleAllExperts } =
-    useContext(ExpertContext);
+  const {
+    selectedPage,
+    limit,
+    tagname,
+    handleAllExperts,
+    handleverifyWithoutKYC,
+    kycLoading,
+    kycStatus,
+    expertView,
+    handleAllExpertview,
+    ratingData,
+    score,
+  } = useContext(ExpertContext);
 
   const handleProfilePicUpdate = async (file) => {
     if (!file) return;
@@ -76,9 +89,6 @@ export default function ExpertView() {
       setNameLoading(false);
     }
   };
-  const { expertView, handleAllExpertview, ratingData, score } =
-    useContext(ExpertContext);
-  const { id } = useParams();
 
   useEffect(() => {
     const fetchExpertProfile = async () => {
@@ -159,7 +169,6 @@ export default function ExpertView() {
   }
 
   let details = expertView?.expertProfileId;
-  console.log("expertView", expertView);
 
   const getProfileCompletion = () => {
     let completed = 0;
@@ -189,9 +198,11 @@ export default function ExpertView() {
       missingFields,
     };
   };
-  console.log("score", score);
+
   const { percentage: completionPercentage, missingFields } =
     getProfileCompletion();
+
+  console.log("score", score);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
@@ -270,6 +281,65 @@ export default function ExpertView() {
             </div>
           )}
         </div>
+
+        {/* Verification Panel */}
+
+        <section className="bg-white rounded-3xl p-6 shadow-sm border border-slate-200 mb-6">
+          <div className="flex items-center justify-between flex-wrap gap-3 mb-4">
+            <div>
+              <h3 className="text-lg font-bold text-slate-900">
+                Expert Verification
+              </h3>
+              <p className="text-sm text-slate-500 mt-0.5">
+                Manually verify or reject this expert without KYC
+              </p>
+            </div>
+
+            {/* Current status pill */}
+            <span
+              className={`inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full ${
+                details?.status === "Verified"
+                  ? "bg-emerald-50 text-emerald-700"
+                  : details?.status === "Rejected"
+                    ? "bg-red-50 text-red-700"
+                    : "bg-amber-50 text-amber-700"
+              }`}
+            >
+              <Clock className="w-3.5 h-3.5" />
+              {details?.status || "Pending"}
+            </span>
+          </div>
+
+          <div className="h-px bg-slate-100 mb-5" />
+
+          <div className="flex flex-wrap gap-3">
+            <button
+              onClick={() => handleverifyWithoutKYC(score.userId, "Verified")}
+              disabled={kycLoading}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-emerald-50 text-emerald-800 hover:bg-emerald-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {kycLoading && kycStatus === "Verified" ? (
+                <div className="w-4 h-4 border-2 border-emerald-700 border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <Check className="w-4 h-4" />
+              )}
+              Verify expert
+            </button>
+
+            <button
+              onClick={() => handleverifyWithoutKYC(score.userId, "Rejected")}
+              disabled={kycLoading}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-medium bg-red-50 text-red-800 hover:bg-red-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+            >
+              {kycLoading && kycStatus === "Rejected" ? (
+                <div className="w-4 h-4 border-2 border-red-700 border-t-transparent rounded-full animate-spin" />
+              ) : (
+                <X className="w-4 h-4" />
+              )}
+              Reject expert
+            </button>
+          </div>
+        </section>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Left Column: Profile Card */}
@@ -396,20 +466,6 @@ export default function ExpertView() {
 
           {/* Right Column: Details */}
           <div className="lg:col-span-2 space-y-8">
-            {/* Next Available Banner */}
-            {/* <div className="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 flex items-center justify-between">
-              <div className="flex items-center gap-3 text-emerald-800">
-                <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
-                  <Clock className="w-5 h-5" />
-                </div>
-                <div>
-                  <p className="text-sm font-medium text-emerald-600 uppercase tracking-wider">
-                    Status
-                  </p>
-                  <p className="font-semibold">{details?.status}</p>
-                </div>
-              </div>
-            </div> */}
             <div
               className={`border rounded-2xl p-4 flex items-center justify-between ${
                 details?.status === "Verified"

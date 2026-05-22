@@ -280,8 +280,8 @@ const Experts = () => {
                     <td className="px-2 py-4 whitespace-nowrap">
                       {expert?.rating?.avgRating || 0}
                     </td>
-                       <td className="px-2 py-4 whitespace-nowrap">
-                      {`${expert?.score?.completionPercentage}%`|| 0}
+                    <td className="px-2 py-4 whitespace-nowrap">
+                      {`${expert?.score?.completionPercentage}%` || 0}
                     </td>
                     <td
                       className="px-2 py-4 whitespace-nowrap  text-sm font-medium  gap-1
@@ -335,29 +335,33 @@ const Experts = () => {
                       >
                         <UserPen size={18} />
                       </button>
-               
-                      <button
-                        onClick={async () => {
-                          let score = expert?.score?.completionPercentage;
-                          let response;
+                      {expert?.expertKYCId?.aadhaar ? (
+                        <button
+                          onClick={async () => {
+                            let score = expert?.score?.completionPercentage;
+                            let response;
 
-                          if (score < 100) {
-                            response = window.confirm(
-                            "Profile score is not 100%. Do you still want to continue?",
-                            );
-                          }
-                          if (response === false) {
-                             toast.error("Please complete the 100% profile");
-                             return
-                          } else {
-                            handleOpenModal(expert);
-                            handleAllExpertById(expert);
-                          }
-                        }}
-                        className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
-                      >
-                        <Ban size={18} />
-                      </button>
+                            if (score < 100) {
+                              response = window.confirm(
+                                "Profile score is not 100%. Do you still want to continue?",
+                              );
+                            }
+
+                            if (response === false) {
+                              toast.error("Please complete the 100% profile");
+                              return;
+                            } else {
+                              handleOpenModal(expert);
+                              handleAllExpertById(expert);
+                            }
+                          }}
+                          className="text-indigo-600 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 p-2 rounded-lg transition-colors"
+                        >
+                          <Ban size={18} />
+                        </button>
+                      ) : (
+                        <span>No KYC</span>
+                      )}
                     </td>
                   </tr>
                 ))
